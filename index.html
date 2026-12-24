@@ -1,0 +1,2136 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="AI 비즈니스랩(AI Business Lab) — 4060 실전 AI 콘텐츠 · 제휴 큐레이션 · 소상공인 맞춤 웹 솔루션. 대표 김종길.">
+<meta name="theme-color" content="#070b14">
+<meta name="color-scheme" content="dark">
+<title>AI 비즈니스랩 (AI Business Lab) | 4060 실전 AI 콘텐츠 · 소상공인 웹 솔루션</title>
+<style>
+  :root{
+    /* Deep midnight base */
+    --bg-deep:#070b14;
+    --bg-navy:#0b1220;
+    --navy:#0f172a;
+    --navy-2:#131d35;
+    --navy-3:#1a2744;
+
+    /* Aurora accents */
+    --sky:#0ea5e9;
+    --sky-deep:#0369a1;
+    --sky-soft:#38bdf8;
+    --cyan:#22d3ee;
+    --emerald:#10b981;
+    --emerald-deep:#059669;
+    --emerald-soft:#34d399;
+    --indigo:#6366f1;
+    --violet:#818cf8;
+
+    /* Light surface */
+    --ink:#0b1526;
+    --text:#1e293b;
+    --muted:#475569;
+    --line:#dfe7f2;
+    --bg:#f4f7fb;
+    --card:#ffffff;
+
+    /* Glass */
+    --glass-line:rgba(255,255,255,.12);
+    --glass-fill:rgba(255,255,255,.055);
+
+    --radius:22px;
+    --radius-sm:12px;
+    --shadow:0 22px 48px -26px rgba(15,23,42,.35), 0 2px 6px rgba(15,23,42,.05);
+    --shadow-dark:0 26px 70px -24px rgba(0,0,0,.65);
+    --maxw:1200px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+
+    /* Inline SVG patterns — data URIs only, no external requests */
+    --dot-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='1.3' cy='1.3' r='1.3' fill='%2393c5fd' fill-opacity='0.26'/%3E%3C/svg%3E");
+    --dot-light:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='1.3' cy='1.3' r='1.3' fill='%230f172a' fill-opacity='0.13'/%3E%3C/svg%3E");
+    --grid-dark:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M0 0H72M0 0V72' fill='none' stroke='%2394a3b8' stroke-opacity='0.16' stroke-width='1'/%3E%3C/svg%3E");
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+
+  html{
+    scroll-behavior:smooth;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+    background:var(--bg-deep);
+    color-scheme:dark;
+    overflow-x:clip;
+  }
+
+  body{
+    margin:0;
+    position:relative;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Nanum Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;
+    line-height:1.75;
+    color:var(--text);
+    background:transparent;
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+
+  /* ============ Ambient aurora + dot field (fixed backdrop) ============ */
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-14%;
+    z-index:-2;
+    pointer-events:none;
+    background:
+      radial-gradient(46% 38% at 80% 6%, rgba(34,211,238,.26), transparent 66%),
+      radial-gradient(42% 36% at 10% 24%, rgba(99,102,241,.24), transparent 68%),
+      radial-gradient(48% 40% at 90% 66%, rgba(16,185,129,.20), transparent 68%),
+      radial-gradient(42% 36% at 8% 90%, rgba(14,165,233,.18), transparent 68%),
+      linear-gradient(180deg,#070b14 0%,#0a1222 48%,#070b14 100%);
+    animation:auroraDrift 28s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background-image:var(--dot-dark);
+    background-size:26px 26px;
+    opacity:.75;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.55) 50%,#000 100%);
+    mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.55) 50%,#000 100%);
+  }
+
+  @keyframes auroraDrift{
+    0%{transform:translate3d(0,0,0) scale(1.02);}
+    50%{transform:translate3d(-1.6%,1.2%,0) scale(1.05);}
+    100%{transform:translate3d(1.4%,-1%,0) scale(1.03);}
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img,svg{max-width:100%;display:block;}
+  h1,h2,h3,p,ul{margin:0;}
+  ul{padding:0;list-style:none;}
+
+  ::selection{background:rgba(56,189,248,.35);color:#fff;}
+
+  :focus-visible{
+    outline:3px solid var(--sky-soft);
+    outline-offset:3px;
+    border-radius:8px;
+  }
+
+  .container{
+    width:100%;
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding-left:22px;
+    padding-right:22px;
+  }
+
+  .skip-link{
+    position:absolute;
+    left:-9999px;
+    top:0;
+    background:#fff;
+    color:var(--navy);
+    padding:12px 18px;
+    border-radius:0 0 12px 0;
+    font-weight:700;
+    z-index:100;
+  }
+  .skip-link:focus{left:0;}
+
+  /* ============ Header ============ */
+  .site-header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:linear-gradient(180deg,rgba(8,13,24,.84),rgba(8,13,24,.70));
+    backdrop-filter:blur(18px) saturate(150%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    border-bottom:1px solid rgba(255,255,255,.08);
+    box-shadow:0 10px 34px rgba(2,6,23,.35);
+  }
+  .site-header::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;bottom:-1px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(56,189,248,.55) 28%,rgba(52,211,153,.55) 72%,transparent);
+    opacity:.75;
+    pointer-events:none;
+  }
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    min-height:72px;
+    flex-wrap:wrap;
+    padding-top:8px;
+    padding-bottom:8px;
+  }
+  .brand{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    color:#fff;
+    min-height:44px;
+  }
+  .brand-mark{
+    width:42px;
+    height:42px;
+    flex:0 0 42px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#38bdf8 0%,#22d3ee 40%,#10b981 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 22px rgba(14,165,233,.4);
+  }
+  .brand-mark svg{width:24px;height:24px;}
+  .brand-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1.25;
+    font-weight:800;
+    font-size:17px;
+    white-space:nowrap;
+  }
+  .brand-text small{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.04em;
+    color:#93c5fd;
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    gap:4px;
+    flex-wrap:wrap;
+  }
+  .nav a{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    padding:10px 16px;
+    border-radius:999px;
+    color:#e2e8f0;
+    font-size:16px;
+    font-weight:600;
+    white-space:nowrap;
+    border:1px solid transparent;
+    transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  .nav a:hover,.nav a:focus-visible{
+    background:rgba(56,189,248,.14);
+    border-color:rgba(56,189,248,.28);
+    color:#fff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+  }
+
+  /* ============ Hero ============ */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    color:#fff;
+    background:transparent;
+    padding:84px 0 118px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:
+      radial-gradient(720px 480px at 86% 4%, rgba(56,189,248,.32), transparent 64%),
+      radial-gradient(600px 440px at 4% 92%, rgba(52,211,153,.24), transparent 66%),
+      radial-gradient(560px 420px at 46% 64%, rgba(99,102,241,.18), transparent 68%);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background-image:var(--grid-dark);
+    background-size:72px 72px;
+    -webkit-mask-image:radial-gradient(115% 90% at 50% 0%,#000 24%,transparent 86%);
+    mask-image:radial-gradient(115% 90% at 50% 0%,#000 24%,transparent 86%);
+    opacity:.9;
+  }
+  .hero-grid{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:48px;
+    align-items:center;
+  }
+  .hero-copy{
+    position:relative;
+    padding:clamp(26px,3.6vw,44px);
+    border-radius:28px;
+    border:1px solid var(--glass-line);
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(56,189,248,.16), transparent 55%),
+      linear-gradient(155deg, rgba(255,255,255,.085) 0%, rgba(255,255,255,.035) 44%, rgba(255,255,255,.02) 100%);
+    box-shadow:0 30px 80px -24px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.16);
+    -webkit-backdrop-filter:blur(20px) saturate(140%);
+    backdrop-filter:blur(20px) saturate(140%);
+  }
+  .hero-copy::before{
+    content:"";
+    position:absolute;
+    left:12%;right:12%;top:-1px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(125,211,252,.75),rgba(110,231,183,.65),transparent);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 16px;
+    border-radius:999px;
+    background:rgba(8,15,28,.42);
+    border:1px solid rgba(125,211,252,.34);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 18px rgba(2,6,23,.3);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    color:#bae6fd;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:.01em;
+    margin-bottom:24px;
+  }
+  .eyebrow .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:var(--emerald-soft);
+    box-shadow:0 0 0 4px rgba(52,211,153,.2),0 0 14px rgba(52,211,153,.7);
+  }
+  .hero h1{
+    font-size:clamp(34px,5.4vw,58px);
+    line-height:1.18;
+    font-weight:900;
+    letter-spacing:-0.03em;
+    word-break:keep-all;
+    text-shadow:0 2px 24px rgba(56,189,248,.18);
+  }
+  .hero h1 .en{
+    display:block;
+    margin-top:10px;
+    font-size:clamp(20px,2.6vw,28px);
+    font-weight:700;
+    letter-spacing:.01em;
+    background:linear-gradient(90deg,#67e8f9,#34d399);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:none;
+  }
+  .hero .lead{
+    margin-top:22px;
+    font-size:clamp(18px,2vw,21px);
+    line-height:1.7;
+    color:#dbe6f5;
+    font-weight:600;
+    max-width:36ch;
+  }
+  .hero-meta{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:28px;
+  }
+  .meta-item{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    color:#cbd5e1;
+    font-size:16.5px;
+    line-height:1.6;
+  }
+  .meta-item svg{
+    flex:0 0 20px;
+    width:20px;height:20px;
+    margin-top:4px;
+    color:var(--emerald-soft);
+    filter:drop-shadow(0 0 6px rgba(52,211,153,.45));
+  }
+  .meta-item strong{color:#fff;font-weight:700;}
+  .cta-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:36px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    min-height:56px;
+    padding:14px 30px;
+    border-radius:999px;
+    font-size:17.5px;
+    font-weight:800;
+    letter-spacing:-0.01em;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;
+    cursor:pointer;
+    text-align:center;
+  }
+  .btn svg{width:20px;height:20px;flex:0 0 20px;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{
+    background:linear-gradient(180deg,#ffffff 0%,#e9f2fb 100%);
+    color:#0b1526;
+    border:1px solid rgba(255,255,255,.92);
+    box-shadow:0 16px 38px -10px rgba(255,255,255,.28), 0 12px 30px -10px rgba(56,189,248,.55), inset 0 1px 0 #ffffff;
+  }
+  .btn-primary:hover{
+    background:linear-gradient(180deg,#ffffff 0%,#f4f9ff 100%);
+    box-shadow:0 22px 48px -12px rgba(255,255,255,.38), 0 16px 36px -10px rgba(56,189,248,.68), inset 0 1px 0 #ffffff;
+  }
+  .btn-ghost{
+    background:rgba(255,255,255,.06);
+    color:#fff;
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 10px 26px -16px rgba(0,0,0,.6);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+  }
+  .btn-ghost:hover{
+    background:rgba(56,189,248,.14);
+    border-color:rgba(56,189,248,.65);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 30px -14px rgba(14,165,233,.5);
+  }
+  .btn-dark{
+    background:var(--navy);
+    color:#fff;
+    box-shadow:0 12px 28px rgba(15,23,42,.25);
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .btn-dark:hover{background:#1e293b;}
+
+  .hero-visual{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+  .hero-visual::before{
+    content:"";
+    position:absolute;
+    inset:8% 4%;
+    border-radius:50%;
+    background:radial-gradient(closest-side, rgba(56,189,248,.24), rgba(99,102,241,.15) 55%, transparent 100%);
+    filter:blur(18px);
+    pointer-events:none;
+  }
+  .hero-visual svg{
+    position:relative;
+    width:100%;
+    max-width:460px;
+    height:auto;
+    filter:drop-shadow(0 34px 56px rgba(2,6,23,.62));
+  }
+  .float-a{animation:floatY 7s ease-in-out infinite;}
+  .float-b{animation:floatY 8.5s ease-in-out -3s infinite;}
+  @keyframes floatY{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-9px);}
+  }
+
+  /* ============ Section shared ============ */
+  section{scroll-margin-top:88px;}
+  .section{padding:92px 0;}
+
+  /* Light section: seamless dark → light → dark transition bands */
+  .section-light{
+    --fade:132px;
+    position:relative;
+    padding:calc(var(--fade) + 6px) 0;
+    color:var(--ink);
+    background:linear-gradient(180deg,
+      rgba(244,247,251,0) 0,
+      rgba(238,244,251,.22) calc(var(--fade) * .28),
+      rgba(240,245,251,.58) calc(var(--fade) * .56),
+      rgba(243,247,251,.90) calc(var(--fade) * .82),
+      #f4f7fb var(--fade),
+      #f4f7fb calc(100% - var(--fade)),
+      rgba(243,247,251,.90) calc(100% - var(--fade) * .82),
+      rgba(240,245,251,.58) calc(100% - var(--fade) * .56),
+      rgba(238,244,251,.22) calc(100% - var(--fade) * .28),
+      rgba(244,247,251,0) 100%);
+  }
+  .section-light::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:var(--fade);bottom:var(--fade);
+    z-index:0;
+    pointer-events:none;
+    background:
+      radial-gradient(640px 420px at 92% 4%, rgba(56,189,248,.20), transparent 62%),
+      radial-gradient(560px 420px at 4% 56%, rgba(52,211,153,.16), transparent 64%),
+      radial-gradient(520px 400px at 72% 98%, rgba(129,140,248,.14), transparent 64%);
+  }
+  .section-light::after{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:var(--fade);bottom:var(--fade);
+    z-index:0;
+    pointer-events:none;
+    background-image:var(--dot-light);
+    background-size:26px 26px;
+    opacity:.85;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);
+  }
+  .section-light > .container{position:relative;z-index:1;}
+
+  /* Dark section: transparent over global aurora + local glow + grid */
+  .section-dark{
+    position:relative;
+    overflow:hidden;
+    isolation:isolate;
+    background:transparent;
+    color:#fff;
+    padding:96px 0;
+  }
+  .section-dark::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background:
+      radial-gradient(760px 440px at 100% 0%, rgba(56,189,248,.22), transparent 62%),
+      radial-gradient(680px 440px at 0% 100%, rgba(16,185,129,.18), transparent 64%),
+      radial-gradient(560px 400px at 56% 108%, rgba(99,102,241,.18), transparent 66%);
+  }
+  .section-dark::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    background-image:var(--grid-dark);
+    background-size:72px 72px;
+    opacity:.7;
+    -webkit-mask-image:radial-gradient(85% 85% at 50% 40%,#000 10%,transparent 88%);
+    mask-image:radial-gradient(85% 85% at 50% 40%,#000 10%,transparent 88%);
+  }
+  .section-dark > .container{position:relative;z-index:1;}
+
+  .section-head{
+    max-width:760px;
+    margin-bottom:48px;
+  }
+  .mono-label{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    font-weight:700;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--sky-deep);
+    margin-bottom:14px;
+  }
+  .mono-label::before{
+    content:"";
+    width:24px;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,var(--sky),var(--emerald));
+  }
+  .section-dark .mono-label{color:#7dd3fc;}
+  .mono-label.hero-label{display:flex;color:#7dd3fc;margin-bottom:16px;}
+  .mono-label.hero-label::before{background:linear-gradient(90deg,#38bdf8,#34d399);}
+  .section-head h2{
+    font-size:clamp(28px,3.8vw,40px);
+    line-height:1.28;
+    font-weight:900;
+    letter-spacing:-0.03em;
+    color:var(--ink);
+    word-break:keep-all;
+  }
+  .section-dark .section-head h2{color:#fff;}
+  .section-head p{
+    margin-top:16px;
+    font-size:18px;
+    line-height:1.75;
+    color:var(--muted);
+  }
+  .section-dark .section-head p{color:#b6c4d9;}
+
+  /* ============ Business cards (light glass) ============ */
+  .biz-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px;
+  }
+  .biz-card{
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    flex-direction:column;
+    padding:34px 32px 32px;
+    border-radius:var(--radius);
+    border:1px solid rgba(255,255,255,.92);
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(56,189,248,.11), transparent 56%),
+      radial-gradient(100% 80% at 0% 100%, rgba(52,211,153,.09), transparent 60%),
+      linear-gradient(165deg, rgba(255,255,255,.90), rgba(255,255,255,.68));
+    box-shadow:
+      0 22px 48px -26px rgba(15,23,42,.35),
+      0 2px 6px rgba(15,23,42,.05),
+      inset 0 1px 0 rgba(255,255,255,.95);
+    -webkit-backdrop-filter:blur(14px) saturate(130%);
+    backdrop-filter:blur(14px) saturate(130%);
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background .25s ease;
+    overflow:hidden;
+  }
+  .biz-card::before{
+    content:"";
+    position:absolute;
+    left:0;top:0;right:0;
+    height:4px;
+    z-index:1;
+    background:linear-gradient(90deg,var(--sky),var(--cyan) 42%,var(--emerald-soft));
+    opacity:.92;
+  }
+  .biz-card::after{
+    content:"";
+    position:absolute;
+    right:-70px;top:-90px;
+    width:240px;height:240px;
+    border-radius:50%;
+    z-index:-1;
+    background:radial-gradient(circle, rgba(56,189,248,.24), transparent 66%);
+    opacity:0;
+    transition:opacity .3s ease;
+    pointer-events:none;
+  }
+  .biz-card:hover{
+    transform:translateY(-5px);
+    border-color:rgba(14,165,233,.42);
+    box-shadow:
+      0 32px 62px -28px rgba(15,23,42,.42),
+      0 0 0 1px rgba(14,165,233,.12),
+      inset 0 1px 0 #fff;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(56,189,248,.18), transparent 58%),
+      radial-gradient(100% 80% at 0% 100%, rgba(52,211,153,.13), transparent 62%),
+      linear-gradient(165deg, rgba(255,255,255,.95), rgba(255,255,255,.76));
+  }
+  .biz-card:hover::after{opacity:1;}
+  .biz-card.wide{
+    grid-column:1 / -1;
+  }
+  .biz-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .biz-icon{
+    width:56px;height:56px;
+    flex:0 0 56px;
+    border-radius:16px;
+    display:grid;
+    place-items:center;
+    color:#fff;
+    background:linear-gradient(135deg,#0284c7,#059669);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -8px rgba(2,132,199,.5);
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .biz-card:hover .biz-icon{
+    transform:translateY(-1px) scale(1.03);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 14px 28px -8px rgba(5,150,105,.55);
+  }
+  .biz-icon svg{width:28px;height:28px;}
+  .biz-num{
+    font-family:var(--mono);
+    font-size:12.5px;
+    font-weight:800;
+    letter-spacing:.08em;
+    color:#5b6b82;
+    white-space:nowrap;
+  }
+  .biz-card h3{
+    font-size:23px;
+    line-height:1.35;
+    font-weight:800;
+    color:var(--ink);
+    letter-spacing:-0.02em;
+  }
+  .biz-sub{
+    display:block;
+    margin-top:6px;
+    font-size:16px;
+    font-weight:700;
+    color:var(--sky-deep);
+    line-height:1.5;
+  }
+  .biz-card > p{
+    margin-top:14px;
+    font-size:17px;
+    line-height:1.75;
+    color:var(--text);
+  }
+  .biz-list{
+    margin-top:18px;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  .biz-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    font-size:16px;
+    line-height:1.65;
+    color:var(--muted);
+  }
+  .biz-list svg{
+    flex:0 0 18px;
+    width:18px;height:18px;
+    margin-top:4px;
+    color:var(--emerald-deep);
+  }
+  .chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:auto;
+    padding-top:22px;
+  }
+  .chip{
+    display:inline-flex;
+    align-items:center;
+    padding:6px 12px;
+    border-radius:999px;
+    background:rgba(224,242,254,.82);
+    border:1px solid rgba(14,165,233,.22);
+    color:#075985;
+    font-size:14.5px;
+    font-weight:700;
+    line-height:1.4;
+  }
+  .chip.green{
+    background:rgba(209,250,229,.78);
+    border-color:rgba(5,150,105,.25);
+    color:#065f46;
+  }
+
+  /* ============ About / Company Overview (dark glass) ============ */
+  .about-card{
+    position:relative;
+    isolation:isolate;
+    padding:clamp(24px,3vw,36px);
+    border-radius:28px;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(56,189,248,.14), transparent 56%),
+      radial-gradient(100% 90% at 0% 100%, rgba(16,185,129,.10), transparent 60%),
+      linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+    border:1px solid var(--glass-line);
+    box-shadow:0 30px 70px -28px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    backdrop-filter:blur(18px) saturate(140%);
+  }
+  .about-card::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:0;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(125,211,252,.7),rgba(110,231,183,.6),transparent);
+    pointer-events:none;
+  }
+  .about-info{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+    margin:0;
+  }
+  .about-item{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    min-width:0;
+    padding:20px 22px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.10);
+    background:linear-gradient(160deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+    transition:border-color .25s ease,background .25s ease,transform .25s ease;
+  }
+  .about-item:hover{
+    border-color:rgba(56,189,248,.42);
+    background:linear-gradient(160deg, rgba(56,189,248,.10), rgba(255,255,255,.03));
+    transform:translateY(-2px);
+  }
+  .about-item.wide{grid-column:1 / -1;}
+  .about-item dt{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:#7dd3fc;
+    line-height:1.4;
+  }
+  .about-item dt::before{
+    content:"";
+    width:6px;height:6px;
+    border-radius:50%;
+    flex:0 0 6px;
+    background:var(--emerald-soft);
+    box-shadow:0 0 8px rgba(52,211,153,.85);
+  }
+  .about-item dd{
+    margin:0;
+    font-size:17px;
+    line-height:1.65;
+    font-weight:600;
+    color:#e6eef9;
+    overflow-wrap:anywhere;
+  }
+  .about-item dd strong{color:#fff;font-weight:800;}
+  .about-item dd .about-sub{
+    display:block;
+    margin-top:2px;
+    font-size:14.5px;
+    font-weight:600;
+    letter-spacing:.01em;
+    color:#93c5fd;
+  }
+  .about-item dd a{
+    color:#7dd3fc;
+    font-weight:700;
+    text-decoration:underline;
+    text-decoration-color:rgba(125,211,252,.45);
+    text-underline-offset:4px;
+    overflow-wrap:anywhere;
+    word-break:break-all;
+  }
+  .about-item dd a:hover{color:#fff;text-decoration-color:rgba(255,255,255,.7);}
+
+  /* ============ Channels (dark glass) ============ */
+  .channel-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+  }
+  .channel-card{
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-height:100%;
+    padding:28px 26px;
+    border-radius:20px;
+    color:#fff;
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(56,189,248,.12), transparent 55%),
+      linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
+    border:1px solid var(--glass-line);
+    box-shadow:
+      0 22px 50px -26px rgba(0,0,0,.65),
+      inset 0 1px 0 rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    backdrop-filter:blur(16px) saturate(140%);
+    transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;
+    overflow:hidden;
+  }
+  .channel-card::before{
+    content:"";
+    position:absolute;
+    left:14px;right:14px;top:0;
+    height:1px;
+    z-index:1;
+    background:linear-gradient(90deg,transparent,rgba(125,211,252,.6),rgba(110,231,183,.5),transparent);
+    opacity:.65;
+    transition:opacity .25s ease;
+  }
+  .channel-card::after{
+    content:"";
+    position:absolute;
+    left:-40px;bottom:-70px;
+    width:220px;height:220px;
+    border-radius:50%;
+    z-index:-1;
+    background:radial-gradient(circle, rgba(16,185,129,.24), transparent 66%);
+    opacity:0;
+    transition:opacity .3s ease;
+    pointer-events:none;
+  }
+  .channel-card:hover,.channel-card:focus-visible{
+    transform:translateY(-5px);
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(56,189,248,.24), transparent 60%),
+      linear-gradient(160deg, rgba(56,189,248,.13), rgba(255,255,255,.045));
+    border-color:rgba(56,189,248,.55);
+    box-shadow:
+      0 30px 64px -24px rgba(14,165,233,.4),
+      0 24px 56px -26px rgba(0,0,0,.7),
+      inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .channel-card:hover::before,.channel-card:focus-visible::before{opacity:1;}
+  .channel-card:hover::after,.channel-card:focus-visible::after{opacity:1;}
+  .channel-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .channel-icon{
+    width:48px;height:48px;
+    flex:0 0 48px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:rgba(56,189,248,.16);
+    color:#7dd3fc;
+    border:1px solid rgba(56,189,248,.3);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .channel-icon svg{width:24px;height:24px;}
+  .channel-icon.green{
+    background:rgba(52,211,153,.14);
+    color:#6ee7b7;
+    border-color:rgba(52,211,153,.3);
+  }
+  .channel-arrow{
+    width:34px;height:34px;
+    flex:0 0 34px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    color:#cbd5e1;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    transition:background .2s ease,color .2s ease,transform .2s ease,border-color .2s ease;
+  }
+  .channel-arrow svg{width:17px;height:17px;}
+  .channel-card:hover .channel-arrow,.channel-card:focus-visible .channel-arrow{
+    background:var(--sky);
+    border-color:rgba(255,255,255,.25);
+    color:#04121f;
+    transform:translate(2px,-2px);
+  }
+  .channel-kicker{
+    font-family:var(--mono);
+    font-size:12.5px;
+    font-weight:800;
+    letter-spacing:.1em;
+    color:#7dd3fc;
+    text-transform:uppercase;
+  }
+  .channel-card h3{
+    font-size:20px;
+    line-height:1.4;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:-0.02em;
+  }
+  .channel-card p{
+    font-size:16px;
+    line-height:1.65;
+    color:#b6c4d9;
+  }
+  .channel-url{
+    margin-top:auto;
+    padding-top:12px;
+    font-size:14px;
+    line-height:1.5;
+    color:#93c5fd;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    overflow-wrap:anywhere;
+    word-break:break-all;
+  }
+
+  /* ============ Trust chips (channels) ============ */
+  .trust-chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:22px;
+  }
+  .trust-chips li{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 13px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:700;
+    line-height:1.4;
+    color:#dbeafe;
+    background:rgba(56,189,248,.10);
+    border:1px solid rgba(56,189,248,.28);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .trust-chips li::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--emerald-soft);
+    box-shadow:0 0 8px rgba(52,211,153,.85);
+  }
+
+  /* ============ Process (4 steps) ============ */
+  #process{padding-top:36px;}
+  .process-grid{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+    margin:0;
+    padding:0;
+    list-style:none;
+  }
+  .process-card{
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    flex-direction:column;
+    padding:30px 24px 26px;
+    border-radius:20px;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(56,189,248,.14), transparent 58%),
+      linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.022));
+    border:1px solid var(--glass-line);
+    box-shadow:0 22px 50px -26px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    backdrop-filter:blur(16px) saturate(140%);
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .process-card::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:0;
+    height:3px;
+    background:linear-gradient(90deg,var(--sky),var(--cyan) 45%,var(--emerald-soft));
+    opacity:.88;
+  }
+  .process-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(56,189,248,.5);
+    box-shadow:0 28px 60px -24px rgba(14,165,233,.35), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .process-ghost{
+    position:absolute;
+    top:14px;right:18px;
+    z-index:-1;
+    font-family:var(--mono);
+    font-size:46px;
+    font-weight:800;
+    line-height:1;
+    letter-spacing:-0.04em;
+    color:rgba(125,211,252,.16);
+    pointer-events:none;
+    user-select:none;
+  }
+  .process-step{
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#7dd3fc;
+    margin-bottom:12px;
+  }
+  .process-card h3{
+    font-size:19px;
+    line-height:1.4;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:-0.02em;
+    margin-bottom:10px;
+  }
+  .process-card p{
+    font-size:15.5px;
+    line-height:1.7;
+    color:#b6c4d9;
+  }
+
+  /* ============ FAQ ============ */
+  #faq{padding-top:36px;}
+  .faq-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    max-width:920px;
+  }
+  .faq-item{
+    position:relative;
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid var(--glass-line);
+    background:linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+    box-shadow:0 18px 44px -26px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.1);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    backdrop-filter:blur(14px) saturate(140%);
+    transition:border-color .25s ease,background .25s ease;
+  }
+  .faq-item[open]{
+    border-color:rgba(56,189,248,.45);
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(56,189,248,.16), transparent 60%),
+      linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  }
+  .faq-item summary{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:20px 24px;
+    cursor:pointer;
+    list-style:none;
+    color:#fff;
+    font-size:17.5px;
+    font-weight:700;
+    line-height:1.5;
+    letter-spacing:-0.01em;
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::marker{content:"";}
+  .faq-q{
+    flex:0 0 auto;
+    font-family:var(--mono);
+    font-size:12.5px;
+    font-weight:800;
+    letter-spacing:.08em;
+    color:#7dd3fc;
+    padding:4px 9px;
+    border-radius:8px;
+    border:1px solid rgba(56,189,248,.32);
+    background:rgba(56,189,248,.10);
+  }
+  .faq-question{flex:1 1 auto;min-width:0;}
+  .faq-icon{
+    margin-left:auto;
+    flex:0 0 30px;
+    width:30px;height:30px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.05);
+    color:#e2e8f0;
+    transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .faq-icon svg{width:15px;height:15px;}
+  .faq-item[open] .faq-icon{
+    transform:rotate(45deg);
+    background:var(--sky);
+    border-color:rgba(255,255,255,.25);
+    color:#04121f;
+  }
+  .faq-a{
+    padding:0 24px 22px 24px;
+  }
+  .faq-a p{
+    padding-top:16px;
+    border-top:1px solid rgba(255,255,255,.08);
+    font-size:16px;
+    line-height:1.75;
+    color:#c9d6e8;
+  }
+  .faq-assure{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    max-width:920px;
+    margin-top:24px;
+    padding:20px 24px;
+    border-radius:18px;
+    border:1px solid rgba(52,211,153,.32);
+    background:
+      radial-gradient(110% 130% at 100% 0%, rgba(52,211,153,.14), transparent 60%),
+      linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 16px 40px -24px rgba(0,0,0,.6);
+  }
+  .faq-assure .assure-icon{
+    flex:0 0 34px;
+    width:34px;height:34px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    color:#04121f;
+    background:linear-gradient(135deg,#34d399,#10b981);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 20px -6px rgba(16,185,129,.55);
+  }
+  .faq-assure .assure-icon svg{width:18px;height:18px;}
+  .faq-assure p{
+    font-size:16px;
+    line-height:1.7;
+    color:#dbe6f5;
+  }
+  .faq-assure strong{color:#fff;font-weight:800;}
+
+  /* ============ Contact ============ */
+  .contact-card{
+    position:relative;
+    background:
+      radial-gradient(90% 100% at 100% 0%, rgba(56,189,248,.12), transparent 55%),
+      linear-gradient(165deg, rgba(255,255,255,.90), rgba(255,255,255,.70));
+    border:1px solid rgba(255,255,255,.88);
+    border-radius:28px;
+    box-shadow:0 34px 80px -34px rgba(15,23,42,.45), inset 0 1px 0 #fff, 0 0 0 1px rgba(15,23,42,.04);
+    -webkit-backdrop-filter:blur(18px) saturate(130%);
+    backdrop-filter:blur(18px) saturate(130%);
+    padding:52px 48px;
+    display:grid;
+    grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);
+    gap:40px;
+    align-items:center;
+    overflow:hidden;
+  }
+  .contact-card::before{
+    content:"";
+    position:absolute;
+    right:-140px;
+    top:-140px;
+    width:340px;height:340px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(14,165,233,.16), transparent 70%);
+    pointer-events:none;
+  }
+  .contact-copy{position:relative;}
+  .contact-copy h2{
+    font-size:clamp(26px,3.4vw,36px);
+    line-height:1.3;
+    font-weight:900;
+    color:var(--ink);
+    letter-spacing:-0.03em;
+  }
+  .contact-copy p{
+    margin-top:16px;
+    font-size:17.5px;
+    line-height:1.8;
+    color:var(--muted);
+  }
+  .contact-facts{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:24px;
+  }
+  .contact-facts li{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    font-size:16px;
+    color:var(--text);
+    line-height:1.6;
+  }
+  .contact-facts svg{
+    flex:0 0 19px;
+    width:19px;height:19px;
+    margin-top:4px;
+    color:var(--sky-deep);
+  }
+  .contact-action{
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(56,189,248,.26), transparent 55%),
+      radial-gradient(100% 80% at 0% 100%, rgba(16,185,129,.18), transparent 60%),
+      linear-gradient(160deg,#0b1528,#12203c);
+    border:1px solid var(--glass-line);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 50px -22px rgba(15,23,42,.55);
+    border-radius:22px;
+    padding:32px 28px;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .contact-action .mail-badge{
+    width:52px;height:52px;
+    border-radius:15px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,#38bdf8,#10b981);
+    color:#03121d;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 24px -8px rgba(14,165,233,.55);
+  }
+  .contact-action .mail-badge svg{width:26px;height:26px;}
+  .contact-action .label{
+    font-size:14px;
+    font-weight:800;
+    letter-spacing:.08em;
+    color:#7dd3fc;
+  }
+  .contact-email{
+    font-size:clamp(18px,2vw,21px);
+    font-weight:800;
+    color:#fff;
+    overflow-wrap:anywhere;
+    word-break:break-all;
+    line-height:1.4;
+  }
+  .contact-action .btn{width:100%;}
+  .contact-note{
+    font-size:14.5px;
+    line-height:1.6;
+    color:#b4c0ff;
+  }
+
+  /* ============ Footer ============ */
+  .site-footer{
+    position:relative;
+    background:linear-gradient(180deg, rgba(7,11,20,0) 0%, rgba(7,11,20,.52) 38%, rgba(7,11,20,.78) 100%);
+    color:#94a3b8;
+    border-top:1px solid rgba(255,255,255,.08);
+    padding:44px 0 calc(32px + env(safe-area-inset-bottom));
+  }
+  .site-footer::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:-1px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,rgba(56,189,248,.42) 30%,rgba(52,211,153,.42) 70%,transparent);
+    pointer-events:none;
+  }
+  .footer-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+  .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:#e2e8f0;
+    font-weight:800;
+    font-size:16.5px;
+  }
+  .footer-brand .brand-mark{
+    width:34px;height:34px;flex-basis:34px;border-radius:10px;
+  }
+  .footer-brand .brand-mark svg{width:19px;height:19px;}
+  .footer-copy{
+    font-size:15.5px;
+    color:#cbd5e1;
+  }
+  .footer-top{
+    display:inline-flex;
+    align-items:center;
+    min-height:44px;
+    padding:8px 16px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.04);
+    color:#cbd5e1;
+    font-size:15px;
+    font-weight:600;
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .footer-top:hover{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.4);color:#fff;}
+
+  /* ============ Responsive ============ */
+  @media (max-width:960px){
+    .hero{padding:56px 0 84px;}
+    .hero-grid{grid-template-columns:minmax(0,1fr);gap:36px;}
+    .hero-visual{order:-1;}
+    .hero-visual svg{max-width:340px;}
+    .hero-copy{padding:30px 28px;}
+    .section-light{--fade:112px;}
+    .section-dark{padding:80px 0;}
+    .channel-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .process-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    #process{padding-top:28px;}
+    #faq{padding-top:28px;}
+    .contact-card{grid-template-columns:minmax(0,1fr);padding:36px 28px;gap:28px;}
+  }
+
+  @media (max-width:720px){
+    body{font-size:16.5px;}
+    .container{padding-left:18px;padding-right:18px;}
+    .header-inner{min-height:64px;justify-content:center;}
+    .brand-text{font-size:16px;}
+    .nav{
+      justify-content:flex-start;
+      width:100%;
+      flex-wrap:nowrap;
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+      scrollbar-width:none;
+      padding-bottom:2px;
+    }
+    .nav::-webkit-scrollbar{display:none;}
+    .nav a{flex:0 0 auto;padding:10px 12px;font-size:15.5px;}
+    .process-grid{grid-template-columns:minmax(0,1fr);gap:14px;}
+    .process-card{padding:26px 20px 22px;}
+    #process{padding-top:24px;}
+    #faq{padding-top:24px;}
+    .faq-item summary{padding:18px 18px;font-size:16.5px;gap:12px;}
+    .faq-a{padding:0 18px 18px 18px;}
+    .faq-assure{padding:18px 18px;}
+    .section{padding:64px 0;}
+    .section-light{--fade:88px;padding:calc(var(--fade) + 4px) 0;}
+    .section-dark{padding:72px 0;}
+    .hero{padding:44px 0 72px;}
+    .hero-copy{padding:24px 20px;border-radius:22px;}
+    .section-head{margin-bottom:34px;}
+    .section-head p{font-size:16.5px;}
+    .biz-grid{grid-template-columns:minmax(0,1fr);gap:18px;}
+    .about-card{padding:20px 16px;border-radius:22px;}
+    .about-info{grid-template-columns:minmax(0,1fr);gap:10px;}
+    .about-item{padding:16px 16px;}
+    .about-item dd{font-size:16.5px;}
+    .biz-card{padding:26px 22px 24px;}
+    .biz-card h3{font-size:21px;}
+    .channel-grid{grid-template-columns:minmax(0,1fr);gap:14px;}
+    .channel-card{padding:22px 20px;}
+    .cta-row{flex-direction:column;}
+    .cta-row .btn{width:100%;}
+    .contact-card{padding:30px 20px;border-radius:22px;}
+    .contact-action{padding:26px 20px;}
+    .footer-inner{flex-direction:column;align-items:flex-start;gap:12px;}
+  }
+
+  @media (max-width:400px){
+    .container{padding-left:16px;padding-right:16px;}
+    .hero h1{font-size:32px;}
+    .hero .lead{font-size:17px;}
+    .hero-copy{padding:20px 16px;border-radius:20px;}
+    .brand-mark{width:38px;height:38px;flex-basis:38px;}
+    .biz-card{padding:24px 18px 22px;}
+    .about-card{padding:16px 12px;}
+    .about-item{padding:14px 14px;}
+    .channel-card{padding:20px 16px;}
+    .process-card{padding:24px 18px 20px;}
+    .faq-item summary{padding:16px 14px;}
+    .faq-a{padding:0 14px 16px 14px;}
+    .faq-assure{padding:16px 14px;}
+    .contact-card{padding:26px 16px;}
+    .contact-action{padding:24px 16px;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{
+      animation:none !important;
+      transition:none !important;
+      scroll-behavior:auto !important;
+    }
+    body::before{transform:none;}
+  }
+
+  @media print{
+    html,body{background:#fff !important;}
+    body::before,body::after{display:none !important;}
+    .site-header{position:static;}
+    .hero{background:#0f172a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .hero::before,.hero::after,
+    .section-dark::before,.section-dark::after,
+    .section-light::before,.section-light::after{display:none !important;}
+    .hero-copy,.biz-card,.contact-card,.contact-action,.process-card,.faq-item,.faq-assure,.about-card,.about-item{box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;}
+    .about-card,.about-item{background:#f8fafc !important;color:#0f172a !important;border-color:#cbd5e1 !important;}
+    .about-item dt,.about-item dd,.about-item dd strong,.about-item dd .about-sub,.about-item dd a{color:#0f172a !important;}
+    .section-light{background:#fff !important;padding:40px 0 !important;}
+    .section-dark{background:#0f172a !important;}
+    .channel-card,.process-card,.faq-item,.faq-assure{background:#f8fafc !important;color:#0f172a !important;border-color:#cbd5e1 !important;box-shadow:none !important;}
+    .channel-card h3,.channel-url,.channel-card p,.channel-kicker,
+    .process-card h3,.process-card p,.process-step,
+    .faq-item summary,.faq-a p,.faq-assure p,
+    .faq-q,.faq-icon,.process-ghost{color:#0f172a !important;}
+    .trust-chips li{color:#0f172a !important;border-color:#cbd5e1 !important;background:#f8fafc !important;}
+    .site-footer{background:#0f172a !important;}
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="AI 비즈니스랩 맨 위로">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#04121f" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l2.4 5.1L20 9.3l-4 3.9.9 5.6L12 16.2 7.1 18.8 8 13.2 4 9.3l5.6-1.2L12 3z"/>
+        </svg>
+      </span>
+      <span class="brand-text">AI 비즈니스랩<small>AI BUSINESS LAB</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 섹션">
+      <a href="#about">회사 소개</a>
+      <a href="#business">5대 사업부</a>
+      <a href="#channels">운영 채널</a>
+      <a href="#process">진행 절차</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">협업 문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="mono-label hero-label">[ AI BUSINESS LAB ]</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>4060 실전 AI 콘텐츠 랩</p>
+        <h1 id="hero-title">
+          AI 비즈니스랩
+          <span class="en">(AI Business Lab)</span>
+        </h1>
+        <p class="lead">4060 실전 AI 콘텐츠 · 제휴 큐레이션 · 소상공인 맞춤 웹 솔루션</p>
+
+        <div class="hero-meta">
+          <p class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>대표 <strong>김종길</strong></span>
+          </p>
+          <p class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>전남 순천·광양·여수 및 전국 온라인 협업</span>
+          </p>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:jongill2182@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+            </svg>
+            문의하기
+          </a>
+          <a class="btn btn-ghost" href="#channels">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>
+            </svg>
+            운영 채널 보기
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 460 420" role="presentation" focusable="false">
+          <defs>
+            <linearGradient id="gSky" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/>
+              <stop offset="1" stop-color="#10b981"/>
+            </linearGradient>
+            <linearGradient id="gCard" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
+              <stop offset="1" stop-color="#ffffff" stop-opacity="0.04"/>
+            </linearGradient>
+          </defs>
+
+          <!-- backdrop rings -->
+          <circle cx="250" cy="200" r="160" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5"/>
+          <circle cx="250" cy="200" r="118" fill="none" stroke="#34d399" stroke-opacity="0.26" stroke-width="1.5" stroke-dasharray="6 8"/>
+
+          <!-- main browser card -->
+          <g>
+            <rect x="60" y="70" width="340" height="250" rx="20" fill="url(#gCard)" stroke="#94a3b8" stroke-opacity="0.35"/>
+            <rect x="60" y="70" width="340" height="46" rx="20" fill="#ffffff" fill-opacity="0.08"/>
+            <rect x="60" y="96" width="340" height="20" fill="#ffffff" fill-opacity="0.08"/>
+            <circle cx="88" cy="93" r="5" fill="#f87171"/>
+            <circle cx="106" cy="93" r="5" fill="#fbbf24"/>
+            <circle cx="124" cy="93" r="5" fill="#34d399"/>
+            <rect x="156" y="86" width="170" height="14" rx="7" fill="#ffffff" fill-opacity="0.14"/>
+
+            <!-- content blocks -->
+            <rect x="88" y="140" width="150" height="16" rx="8" fill="url(#gSky)"/>
+            <rect x="88" y="168" width="230" height="10" rx="5" fill="#e2e8f0" fill-opacity="0.35"/>
+            <rect x="88" y="188" width="190" height="10" rx="5" fill="#e2e8f0" fill-opacity="0.22"/>
+
+            <!-- mini cards -->
+            <rect x="88" y="220" width="88" height="70" rx="12" fill="#0ea5e9" fill-opacity="0.2" stroke="#38bdf8" stroke-opacity="0.5"/>
+            <rect x="186" y="220" width="88" height="70" rx="12" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.5"/>
+            <rect x="284" y="220" width="88" height="70" rx="12" fill="#ffffff" fill-opacity="0.07" stroke="#94a3b8" stroke-opacity="0.35"/>
+            <path d="M104 266l16-18 14 12 18-24 12 14" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="230" cy="252" r="14" fill="none" stroke="#6ee7b7" stroke-width="3"/>
+            <path d="M222 252l6 6 11-13" fill="none" stroke="#6ee7b7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="304" y="242" width="48" height="8" rx="4" fill="#e2e8f0" fill-opacity="0.4"/>
+            <rect x="304" y="260" width="36" height="8" rx="4" fill="#e2e8f0" fill-opacity="0.25"/>
+          </g>
+
+          <!-- floating badge: AI -->
+          <g class="float-a">
+            <rect x="20" y="160" width="120" height="52" rx="16" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.6"/>
+            <circle cx="48" cy="186" r="12" fill="url(#gSky)"/>
+            <rect x="68" y="176" width="52" height="8" rx="4" fill="#e2e8f0" fill-opacity="0.6"/>
+            <rect x="68" y="190" width="36" height="7" rx="3.5" fill="#e2e8f0" fill-opacity="0.35"/>
+          </g>
+
+          <!-- floating badge: media -->
+          <g class="float-b">
+            <rect x="310" y="292" width="132" height="56" rx="16" fill="#0f172a" stroke="#34d399" stroke-opacity="0.6"/>
+            <circle cx="340" cy="320" r="13" fill="#10b981" fill-opacity="0.25" stroke="#34d399"/>
+            <path d="M336 314l10 6-10 6z" fill="#6ee7b7"/>
+            <rect x="362" y="309" width="62" height="8" rx="4" fill="#e2e8f0" fill-opacity="0.6"/>
+            <rect x="362" y="324" width="44" height="7" rx="3.5" fill="#e2e8f0" fill-opacity="0.35"/>
+          </g>
+
+          <!-- dots -->
+          <circle cx="408" cy="120" r="7" fill="#38bdf8" fill-opacity="0.8"/>
+          <circle cx="52" cy="318" r="5" fill="#34d399" fill-opacity="0.8"/>
+          <circle cx="426" cy="220" r="4" fill="#34d399" fill-opacity="0.6"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / COMPANY OVERVIEW ============ -->
+  <section class="section section-dark" id="about" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono-label">[ 00 · COMPANY OVERVIEW ]</span>
+        <h2 id="about-title">AI와 사람이 함께 움직이는 1인 비즈니스 랩</h2>
+        <p>복잡한 조사와 반복 작업은 전담 AI 운영 시스템이 맡고, 대표는 핵심 기준과 최종 의사결정에 집중해 빠르고 정확한 결과물을 만듭니다.</p>
+      </div>
+
+      <div class="about-card">
+        <dl class="about-info">
+          <div class="about-item">
+            <dt>브랜드명</dt>
+            <dd><strong>AI 비즈니스랩</strong><span class="about-sub">AI Business Lab</span></dd>
+          </div>
+          <div class="about-item">
+            <dt>대표</dt>
+            <dd><strong>김종길</strong></dd>
+          </div>
+          <div class="about-item">
+            <dt>운영 형태</dt>
+            <dd>AI 기반 1인 디지털 비즈니스 · 콘텐츠 &amp; 웹 솔루션 랩</dd>
+          </div>
+          <div class="about-item">
+            <dt>활동 지역</dt>
+            <dd>전남 순천·광양·여수 (지역 협업) 및 전국 온라인 원격 진행</dd>
+          </div>
+          <div class="about-item wide">
+            <dt>핵심 사업</dt>
+            <dd>제휴 큐레이션 미디어 · 디지털 출판 · 소상공인 웹/홍보 · 맞춤 여행 설계</dd>
+          </div>
+          <div class="about-item">
+            <dt>운영 방식</dt>
+            <dd>AI 1차 분석·제작 + 대표 최종 검수·결정</dd>
+          </div>
+          <div class="about-item">
+            <dt>공식 문의</dt>
+            <dd><a href="mailto:jongill2182@gmail.com">jongill2182@gmail.com</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 BUSINESS UNITS ============ -->
+  <section class="section section-light" id="business" aria-labelledby="business-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono-label">[ 01 · BUSINESS UNITS ]</span>
+        <h2 id="business-title">5대 사업부</h2>
+        <p>AI 콘텐츠 제작부터 제휴 큐레이션, 지역 소상공인을 위한 웹 솔루션까지 — 한 곳에서 이어지는 다섯 갈래 사업입니다.</p>
+      </div>
+
+      <div class="biz-grid">
+
+        <!-- 1 -->
+        <article class="biz-card">
+          <div class="biz-top">
+            <span class="biz-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>
+              </svg>
+            </span>
+            <span class="biz-num">[ 01 · AFFILIATE ]</span>
+          </div>
+          <h3>제휴마케팅<span class="biz-sub">AI 트래블랩 · 50라이프 랩</span></h3>
+          <p>여행·생활·건강 실속 정보 및 검증된 큐레이션.</p>
+          <ul class="biz-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              여행지·숙소·일정 실속 정보 (AI 트래블랩)
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              생활·건강 꿀템 검증 큐레이션 (50라이프 랩)
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              신뢰할 수 있는 파트너 제휴 링크 운영
+            </li>
+          </ul>
+          <div class="chips">
+            <span class="chip">여행</span>
+            <span class="chip green">생활</span>
+            <span class="chip">건강</span>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="biz-card">
+          <div class="biz-top">
+            <span class="biz-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h6"/>
+              </svg>
+            </span>
+            <span class="biz-num">[ 02 · MEDIA ]</span>
+          </div>
+          <h3>디지털 미디어 &amp; 애드센스<span class="biz-sub">길라탄 · 힐링매니아 티스토리</span></h3>
+          <p>경제·세제·여행 정보 아카이브.</p>
+          <ul class="biz-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              경제·세제·생활 정보 정리 (길라탄)
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              국내·해외 여행 정보 아카이브 (힐링매니아)
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              검색 유입을 위한 꾸준한 아카이브 운영
+            </li>
+          </ul>
+          <div class="chips">
+            <span class="chip">경제</span>
+            <span class="chip">세제</span>
+            <span class="chip green">여행</span>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="biz-card">
+          <div class="biz-top">
+            <span class="biz-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h11a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V4z"/><path d="M17 8h3v10a2 2 0 0 1-2 2h-1"/><path d="M8 8h6M8 12h6M8 16h4"/>
+              </svg>
+            </span>
+            <span class="biz-num">[ 03 · PUBLISHING ]</span>
+          </div>
+          <h3>디지털 출판 &amp; 템플릿<span class="biz-sub">크몽 전자책 등</span></h3>
+          <p>AI 실전 매뉴얼 및 실무 PDF/템플릿.</p>
+          <ul class="biz-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              AI·자동화 실전 가이드 전자책
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              바로 쓰는 실무 PDF·문서 템플릿
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              온라인 마켓을 통한 디지털 상품 판매
+            </li>
+          </ul>
+          <div class="chips">
+            <span class="chip green">전자책</span>
+            <span class="chip">PDF</span>
+            <span class="chip">템플릿</span>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="biz-card">
+          <div class="biz-top">
+            <span class="biz-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6.5 12l2.5-2.5 2 2 3-4 3 4.5"/>
+              </svg>
+            </span>
+            <span class="biz-num">[ 04 · LOCAL WEB ]</span>
+          </div>
+          <h3>소상공인 웹 제작 · 지역 홍보 패키지<span class="biz-sub">순천 · 광양 · 여수 중심</span></h3>
+          <p>모바일 1페이지 홈페이지, 지도/예약 연결, 카드뉴스 홍보까지 한 번에 챙기는 지역 소상공인 맞춤 패키지.</p>
+          <ul class="biz-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              휴대폰에서 잘 보이는 모바일 1페이지 홈페이지
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              네이버 지도·예약·전화·이메일 연결
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              매장 소식을 전하는 카드뉴스 홍보
+            </li>
+          </ul>
+          <div class="chips">
+            <span class="chip">모바일 홈페이지</span>
+            <span class="chip green">지역 홍보</span>
+            <span class="chip">카드뉴스</span>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="biz-card wide">
+          <div class="biz-top">
+            <span class="biz-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.8 19.2L16 11l3.5-3.5a2.12 2.12 0 0 0-3-3L13 8 4.8 6.2a1 1 0 0 0-.9 1.7l5.7 4.1-2.1 4.7-2.3.4 1.6 1.6 1.6 1.6.4-2.3 4.7-2.1 4.1 5.7a1 1 0 0 0 1.7-.9z"/>
+              </svg>
+            </span>
+            <span class="biz-num">[ 05 · CONCIERGE ]</span>
+          </div>
+          <h3>5060 맞춤 여행 일정표 컨시어지<span class="biz-sub">모임 · 가족 여행 맞춤 설계</span></h3>
+          <p>모임·가족 여행의 동선·숙소·예산표를 한 장의 일정표로 맞춤 설계해 드립니다. 5060 세대의 눈높이에 맞춰 이동 부담과 숙소 위치, 식사 동선까지 꼼꼼하게 정리합니다.</p>
+          <ul class="biz-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              일자별 동선과 이동 시간을 고려한 여행 일정표
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              인원·예산에 맞춘 숙소 후보 비교
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              총경비를 한눈에 보는 예산표 정리
+            </li>
+          </ul>
+          <div class="chips">
+            <span class="chip">동선 설계</span>
+            <span class="chip green">숙소 비교</span>
+            <span class="chip">예산표</span>
+            <span class="chip">5060 맞춤</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHANNELS ============ -->
+  <section class="section section-dark" id="channels" aria-labelledby="channels-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono-label">[ 02 · PROVEN CHANNELS ]</span>
+        <h2 id="channels-title">운영 채널 허브</h2>
+        <p>우리가 직접 기획·운영·테스트하고 있는 실증 채널이 곧 포트폴리오입니다. 이론이 아니라 실제로 돌려 보고 검증한 채널들을 눈으로 직접 확인해 보세요. 카드를 누르면 해당 채널이 새 창에서 열립니다.</p>
+        <ul class="trust-chips" aria-label="채널 운영 방식">
+          <li>직접 기획</li>
+          <li>직접 운영</li>
+          <li>직접 테스트</li>
+          <li>7개 채널 운영 중</li>
+        </ul>
+      </div>
+
+      <div class="channel-grid">
+
+        <a class="channel-card" href="https://blog.naver.com/jongill2182" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그 AI 트래블랩 새 창으로 열기">
+          <span class="channel-top">
+            <span class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>
+              </svg>
+            </span>
+            <span class="channel-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+          </span>
+          <span class="channel-kicker">[ NAVER BLOG ]</span>
+          <h3>네이버 블로그 'AI 트래블랩'</h3>
+          <p>여행지·숙소·일정 실속 정보를 정리하는 1호 여행 채널.</p>
+          <span class="channel-url">blog.naver.com/jongill2182</span>
+        </a>
+
+        <a class="channel-card" href="https://blog.naver.com/whfrlf21" target="_blank" rel="noopener noreferrer" aria-label="네이버 블로그 50라이프 랩 새 창으로 열기">
+          <span class="channel-top">
+            <span class="channel-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-7-4.4-9.3-9.2A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 5.8C19 16.6 12 21 12 21z"/>
+              </svg>
+            </span>
+            <span class="channel-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+          </span>
+          <span class="channel-kicker">[ NAVER BLOG ]</span>
+          <h3>네이버 블로그 '50라이프 랩'</h3>
+          <p>50대 눈 건강·생활·건강 실속 정보를 다루는 2호 채널.</p>
+          <span class="channel-url">blog.naver.com/whfrlf21</span>
+        </a>
+
+        <a class="channel-card" href="https://link.inpock.co.kr/50lifelab" target="_blank" rel="noopener noreferrer" aria-label="50라이프 랩 꿀템 모음 인포크링크 새 창으로 열기">
+          <span class="channel-top">
+            <span class="channel-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/><path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/>
+              </svg>
+            </span>
+            <span class="channel-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+          </span>
+          <span class="channel-kicker">[ LINK HUB ]</span>
+          <h3>50라이프 랩 꿀템 모음</h3>
+          <p>소개한 생활·건강 꿀템 링크를 한곳에 모아 둔 인포크링크 페이지.</p>
+          <span class="channel-url">link.inpock.co.kr/50lifelab</span>
+        </a>
+
+        <a class="channel-card" href="https://www.instagram.com/50life.lab/" target="_blank" rel="noopener noreferrer" aria-label="인스타그램 50life.lab 새 창으로 열기">
+          <span class="channel-top">
+            <span class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="channel-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+          </span>
+          <span class="channel-kicker">[ INSTAGRAM ]</span>
+          <h3>인스타그램 @50life.lab</h3>
+          <p>카드뉴스·릴스로 만나는 50라이프 랩의 짧은 생활 정보.</p>
+          <span class="channel-url">instagram.com/50life.lab</span>
+        </a>
+
+        <a class="channel-card" href="https://gilratan.tistory.com" target="_blank" rel="noopener noreferrer" aria-label="티스토리 경제 정보 길라탄 새 창으로 열기">
+          <span class="channel-top">
+            <span class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 4h14v16l-7-3-7 3z"/><path d="M9 8h6M9 12h4"/>
+              </svg>
+            </span>
+            <span class="channel-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+          </span>
+          <span class="channel-kicker">[ TISTORY ]</span>
+          <h3>티스토리 (경제·정보) '길라탄'</h3>
+          <p>경제·세제·생활에 필요한 정보를 정리하는 아카이브.</p>
+          <span class="channel-url">gilratan.tistory.com</span>
+        </a>
+
+        <a class="channel-card" href="https://healing-mania.tistory.com" target="_blank" rel="noopener noreferrer" aria-label="티스토리 여행 힐링매니아 새 창으로 열기">
+          <span class="channel-top">
+            <span class="channel-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 18l6-8 4 5 3-4 5 7H3z"/><circle cx="8" cy="7" r="2"/>
+              </svg>
+            </span>
+            <span class="channel-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+          </span>
+          <span class="channel-kicker">[ TISTORY ]</span>
+          <h3>티스토리 (여행) '힐링매니아'</h3>
+          <p>국내·해외 여행지와 코스를 사진과 함께 담은 여행 채널.</p>
+          <span class="channel-url">healing-mania.tistory.com</span>
+        </a>
+
+        <a class="channel-card" href="https://www.youtube.com/@gilratan" target="_blank" rel="noopener noreferrer" aria-label="유튜브 gilratan 채널 새 창으로 열기">
+          <span class="channel-top">
+            <span class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="channel-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+          </span>
+          <span class="channel-kicker">[ YOUTUBE ]</span>
+          <h3>유튜브 @gilratan</h3>
+          <p>숏츠와 영상으로 전하는 여행·생활·AI 실전 콘텐츠.</p>
+          <span class="channel-url">youtube.com/@gilratan</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="section section-dark" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono-label">[ 03 · PROCESS ]</span>
+        <h2 id="process-title">진행 4단계</h2>
+        <p>복잡한 절차 없이, 첫 문의부터 전달·운영 안내까지 네 단계로 차분하게 진행합니다. 모든 문의는 이메일로 시작하고, 1차 정리·분석 후 대표가 검토합니다.</p>
+      </div>
+
+      <ol class="process-grid">
+        <li class="process-card">
+          <span class="process-ghost" aria-hidden="true">01</span>
+          <span class="process-step">[ STEP 01 ]</span>
+          <h3>상담·목적 정리</h3>
+          <p>이메일로 보내 주신 요청과 자료를 1차 정리·분석하고, 무엇을 알리고 누구에게 보여 주고 싶은지 목적을 함께 정리합니다. 자료가 없어도 괜찮습니다.</p>
+        </li>
+        <li class="process-card">
+          <span class="process-ghost" aria-hidden="true">02</span>
+          <span class="process-step">[ STEP 02 ]</span>
+          <h3>구조·시안 제안</h3>
+          <p>모바일 화면을 기준으로 메뉴와 흐름을 잡고, 대표 검토를 거친 시안과 견적을 이메일로 보내드립니다.</p>
+        </li>
+        <li class="process-card">
+          <span class="process-ghost" aria-hidden="true">03</span>
+          <span class="process-step">[ STEP 03 ]</span>
+          <h3>제작·검증</h3>
+          <p>내용을 채우고 휴대폰·PC에서 화면과 링크·버튼이 제대로 작동하는지 꼼꼼히 확인합니다.</p>
+        </li>
+        <li class="process-card">
+          <span class="process-ghost" aria-hidden="true">04</span>
+          <span class="process-step">[ STEP 04 ]</span>
+          <h3>전달·운영 안내</h3>
+          <p>완성된 페이지와 사용 방법을 전달드리고, 이후 수정·운영이 필요할 때 어떻게 하면 되는지까지 안내합니다.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section-dark" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono-label">[ 04 · FAQ ]</span>
+        <h2 id="faq-title">자주 묻는 질문</h2>
+        <p>처음 문의하실 때 많이 궁금해하시는 네 가지를 모았습니다. 질문을 누르면 답을 펼쳐 볼 수 있습니다.</p>
+      </div>
+
+      <div class="faq-list">
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">Q1</span>
+            <span class="faq-question">자료나 기획서가 없어도 상담 가능한가요?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-a">
+            <p>네, 괜찮습니다. 이메일로 업종과 매장 이름, 어떤 손님께 무엇을 알리고 싶은지만 보내 주셔도 목적을 함께 정리해 드립니다. 사진·문구·자료는 준비되신 대로 하나씩 보태 가면 됩니다.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">Q2</span>
+            <span class="faq-question">시안 확인까지 얼마나 걸리나요?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-a">
+            <p>작업 범위와 준비된 자료에 따라 달라집니다. 문의 내용을 1차 정리·분석한 뒤 가능한 일정을 솔직하게 안내드리고, 일정이 밀릴 상황이면 미리 말씀드립니다.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">Q3</span>
+            <span class="faq-question">문의하면 누가, 어떻게 답변하나요? 영업 전화는 없나요?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-a">
+            <p>이메일로 편하게 문의하시면 전담 AI 운영 시스템이 요청과 자료를 1차로 정리·분석한 뒤, 대표가 최종 검토를 거쳐 시안과 견적을 빠르고 정확하게 회신드립니다. 영업 전화나 부담스러운 권유는 없습니다.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span class="faq-q">Q4</span>
+            <span class="faq-question">어떤 업종/지역까지 가능한가요?</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="faq-a">
+            <p>전남 순천·광양·여수 지역 소상공인은 물론, 전국 어디서나 온라인 협업이 가능합니다. 매장·식당·서비스·소규모 사업체 등 자영업·소상공인의 홈페이지 제작과 지역 홍보를 주로 다룹니다.</p>
+          </div>
+        </details>
+
+      </div>
+
+      <div class="faq-assure">
+        <span class="assure-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+        </span>
+        <p><strong>안심하고 문의하세요.</strong> 영업 전화도, 과장된 수치도, 가짜 후기도 없습니다. 문의는 이메일로만 받으며, 1차 정리·분석 후 대표 검토를 거쳐 빠르고 정확하게 회신드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section-light" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact-card">
+        <div class="contact-copy">
+          <span class="mono-label">[ 05 · CONTACT ]</span>
+          <h2 id="contact-title">협업 · 문의</h2>
+          <p>소상공인 홈페이지 제작, 지역 홍보 패키지, 콘텐츠 제휴, 5060 여행 일정표 의뢰 등 필요한 내용을 이메일로 편하게 보내 주세요. 1차 정리·분석 후 대표 검토를 거쳐 순차적으로 회신드립니다.</p>
+          <ul class="contact-facts">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>대표 김종길 · AI 비즈니스랩</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>전남 순천·광양·여수 및 전국 온라인 협업</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>문의 채널: 이메일 접수</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-action">
+          <span class="mail-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+            </svg>
+          </span>
+          <span class="label">E-MAIL</span>
+          <span class="contact-email">jongill2182@gmail.com</span>
+          <a class="btn btn-primary" href="mailto:jongill2182@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
+            </svg>
+            이메일로 문의하기
+          </a>
+          <p class="contact-note">메일 앱이 열리지 않는 경우 위 주소를 복사해 보내 주세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#04121f" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l2.4 5.1L20 9.3l-4 3.9.9 5.6L12 16.2 7.1 18.8 8 13.2 4 9.3l5.6-1.2L12 3z"/>
+        </svg>
+      </span>
+      <span>AI 비즈니스랩</span>
+    </div>
+    <p class="footer-copy">© 2026 AI 비즈니스랩 · 대표 김종길</p>
+    <a class="footer-top" href="#top">맨 위로 ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>

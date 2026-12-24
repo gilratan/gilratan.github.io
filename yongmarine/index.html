@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a192f">
+<meta name="color-scheme" content="light">
+<title>용마린 (YONG MARINE) | 소형선박·선박 엔진·등록/폐기 원스톱</title>
+<meta name="description" content="용마린(YONG MARINE) — 전남 광양시 백운1로 219. 소형선박 판매, 선박 엔진(혼다마린 선외기 등) 판매·수리, 선박 등록·폐기 처리 원스톱 서비스. 광양·순천·여수·남해·고흥·녹동·제주 권역 대응. 상담 061-792-4525.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="용마린 (YONG MARINE) | 소형선박·선박 엔진·등록/폐기 원스톱">
+<meta property="og:description" content="소형선박 판매·선박 엔진 판매/수리·선박 등록/폐기 처리. 광양·순천·여수·남해·고흥·녹동·제주 권역 대응. 전화 061-792-4525.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230a192f'/%3E%3Ccircle cx='24' cy='22' r='12' fill='none' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Cpolygon points='24,10 28,22 24,19 20,22' fill='%2338bdf8'/%3E%3Cpath d='M8 39c4 2.4 8 2.4 12 0s8-2.4 12 0 8 2.4 8 0' fill='none' stroke='%2338bdf8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --navy:#0a192f;
+    --navy-deep:#071426;
+    --navy-700:#10284a;
+    --navy-600:#173660;
+    --ocean:#0ea5e9;
+    --ocean-dark:#0284c7;
+    --ocean-deep:#0369a1;
+    --ocean-light:#38bdf8;
+    --sky-pale:#7dd3fc;
+    --sky-100:#e0f2fe;
+    --steel:#f4f7fb;
+    --steel-2:#e8eff7;
+    --white:#ffffff;
+    --ink:#0b1b30;
+    --slate:#33475f;
+    --muted:#5a6f87;
+    --line:#d8e3ef;
+    --header-h:72px;
+    --radius:18px;
+    --shadow:0 18px 44px -28px rgba(11,27,48,.38), 0 2px 6px rgba(11,27,48,.04);
+    --shadow-dark:0 30px 70px -30px rgba(7,20,38,.65);
+    --font:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Nanum Gothic",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;}
+
+  html{
+    scroll-behavior:smooth;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+    overflow-x:clip;
+    background:var(--navy);
+  }
+
+  body{
+    margin:0;
+    position:relative;
+    font-family:var(--font);
+    font-size:16.5px;
+    line-height:1.7;
+    color:var(--ink);
+    background:var(--steel);
+    letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  img,svg{max-width:100%;}
+  a{color:inherit;}
+  h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;}
+  ul,ol{padding:0;list-style:none;}
+  button{font-family:inherit;}
+
+  ::selection{background:rgba(14,165,233,.28);color:inherit;}
+
+  a:focus-visible,button:focus-visible{
+    outline:3px solid var(--ocean-light);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  .skip-link{
+    position:absolute;left:-9999px;top:0;z-index:300;
+    background:#fff;color:var(--navy);font-weight:800;
+    padding:12px 18px;border-radius:0 0 12px 0;text-decoration:none;
+  }
+  .skip-link:focus{left:0;}
+
+  .container{
+    width:100%;
+    max-width:1180px;
+    margin-inline:auto;
+    padding-inline:clamp(18px,4vw,32px);
+  }
+
+  /* ============ Header ============ */
+  .site-header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    height:var(--header-h);
+    display:flex;
+    align-items:center;
+    background:rgba(8,20,38,.74);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-bottom:1px solid rgba(148,197,255,.14);
+    transition:background .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .site-header.scrolled{
+    background:rgba(8,20,38,.95);
+    box-shadow:0 12px 34px -22px rgba(0,0,0,.75);
+  }
+  .header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    width:100%;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    color:#fff;
+    text-decoration:none;
+    flex-shrink:0;
+  }
+  .brand-mark{width:38px;height:38px;display:block;flex-shrink:0;}
+  .brand-text{display:flex;flex-direction:column;line-height:1.08;}
+  .brand-name{font-weight:900;font-size:1.14rem;letter-spacing:.02em;color:#fff;}
+  .brand-sub{font-size:.6rem;letter-spacing:.26em;color:var(--sky-pale);font-weight:700;margin-top:2px;}
+
+  .nav{
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+  .nav-link{
+    color:#cbd8ea;
+    text-decoration:none;
+    font-size:.93rem;
+    font-weight:650;
+    padding:8px 13px;
+    border-radius:8px;
+    position:relative;
+    transition:color .2s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .nav-link:hover{color:#fff;background:rgba(56,189,248,.1);}
+  .nav-link.active{color:#fff;}
+  .nav-link.active::after{
+    content:"";
+    position:absolute;
+    left:13px;right:13px;bottom:2px;
+    height:2px;border-radius:2px;
+    background:var(--ocean-light);
+  }
+  .nav-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-left:8px;
+    background:var(--ocean);
+    color:#fff;
+    font-weight:800;
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:999px;
+    font-size:.9rem;
+    white-space:nowrap;
+    box-shadow:0 10px 24px -10px rgba(14,165,233,.8);
+    transition:background .2s ease, transform .2s ease;
+  }
+  .nav-cta svg{width:16px;height:16px;}
+  .nav-cta:hover{background:var(--ocean-dark);transform:translateY(-1px);}
+
+  .nav-toggle{
+    display:none;
+    align-items:center;
+    justify-content:center;
+    width:44px;height:44px;
+    border-radius:12px;
+    border:1px solid rgba(125,211,252,.35);
+    background:rgba(255,255,255,.06);
+    color:#e6f4ff;
+    cursor:pointer;
+    flex-shrink:0;
+    padding:0;
+  }
+  .nav-toggle svg{width:22px;height:22px;}
+  .nav-toggle .icon-close{display:none;}
+  .nav-toggle[aria-expanded="true"] .icon-open{display:none;}
+  .nav-toggle[aria-expanded="true"] .icon-close{display:block;}
+
+  /* ============ Buttons ============ */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-weight:800;
+    font-size:1rem;
+    line-height:1.25;
+    text-decoration:none;
+    border-radius:14px;
+    padding:15px 22px;
+    border:1px solid transparent;
+    cursor:pointer;
+    text-align:center;
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .btn svg{width:20px;height:20px;flex-shrink:0;}
+  .btn-primary{
+    background:linear-gradient(135deg,#0ea5e9,#0284c7);
+    color:#fff;
+    box-shadow:0 16px 34px -14px rgba(14,165,233,.85);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 42px -14px rgba(14,165,233,.9);}
+  .btn-ghost{
+    background:rgba(255,255,255,.06);
+    color:#e6f4ff;
+    border-color:rgba(125,211,252,.4);
+  }
+  .btn-ghost:hover{background:rgba(56,189,248,.14);border-color:var(--sky-pale);transform:translateY(-2px);}
+  .btn-navy{background:var(--navy);color:#fff;box-shadow:0 14px 30px -16px rgba(10,25,47,.8);}
+  .btn-navy:hover{background:var(--navy-700);transform:translateY(-2px);}
+  .btn-sm{padding:12px 18px;font-size:.92rem;border-radius:12px;}
+  .btn-sm svg{width:17px;height:17px;}
+
+  /* ============ Hero ============ */
+  .hero{
+    position:relative;
+    padding:calc(var(--header-h) + clamp(54px,8vw,92px)) 0 clamp(112px,12vw,156px);
+    color:#e6eef9;
+    background:
+      radial-gradient(1100px 620px at 78% 16%, rgba(14,165,233,.24), transparent 62%),
+      radial-gradient(820px 520px at 6% 92%, rgba(56,189,248,.12), transparent 62%),
+      linear-gradient(160deg,#071426 0%,#0a192f 46%,#0d2544 100%);
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background-image:
+      linear-gradient(rgba(148,197,255,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,197,255,.055) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 30%, #000 25%, transparent 76%);
+    mask-image:radial-gradient(ellipse at 50% 30%, #000 25%, transparent 76%);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    z-index:2;
+    display:grid;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    gap:clamp(24px,4vw,48px);
+    align-items:center;
+  }
+  .hero-copy{min-width:0;}
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:.74rem;
+    font-weight:800;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--ocean-dark);
+    line-height:1.4;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px;height:2px;
+    border-radius:2px;
+    background:currentColor;
+    flex-shrink:0;
+  }
+  .eyebrow.light{color:var(--sky-pale);}
+
+  .hero h1{
+    margin-top:18px;
+    font-size:clamp(2.5rem,6.4vw,4.4rem);
+    font-weight:900;
+    line-height:1.04;
+    letter-spacing:-.02em;
+    color:#fff;
+  }
+  .hero h1 .en{
+    display:inline-block;
+    font-size:clamp(.95rem,1.6vw,1.25rem);
+    font-weight:700;
+    letter-spacing:.16em;
+    color:var(--sky-pale);
+    vertical-align:middle;
+    margin-left:.2em;
+    white-space:nowrap;
+    overflow-wrap:normal;
+  }
+  .hero-tagline{
+    margin-top:18px;
+    font-size:clamp(1.14rem,2.2vw,1.55rem);
+    font-weight:750;
+    line-height:1.45;
+    color:#dbeafe;
+    letter-spacing:-.01em;
+  }
+  .hero-desc{
+    margin-top:14px;
+    max-width:54ch;
+    font-size:1.02rem;
+    color:#9fb3cc;
+  }
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:30px;
+  }
+  .hero-facts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 22px;
+    margin-top:28px;
+  }
+  .hero-facts li{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:.9rem;
+    font-weight:650;
+    color:#a9bfd8;
+  }
+  .hero-facts svg{width:17px;height:17px;color:var(--ocean-light);flex-shrink:0;}
+
+  .hero-visual{
+    min-width:0;
+    width:100%;
+    max-width:600px;
+    margin-inline:auto;
+  }
+  .hero-visual svg{display:block;width:100%;height:auto;}
+  .hero-visual .ship-group{will-change:transform;}
+
+  .hero-waves{
+    position:absolute;
+    left:0;right:0;bottom:-1px;
+    z-index:1;
+    line-height:0;
+    pointer-events:none;
+  }
+  .hero-waves svg{display:block;width:100%;height:clamp(48px,7vw,88px);}
+
+  @media (prefers-reduced-motion: no-preference){
+    .hero-visual .ship-group{animation:bob 6.5s ease-in-out infinite;}
+    .hero-visual .wave-move{animation:drift 9s ease-in-out infinite alternate;}
+    .hero-visual .glow-pulse{animation:pulse 7s ease-in-out infinite;}
+    .hero-visual .route-dash{animation:routeDash 4s linear infinite;}
+    @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+    @keyframes drift{0%{transform:translateX(-8px);}100%{transform:translateX(8px);}}
+    @keyframes pulse{0%,100%{opacity:.85;}50%{opacity:1;}}
+    @keyframes routeDash{to{stroke-dashoffset:-28;}}
+  }
+
+  /* ============ Sections ============ */
+  .section{padding:clamp(64px,9vw,112px) 0;scroll-margin-top:calc(var(--header-h) + 8px);}
+  .section-light{background:var(--steel);}
+  .section-white{background:#fff;}
+  .section-dark{
+    position:relative;
+    color:#dce8f7;
+    background:
+      radial-gradient(900px 520px at 86% 8%, rgba(14,165,233,.2), transparent 62%),
+      linear-gradient(180deg,#081426 0%,#0a192f 58%,#0c2242 100%);
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .section-dark::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    z-index:-1;
+    background-image:
+      linear-gradient(rgba(148,197,255,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,197,255,.05) 1px, transparent 1px);
+    background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(ellipse at 70% 25%, #000 20%, transparent 72%);
+    mask-image:radial-gradient(ellipse at 70% 25%, #000 20%, transparent 72%);
+    pointer-events:none;
+  }
+
+  .section-head{max-width:760px;margin-bottom:clamp(30px,4.6vw,52px);}
+  .section-head h2{
+    margin-top:14px;
+    font-size:clamp(1.8rem,3.6vw,2.6rem);
+    font-weight:850;
+    line-height:1.22;
+    letter-spacing:-.025em;
+    color:var(--ink);
+  }
+  .section-lead{
+    margin-top:14px;
+    font-size:1.03rem;
+    color:var(--muted);
+    max-width:64ch;
+  }
+  .section-dark .section-head h2{color:#fff;}
+  .section-dark .section-head .section-lead{color:#9fb3cc;}
+
+  /* ============ About ============ */
+  .about-grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:clamp(22px,4vw,48px);
+    align-items:start;
+  }
+  .strengths{display:grid;gap:16px;}
+  .strength{
+    display:flex;
+    gap:18px;
+    padding:24px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+  }
+  .strength-icon{
+    width:52px;height:52px;
+    flex-shrink:0;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#e0f2fe,#bae6fd);
+    color:var(--ocean-deep);
+  }
+  .strength-icon svg{width:26px;height:26px;}
+  .strength-body{min-width:0;}
+  .strength .k{
+    display:block;
+    font-size:.66rem;
+    font-weight:800;
+    letter-spacing:.18em;
+    color:var(--ocean-dark);
+    margin-bottom:3px;
+  }
+  .strength h3{
+    font-size:1.14rem;
+    font-weight:800;
+    color:var(--ink);
+    line-height:1.4;
+    letter-spacing:-.015em;
+  }
+  .strength p{
+    margin-top:8px;
+    font-size:.95rem;
+    color:var(--slate);
+  }
+
+  .info-card{
+    position:relative;
+    overflow:hidden;
+    padding:clamp(22px,3vw,32px);
+    border-radius:22px;
+    color:#dbe7f5;
+    background:linear-gradient(160deg,#0a192f 0%,#10294b 100%);
+    box-shadow:var(--shadow-dark);
+  }
+  .info-card::after{
+    content:"";
+    position:absolute;
+    right:-70px;top:-70px;
+    width:230px;height:230px;
+    border-radius:50%;
+    border:1px solid rgba(125,211,252,.2);
+    box-shadow:0 0 0 30px rgba(125,211,252,.05), 0 0 0 64px rgba(125,211,252,.035);
+    pointer-events:none;
+  }
+  .info-card-head{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:.2em;
+    color:var(--sky-pale);
+    text-transform:uppercase;
+  }
+  .info-card-head::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px;}
+  .info-card h3{
+    position:relative;
+    z-index:1;
+    margin-top:10px;
+    font-size:1.3rem;
+    font-weight:850;
+    color:#fff;
+    letter-spacing:-.015em;
+  }
+  .info-list{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    margin-top:16px;
+  }
+  .info-list dt,.info-list dd{
+    padding:11px 0;
+    border-top:1px solid rgba(148,197,255,.14);
+    font-size:.92rem;
+    line-height:1.55;
+  }
+  .info-list dt{
+    padding-right:18px;
+    color:var(--sky-pale);
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .info-list dd{color:#dbe7f5;min-width:0;overflow-wrap:anywhere;}
+  .info-list dd a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(125,211,252,.45);}
+  .info-list dd a:hover{color:var(--sky-pale);}
+  .info-note{
+    position:relative;
+    z-index:1;
+    margin-top:14px;
+    font-size:.8rem;
+    line-height:1.65;
+    color:#8fa8c4;
+  }
+  .info-note a{color:var(--sky-pale);}
+
+  /* ============ Scope (주요 서비스) ============ */
+  .scope-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+  }
+  .scope-card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    padding:26px;
+    border-radius:20px;
+    border:1px solid rgba(125,211,252,.16);
+    background:linear-gradient(180deg, rgba(255,255,255,.065), rgba(255,255,255,.022));
+    transition:transform .25s ease, border-color .25s ease, background .25s ease;
+    overflow:hidden;
+  }
+  .scope-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(56,189,248,.5);
+    background:linear-gradient(180deg, rgba(56,189,248,.14), rgba(255,255,255,.03));
+  }
+  .scope-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .scope-icon{
+    width:48px;height:48px;
+    flex-shrink:0;
+    border-radius:13px;
+    display:grid;
+    place-items:center;
+    color:var(--sky-pale);
+    background:rgba(56,189,248,.14);
+    border:1px solid rgba(125,211,252,.25);
+  }
+  .scope-icon svg{width:24px;height:24px;}
+  .scope-num{
+    font-size:.76rem;
+    font-weight:800;
+    letter-spacing:.14em;
+    color:rgba(125,211,252,.65);
+    padding-top:4px;
+  }
+  .scope-card h3{
+    margin-top:20px;
+    font-size:1.18rem;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:-.015em;
+  }
+  .scope-card .en{
+    display:block;
+    margin-top:4px;
+    font-size:.68rem;
+    font-weight:700;
+    letter-spacing:.16em;
+    color:var(--sky-pale);
+    text-transform:uppercase;
+  }
+  .scope-card p{
+    flex:1;
+    margin-top:12px;
+    font-size:.95rem;
+    color:#a9bfd8;
+  }
+  .scope-link{
+    margin-top:18px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    align-self:flex-start;
+    font-size:.88rem;
+    font-weight:750;
+    color:var(--sky-pale);
+    text-decoration:none;
+    transition:color .2s ease, gap .2s ease;
+  }
+  .scope-link svg{width:15px;height:15px;}
+  .scope-link:hover{color:#fff;gap:10px;}
+
+  .region-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:14px;
+  }
+  .region-tags li{
+    padding:4px 12px;
+    border-radius:999px;
+    border:1px solid rgba(125,211,252,.3);
+    background:rgba(56,189,248,.12);
+    color:#bae6fd;
+    font-size:.82rem;
+    font-weight:700;
+    line-height:1.4;
+  }
+
+  .scope-note{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin-top:22px;
+    font-size:.84rem;
+    line-height:1.7;
+    color:#8fa8c4;
+  }
+  .scope-note svg{width:17px;height:17px;flex-shrink:0;margin-top:3px;color:rgba(125,211,252,.8);}
+  .scope-note a{color:var(--sky-pale);}
+
+  /* ============ Process ============ */
+  .steps{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:18px;
+  }
+  .steps::before{
+    content:"";
+    position:absolute;
+    top:51px;
+    left:9%;right:9%;
+    height:2px;
+    background:linear-gradient(90deg, rgba(14,165,233,.12), rgba(14,165,233,.55), rgba(14,165,233,.12));
+    z-index:0;
+  }
+  .step{
+    position:relative;
+    z-index:1;
+    padding:22px 20px 22px;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  }
+  .step:hover{transform:translateY(-4px);border-color:rgba(14,165,233,.5);box-shadow:0 22px 46px -26px rgba(14,165,233,.5), 0 2px 6px rgba(11,27,48,.04);}
+  .step-num{
+    width:58px;height:58px;
+    display:grid;
+    place-items:center;
+    margin-bottom:16px;
+    border-radius:50%;
+    border:4px solid #fff;
+    background:linear-gradient(135deg,#0ea5e9,#0369a1);
+    color:#fff;
+    font-weight:900;
+    font-size:1.05rem;
+    letter-spacing:.02em;
+    box-shadow:0 10px 22px -10px rgba(14,165,233,.65);
+  }
+  .step-k{
+    display:block;
+    font-size:.66rem;
+    font-weight:800;
+    letter-spacing:.2em;
+    color:var(--ocean-dark);
+  }
+  .step h3{
+    margin-top:4px;
+    font-size:1.1rem;
+    font-weight:800;
+    color:var(--ink);
+    letter-spacing:-.015em;
+  }
+  .step p{
+    margin-top:10px;
+    font-size:.93rem;
+    color:var(--slate);
+  }
+  .process-note{
+    margin-top:22px;
+    font-size:.86rem;
+    color:var(--muted);
+    display:flex;
+    align-items:flex-start;
+    gap:8px;
+  }
+  .process-note svg{width:16px;height:16px;flex-shrink:0;margin-top:3px;color:var(--ocean-dark);}
+
+  /* ============ CTA band ============ */
+  .cta-band{
+    position:relative;
+    overflow:hidden;
+    padding:clamp(44px,6.5vw,72px) 0;
+    color:#fff;
+    background:linear-gradient(120deg,#0a192f 0%,#0d2b4f 52%,#0369a1 100%);
+    scroll-margin-top:calc(var(--header-h) + 8px);
+  }
+  .cta-band::before{
+    content:"";
+    position:absolute;
+    right:-120px;top:50%;
+    width:420px;height:420px;
+    transform:translateY(-50%);
+    border-radius:50%;
+    border:1px solid rgba(125,211,252,.18);
+    box-shadow:0 0 0 46px rgba(125,211,252,.045), 0 0 0 104px rgba(125,211,252,.03);
+    pointer-events:none;
+  }
+  .cta-inner{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px 40px;
+    flex-wrap:wrap;
+  }
+  .cta-copy{flex:1 1 380px;min-width:0;}
+  .cta-copy .eyebrow{color:var(--sky-pale);}
+  .cta-copy h2{
+    margin-top:10px;
+    font-size:clamp(1.5rem,3.1vw,2.15rem);
+    font-weight:850;
+    letter-spacing:-.02em;
+    line-height:1.3;
+  }
+  .cta-copy p{margin-top:8px;font-size:.98rem;color:#bcd4ec;}
+  .cta-actions{
+    flex:0 1 340px;
+    min-width:min(280px,100%);
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .cta-phone{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-size:clamp(1.5rem,3.4vw,2.1rem);
+    font-weight:900;
+    letter-spacing:.02em;
+    color:#fff;
+    text-decoration:none;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  .cta-phone svg{width:26px;height:26px;color:var(--sky-pale);flex-shrink:0;}
+  .cta-phone:hover{color:var(--sky-pale);}
+
+  /* ============ Location ============ */
+  .loc-grid{
+    display:grid;
+    grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+    gap:clamp(22px,4vw,44px);
+    align-items:stretch;
+  }
+  .contact-list{display:grid;gap:12px;align-content:start;}
+  .contact-item{
+    display:flex;
+    gap:15px;
+    align-items:flex-start;
+    padding:18px 20px;
+    background:#f8fafd;
+    border:1px solid var(--line);
+    border-radius:16px;
+  }
+  .contact-icon{
+    width:42px;height:42px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    background:var(--sky-100);
+    color:var(--ocean-deep);
+  }
+  .contact-icon svg{width:21px;height:21px;}
+  .contact-body{min-width:0;flex:1;}
+  .contact-body .label{
+    display:block;
+    font-size:.7rem;
+    font-weight:800;
+    letter-spacing:.16em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .contact-body .value{
+    display:block;
+    margin-top:3px;
+    font-size:1.03rem;
+    font-weight:750;
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-user-select:text;
+    user-select:text;
+  }
+  .contact-body a.value{text-decoration:none;}
+  .contact-body a.value:hover{color:var(--ocean-dark);}
+  .contact-body .sub{margin-top:2px;font-size:.86rem;color:var(--muted);}
+  .contact-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:10px;
+  }
+  .mini-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:8px 12px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--navy);
+    font-size:.84rem;
+    font-weight:750;
+    text-decoration:none;
+    cursor:pointer;
+    line-height:1.3;
+    transition:border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .mini-btn svg{width:15px;height:15px;flex-shrink:0;}
+  .mini-btn:hover{border-color:var(--ocean);color:var(--ocean-dark);}
+
+  .map-frame{
+    position:relative;
+    min-height:380px;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:#eaf3fb;
+    box-shadow:var(--shadow);
+  }
+  .map-frame > svg{
+    position:absolute;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+  }
+  .map-badge{
+    position:absolute;
+    top:14px;left:14px;
+    z-index:2;
+    padding:6px 12px;
+    border-radius:999px;
+    font-size:.76rem;
+    font-weight:800;
+    letter-spacing:.02em;
+    color:var(--navy);
+    background:rgba(255,255,255,.92);
+    box-shadow:0 6px 18px -8px rgba(11,27,48,.4);
+  }
+  .map-cta{
+    position:absolute;
+    left:14px;right:14px;bottom:14px;
+    z-index:2;
+  }
+  .map-cta .btn{
+    width:100%;
+    padding:13px 18px;
+    font-size:.95rem;
+    border-radius:13px;
+  }
+  .loc-hint{
+    margin-top:14px;
+    font-size:.86rem;
+    color:var(--muted);
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+  }
+  .loc-hint svg{width:16px;height:16px;flex-shrink:0;margin-top:3px;color:var(--ocean-dark);}
+
+  /* ============ Footer ============ */
+  .site-footer{
+    background:var(--navy-deep);
+    color:#8fa8c4;
+    padding:clamp(42px,6vw,64px) 0 26px;
+    position:relative;
+  }
+  .footer-top{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:26px 40px;
+    padding-bottom:28px;
+    border-bottom:1px solid rgba(148,197,255,.12);
+  }
+  .footer-brand{max-width:420px;}
+  .footer-brand .brand{margin-bottom:14px;}
+  .footer-brand p{font-size:.9rem;line-height:1.75;color:#8fa8c4;}
+  .footer-col h4{
+    margin:0 0 10px;
+    font-size:.72rem;
+    font-weight:800;
+    letter-spacing:.2em;
+    color:var(--sky-pale);
+    text-transform:uppercase;
+  }
+  .footer-nav{display:flex;flex-direction:column;gap:4px;}
+  .footer-nav a{
+    color:#c3d5ea;
+    text-decoration:none;
+    font-size:.92rem;
+    font-weight:650;
+    padding:3px 0;
+    transition:color .2s ease;
+  }
+  .footer-nav a:hover{color:#fff;}
+  .footer-contact{font-size:.92rem;line-height:1.9;}
+  .footer-contact a{color:#c3d5ea;text-decoration:none;font-weight:750;}
+  .footer-contact a:hover{color:#fff;}
+  .footer-bottom{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    gap:8px 24px;
+    padding-top:20px;
+    font-size:.79rem;
+    color:#7e96b2;
+  }
+  .footer-bottom .sample{color:#7e96b2;max-width:70ch;}
+
+  /* ============ Mobile sticky action bar ============ */
+  .mobile-bar{display:none;}
+
+  /* ============ Reveal (JS only) ============ */
+  .js .reveal{
+    opacity:0;
+    transform:translateY(16px);
+    transition:opacity .6s ease, transform .6s ease;
+    transition-delay:var(--d, 0s);
+  }
+  .js .reveal.in{opacity:1;transform:none;}
+
+  /* ============ Responsive ============ */
+  @media (max-width:1000px){
+    .about-grid{grid-template-columns:minmax(0,1fr);}
+    .info-card{max-width:720px;}
+    .steps{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .steps::before{display:none;}
+    .loc-grid{grid-template-columns:minmax(0,1fr);}
+    .map-frame{min-height:340px;}
+  }
+
+  @media (max-width:920px){
+    :root{--header-h:62px;}
+    .nav-toggle{display:inline-flex;}
+    .nav{
+      position:fixed;
+      top:var(--header-h);
+      left:0;right:0;
+      z-index:99;
+      flex-direction:column;
+      align-items:stretch;
+      gap:0;
+      padding:8px 18px 18px;
+      background:#0a192f;
+      border-bottom:1px solid rgba(148,197,255,.18);
+      box-shadow:0 28px 44px -22px rgba(0,0,0,.75);
+      max-height:calc(100dvh - var(--header-h));
+      overflow-y:auto;
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+      transform:translateY(-10px);
+      transition:opacity .22s ease, transform .22s ease, visibility .22s ease;
+    }
+    .nav.open{
+      opacity:1;
+      visibility:visible;
+      pointer-events:auto;
+      transform:none;
+    }
+    .nav-link{
+      padding:14px 6px;
+      font-size:1.02rem;
+      border-radius:0;
+      border-bottom:1px solid rgba(148,197,255,.1);
+    }
+    .nav-link.active::after{display:none;}
+    .nav-link.active{color:var(--sky-pale);}
+    .nav-cta{
+      margin:14px 0 0;
+      justify-content:center;
+      padding:14px 16px;
+      font-size:.98rem;
+    }
+    .hero-inner{grid-template-columns:minmax(0,1fr);}
+    .hero-visual{max-width:560px;}
+    .hero{padding-bottom:clamp(100px,15vw,140px);}
+  }
+
+  @media (max-width:700px){
+    .scope-grid{grid-template-columns:minmax(0,1fr);}
+  }
+
+  @media (max-width:600px){
+    body{font-size:16px;}
+    .steps{grid-template-columns:minmax(0,1fr);gap:14px;}
+    .step{display:grid;grid-template-columns:50px minmax(0,1fr);column-gap:14px;padding:18px;}
+    .step-num{width:50px;height:50px;font-size:.95rem;margin-bottom:0;grid-row:1 / span 3;border-width:3px;}
+    .step-k{grid-column:2;padding-top:2px;}
+    .step h3{grid-column:2;}
+    .step p{grid-column:2;}
+    .strength{padding:20px 18px;gap:14px;}
+    .strength-icon{width:46px;height:46px;border-radius:12px;}
+    .strength-icon svg{width:23px;height:23px;}
+    .scope-card{padding:22px 20px;}
+    .info-list dt{padding-right:14px;}
+    .cta-actions{flex:1 1 100%;}
+    .map-frame{min-height:300px;}
+  }
+
+  @media (max-width:520px){
+    .hero-actions{gap:12px;}
+    .hero-actions .btn{flex:1 1 100%;}
+    .brand-name{font-size:1.06rem;}
+    .brand-mark{width:34px;height:34px;}
+    .contact-item{padding:16px;}
+  }
+
+  @media (max-width:760px){
+    .mobile-bar{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      position:fixed;
+      left:0;right:0;bottom:0;
+      z-index:90;
+      padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(7,20,38,.95);
+      -webkit-backdrop-filter:blur(12px);
+      backdrop-filter:blur(12px);
+      border-top:1px solid rgba(125,211,252,.22);
+    }
+    .mobile-bar a{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:13px 8px;
+      border-radius:12px;
+      font-weight:800;
+      font-size:.9rem;
+      gap:6px;
+      text-decoration:none;
+      line-height:1.2;
+      white-space:nowrap;
+    }
+    .mobile-bar .call{
+      background:linear-gradient(135deg,#0ea5e9,#0284c7);
+      color:#fff;
+      box-shadow:0 10px 22px -10px rgba(14,165,233,.8);
+    }
+    .mobile-bar .map{
+      background:rgba(255,255,255,.08);
+      color:#e3f1ff;
+      border:1px solid rgba(125,211,252,.35);
+    }
+    .mobile-bar svg{width:18px;height:18px;flex-shrink:0;}
+    body{padding-bottom:calc(70px + env(safe-area-inset-bottom));}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .js .reveal{opacity:1;transform:none;transition:none;}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "용마린",
+  "alternateName": "YONG MARINE",
+  "description": "전남 광양시 백운1로 219 소재. 소형선박 판매, 선박 엔진(혼다마린 선외기 등) 판매·수리, 선박 등록·폐기 처리 원스톱 서비스. 광양·순천·여수·남해·고흥·녹동·제주 권역 대응.",
+  "telephone": "+82-61-792-4525",
+  "faxNumber": "+82-61-792-2001",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "백운1로 219",
+    "addressLocality": "광양시",
+    "addressRegion": "전라남도",
+    "postalCode": "57814",
+    "addressCountry": "KR"
+  },
+  "areaServed": [
+    {"@type": "City", "name": "광양시"},
+    {"@type": "City", "name": "순천시"},
+    {"@type": "City", "name": "여수시"},
+    {"@type": "AdministrativeArea", "name": "남해군"},
+    {"@type": "AdministrativeArea", "name": "고흥군"},
+    {"@type": "Place", "name": "녹동"},
+    {"@type": "AdministrativeArea", "name": "제주특별자치도"}
+  ],
+  "makesOffer": [
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "소형선박 판매"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "선박 엔진 판매·수리"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "선박 등록·폐기 처리"}}
+  ],
+  "sameAs": "https://naver.me/FDG5aSGN"
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">본문으로 바로가기</a>
+
+<!-- ============ Header ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="용마린 홈으로">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgMark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#38bdf8"/>
+            <stop offset="1" stop-color="#0369a1"/>
+          </linearGradient>
+        </defs>
+        <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#lgMark)"/>
+        <circle cx="24" cy="22" r="12.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.7"/>
+        <polygon points="24,10 28.5,22 24,19.3 19.5,22" fill="#fff"/>
+        <polygon points="24,34 28.5,22 24,24.7 19.5,22" fill="#fff" fill-opacity=".42"/>
+        <path d="M7.5 39.5c4.1 2.5 8.2 2.5 12.3 0s8.2-2.5 12.3 0 8.2 2.5 8.4 0" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-opacity=".9"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">용마린</span>
+        <span class="brand-sub">YONG MARINE</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="primaryNav" aria-label="주요 메뉴">
+      <a class="nav-link" href="#about">회사 소개</a>
+      <a class="nav-link" href="#scope">주요 서비스</a>
+      <a class="nav-link" href="#process">진행 절차</a>
+      <a class="nav-link" href="#location">오시는 길</a>
+      <a class="nav-cta" href="tel:061-792-4525">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+        전화 문의 061-792-4525
+      </a>
+    </nav>
+
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="메뉴 열기">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ Hero ============ -->
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow light">Yong Marine · Small Boat &amp; Marine Engine</span>
+      <h1>용마린 <span class="en">(YONG MARINE)</span></h1>
+      <p class="hero-tagline">소형선박 판매 · 선박 엔진 판매/수리 · 등록·폐기 원스톱</p>
+      <p class="hero-desc">전남 광양시 백운1로 219에서 소형선박과 선박 엔진(혼다마린 선외기 등)을 판매·수리하고, 선박 등록과 폐기 처리까지 한 번에 안내합니다. 광양·순천·여수·남해·고흥·녹동·제주 권역에서 대응합니다.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:061-792-4525">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          전화 문의 (061-792-4525)
+        </a>
+        <a class="btn btn-ghost" href="https://naver.me/FDG5aSGN" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          네이버 지도 길찾기
+        </a>
+      </div>
+
+      <ul class="hero-facts">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          소형선박 판매 · 엔진 수리 · 등록/폐기 원스톱
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          에스디엔 엔진사업부(혼다마린) 대리점 등록
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          광양 · 순천 · 여수 · 남해 · 고흥 · 녹동 · 제주 권역 대응
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <svg viewBox="0 0 640 540" role="img" aria-label="소형 어선과 선외기 엔진, 광양에서 제주로 이어지는 항로를 표현한 일러스트">
+        <defs>
+          <radialGradient id="hvGlow" cx="50%" cy="42%" r="55%">
+            <stop offset="0" stop-color="#38bdf8" stop-opacity=".28"/>
+            <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hvHull" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f8fafc"/>
+            <stop offset="1" stop-color="#94a3b8"/>
+          </linearGradient>
+          <linearGradient id="hvSea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#38bdf8" stop-opacity=".5"/>
+            <stop offset="1" stop-color="#0ea5e9" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="hvGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#7dd3fc"/>
+            <stop offset="1" stop-color="#0284c7"/>
+          </linearGradient>
+          <linearGradient id="hvEngine" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3b4d66"/>
+            <stop offset="1" stop-color="#0f172a"/>
+          </linearGradient>
+          <linearGradient id="hvCabin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#d3e0ee"/>
+          </linearGradient>
+        </defs>
+
+        <circle class="glow-pulse" cx="320" cy="250" r="270" fill="url(#hvGlow)"/>
+
+        <!-- compass rose (background) -->
+        <g transform="translate(320 240)" fill="none">
+          <circle r="212" stroke="#7dd3fc" stroke-opacity=".14"/>
+          <circle r="168" stroke="#7dd3fc" stroke-opacity=".26" stroke-dasharray="3 12"/>
+          <circle r="104" stroke="#7dd3fc" stroke-opacity=".12"/>
+          <g stroke="#7dd3fc" stroke-opacity=".32" stroke-width="2" stroke-linecap="round">
+            <line y1="-212" y2="-192"/>
+            <line y1="-212" y2="-192" transform="rotate(45)"/>
+            <line y1="-212" y2="-192" transform="rotate(90)"/>
+            <line y1="-212" y2="-192" transform="rotate(135)"/>
+            <line y1="-212" y2="-192" transform="rotate(180)"/>
+            <line y1="-212" y2="-192" transform="rotate(225)"/>
+            <line y1="-212" y2="-192" transform="rotate(270)"/>
+            <line y1="-212" y2="-192" transform="rotate(315)"/>
+          </g>
+          <g fill="#38bdf8">
+            <polygon points="0,-150 18,0 0,-20" fill-opacity=".55"/>
+            <polygon points="0,-150 -18,0 0,-20" fill-opacity=".22"/>
+            <polygon points="0,150 18,0 0,20" fill-opacity=".2"/>
+            <polygon points="0,150 -18,0 0,20" fill-opacity=".12"/>
+            <polygon points="150,0 0,18 20,0" fill-opacity=".35"/>
+            <polygon points="150,0 0,-18 20,0" fill-opacity=".16"/>
+            <polygon points="-150,0 0,18 -20,0" fill-opacity=".35"/>
+            <polygon points="-150,0 0,-18 -20,0" fill-opacity=".16"/>
+          </g>
+          <circle r="6" fill="#0a192f" stroke="#7dd3fc" stroke-opacity=".6" stroke-width="2"/>
+        </g>
+
+        <!-- Gwangyang ~ Jeju route arc -->
+        <g>
+          <path class="route-dash" d="M86 300 C 190 150 450 130 554 232" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="3 11" stroke-linecap="round" stroke-opacity=".8"/>
+          <g fill="#bae6fd">
+            <circle cx="141" cy="241" r="4"/>
+            <circle cx="213" cy="200" r="4"/>
+            <circle cx="293" cy="176" r="4"/>
+            <circle cx="375" cy="170" r="4"/>
+            <circle cx="452" cy="180" r="4"/>
+            <circle cx="520" cy="208" r="4"/>
+          </g>
+          <!-- Gwangyang pin -->
+          <text x="86" y="270" text-anchor="middle" fill="#bae6fd" font-size="19" font-weight="800" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif">광양</text>
+          <path d="M86 322s-14-14-14-25a14 14 0 1 1 28 0c0 11-14 25-14 25z" fill="#38bdf8"/>
+          <circle cx="86" cy="297" r="5" fill="#0a192f"/>
+          <!-- Jeju pin -->
+          <text x="560" y="206" text-anchor="middle" fill="#fde68a" font-size="19" font-weight="800" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif">제주</text>
+          <path d="M560 258s-15-15-15-27a15 15 0 1 1 30 0c0 12-15 27-15 27z" fill="#fbbf24"/>
+          <circle cx="560" cy="231" r="5.5" fill="#0a192f"/>
+        </g>
+
+        <!-- horizon -->
+        <line x1="20" y1="412" x2="620" y2="412" stroke="#7dd3fc" stroke-opacity=".25" stroke-dasharray="2 8"/>
+
+        <!-- boat with outboard engine -->
+        <g class="ship-group">
+          <!-- outboard engine (stern, left) -->
+          <rect x="110" y="356" width="28" height="10" rx="5" fill="#475569"/>
+          <path d="M104 378 q0 -12 12 -12 h36 q12 0 12 12 v32 q0 8 -8 8 h-44 q-8 0 -8 -8z" fill="url(#hvEngine)"/>
+          <rect x="107" y="392" width="54" height="7" fill="#0ea5e9"/>
+          <rect x="114" y="372" width="18" height="5" rx="2.5" fill="#7dd3fc" fill-opacity=".55"/>
+          <rect x="124" y="418" width="17" height="56" rx="4" fill="#64748b"/>
+          <rect x="112" y="462" width="40" height="7" rx="3" fill="#475569"/>
+          <path d="M118 469 h30 l8 12 q2 6 -5 6 h-34 q-7 0 -5 -6z" fill="#3b4a5e"/>
+          <rect x="92" y="480" width="26" height="9" rx="4.5" fill="#cbd5e1"/>
+          <path d="M100 484 q-10 -16 -22 -10 q4 10 20 12z" fill="#e2e8f0"/>
+          <path d="M100 487 q-10 16 -22 10 q4 -10 20 -12z" fill="#94a3b8"/>
+
+          <!-- small boat hull -->
+          <path d="M150 436 H490 Q488 462 464 478 H172 Q154 470 150 436Z" fill="url(#hvHull)"/>
+          <path d="M158 452 H482 L478 462 H162 Z" fill="#0ea5e9" fill-opacity=".9"/>
+          <path d="M150 436 H490" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- seats -->
+          <rect x="222" y="422" width="40" height="14" rx="3" fill="#e2e8f0"/>
+          <rect x="282" y="422" width="40" height="14" rx="3" fill="#dbe6f2"/>
+
+          <!-- cabin / console -->
+          <rect x="352" y="380" width="80" height="56" rx="7" fill="url(#hvCabin)"/>
+          <rect x="346" y="372" width="92" height="10" rx="4" fill="#f1f5f9"/>
+          <rect x="362" y="392" width="26" height="22" rx="3" fill="url(#hvGlass)"/>
+          <rect x="396" y="392" width="26" height="22" rx="3" fill="url(#hvGlass)"/>
+          <line x1="392" y1="372" x2="392" y2="340" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="392" cy="334" r="10" fill="#fbbf24" fill-opacity=".18"/>
+          <circle cx="392" cy="334" r="5" fill="#fbbf24"/>
+
+          <!-- fishing rod at bow -->
+          <path d="M478 428 Q520 372 556 330" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+          <path d="M556 330 L556 384" fill="none" stroke="#bae6fd" stroke-opacity=".5" stroke-width="1.2"/>
+
+          <!-- wake -->
+          <path d="M142 478 q20 -8 40 0 M170 486 q26 -8 50 0" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <!-- sea layers -->
+        <path class="wave-move" d="M0 472c40-14 80-14 120 0s80 14 120 0 80-14 120 0 80 14 120 0 80-14 120 0 80 14 80 0v68H0Z" fill="url(#hvSea)"/>
+        <path d="M0 492c40-12 80-12 120 0s80 12 120 0 80-12 120 0 80 12 120 0 80-12 120 0 80 12 80 0v48H0Z" fill="#0ea5e9" fill-opacity=".16"/>
+        <path d="M0 500c40-10 80-10 120 0s80 10 120 0 80-10 120 0 80 10 120 0 80-10 120 0 80 10 80 0" fill="none" stroke="#7dd3fc" stroke-opacity=".55" stroke-width="2.5"/>
+        <path d="M0 520c40-9 80-9 120 0s80 9 120 0 80-9 120 0 80 9 120 0 80-9 120 0 80 9 80 0" fill="none" stroke="#7dd3fc" stroke-opacity=".28" stroke-width="2"/>
+
+        <!-- birds -->
+        <g fill="none" stroke="#bae6fd" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round">
+          <path d="M78 150q10-8 20 0M98 150q10-8 20 0"/>
+          <path d="M540 110q8-7 16 0M556 110q8-7 16 0"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-waves" aria-hidden="true">
+    <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+      <path d="M0 46c120-30 240-30 360 0s240 30 360 0 240-30 360 0 240 30 360 0v44H0Z" fill="#0ea5e9" fill-opacity=".22"/>
+      <path d="M0 62c120-26 240-26 360 0s240 26 360 0 240-26 360 0 240 26 360 0v28H0Z" fill="#f4f7fb"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ============ About ============ -->
+<section class="section section-light" id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Company · 회사 소개</span>
+      <h2>소형선박과 엔진, 등록·폐기까지 한 곳에서</h2>
+      <p class="section-lead">용마린은 전남 광양시 백운1로 219에 자리한 소형선박·선박 엔진 전문 업체입니다. 소형선박 판매와 혼다마린 선외기 등 엔진 판매·수리, 선박 등록과 폐기 처리까지 한 번에 상담하고 처리합니다.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="strengths">
+        <article class="strength reveal">
+          <div class="strength-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>
+          </div>
+          <div class="strength-body">
+            <span class="k">ONE-STOP SERVICE</span>
+            <h3>소형선박·엔진·행정 원스톱</h3>
+            <p>선박 구입 상담부터 엔진 판매·수리, 선박 등록과 폐기 처리까지 한 업체에서 이어서 진행할 수 있습니다.</p>
+          </div>
+        </article>
+
+        <article class="strength reveal" style="--d:.08s">
+          <div class="strength-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><path d="M12 9.4C10 6 10.5 3 12 2.5 13.5 3 14 6 12 9.4zM14.6 12c3.4-2 6.5-1.5 7 0-.5 1.5-3.6 2-7 0zM12 14.6c2 3.4 1.5 6.5 0 7-1.5-.5-2-3.6 0-7zM9.4 12c-3.4 2-6.5 1.5-7 0 .5-1.5 3.6-2 7 0z"/></svg>
+          </div>
+          <div class="strength-body">
+            <span class="k">HONDA MARINE DEALER</span>
+            <h3>혼다마린 선외기 대리점 등록</h3>
+            <p>용마린은 에스디엔 엔진사업부(혼다마린) 대리점으로 등록되어 있습니다. 선외기 판매와 정기 점검·수리를 상담하실 수 있습니다.</p>
+          </div>
+        </article>
+
+        <article class="strength reveal" style="--d:.16s">
+          <div class="strength-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="strength-body">
+            <span class="k">GWANGYANG ~ JEJU</span>
+            <h3>광양~제주 남해안 권역 대응</h3>
+            <p>광양을 거점으로 순천 · 여수 · 남해 · 고흥 · 녹동 · 제주까지. 현장을 오가며 선박과 엔진 상태를 확인하고 상담합니다.</p>
+          </div>
+        </article>
+      </div>
+
+      <aside class="info-card reveal" style="--d:.1s" aria-label="회사 정보 한눈에 보기">
+        <div class="info-card-head">Company Info</div>
+        <h3>한눈에 보기</h3>
+        <dl class="info-list">
+          <dt>상호</dt>
+          <dd>용마린 (YONG MARINE)</dd>
+          <dt>업종</dt>
+          <dd>소형선박 판매 · 선박 엔진 판매/수리 · 선박 등록/폐기</dd>
+          <dt>주소</dt>
+          <dd>전남 광양시 백운1로 219 <span style="color:#8fa8c4">(57814)</span></dd>
+          <dt>대표전화</dt>
+          <dd><a href="tel:061-792-4525">061-792-4525</a></dd>
+          <dt>팩스</dt>
+          <dd>061-792-2001</dd>
+          <dt>대리점</dt>
+          <dd>에스디엔 엔진사업부(혼다마린) 광양 대리점 등록</dd>
+          <dt>권역</dt>
+          <dd>광양 · 순천 · 여수 · 남해 · 고흥 · 녹동 · 제주</dd>
+          <dt>지도</dt>
+          <dd><a href="https://naver.me/FDG5aSGN" target="_blank" rel="noopener">네이버 지도에서 보기</a></dd>
+        </dl>
+        <p class="info-note">대리점 정보는 에스디엔 엔진사업부(혼다마린) 홈페이지 공개 대리점 안내(engine.sdn-i.com/Customer/Agency) 기준입니다.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Scope ============ -->
+<section class="section section-dark" id="scope">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow light">Service · 주요 서비스</span>
+      <h2>소형선박 판매부터 등록·폐기까지, 네 가지 서비스</h2>
+      <p class="section-lead">용마린이 하는 일은 크게 네 가지입니다. 필요한 서비스와 선박·엔진의 상태를 전화로 알려 주시면 확인 후 안내해 드립니다.</p>
+    </div>
+
+    <div class="scope-grid">
+      <article class="scope-card reveal">
+        <div class="scope-top">
+          <div class="scope-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-3 4H6z"/><path d="M7 15V9h7l3 6"/><path d="M9 12h3"/><path d="M2 21c2 1.2 4 1.2 6 0s4-1.2 6 0 4 1.2 6 0"/></svg>
+          </div>
+          <span class="scope-num">01</span>
+        </div>
+        <h3>소형선박 판매</h3>
+        <span class="en">Small Boat Sales</span>
+        <p>신조·중고 소형선박을 용도와 운항 환경에 맞춰 상담하고, 선정부터 인도까지 안내합니다.</p>
+        <a class="scope-link" href="tel:061-792-4525">소형선박 상담 전화
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+      <article class="scope-card reveal" style="--d:.08s">
+        <div class="scope-top">
+          <div class="scope-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><path d="M12 9.4C10 6 10.5 3 12 2.5 13.5 3 14 6 12 9.4zM14.6 12c3.4-2 6.5-1.5 7 0-.5 1.5-3.6 2-7 0zM12 14.6c2 3.4 1.5 6.5 0 7-1.5-.5-2-3.6 0-7zM9.4 12c-3.4 2-6.5 1.5-7 0 .5-1.5 3.6-2 7 0z"/></svg>
+          </div>
+          <span class="scope-num">02</span>
+        </div>
+        <h3>선박 엔진 판매·수리</h3>
+        <span class="en">Outboard &amp; Marine Engine</span>
+        <p>혼다마린 등 선외기 엔진 판매와 정기 점검·수리를 진행합니다. 엔진 증상과 사용 환경을 확인해 필요한 조치를 안내합니다.</p>
+        <a class="scope-link" href="tel:061-792-4525">엔진 상담 전화
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+      <article class="scope-card reveal" style="--d:.16s">
+        <div class="scope-top">
+          <div class="scope-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9.5 9h5M9.5 13h5M9.5 17h3"/></svg>
+          </div>
+          <span class="scope-num">03</span>
+        </div>
+        <h3>선박 등록·폐기 처리</h3>
+        <span class="en">Registration &amp; Disposal</span>
+        <p>선박 등록 절차와 필요 서류부터 노후 선박의 폐기 처리까지. 진행 순서를 안내하고 대행합니다.</p>
+        <a class="scope-link" href="tel:061-792-4525">등록·폐기 상담 전화
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+      <article class="scope-card reveal" style="--d:.24s">
+        <div class="scope-top">
+          <div class="scope-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="6" r="2.2"/><path d="M7.2 16.4c3-2 2.5-6 5-8.5" stroke-dasharray="2 3"/><path d="M13.4 6.6 15.4 4.6"/></svg>
+          </div>
+          <span class="scope-num">04</span>
+        </div>
+        <h3>광양~제주 권역 출장·대응</h3>
+        <span class="en">Service Area</span>
+        <p>광양을 거점으로 남해안~제주 권역의 선박과 엔진 현장을 찾아갑니다. 지역별 일정은 전화로 확인해 주세요.</p>
+        <ul class="region-tags" aria-label="서비스 권역">
+          <li>광양</li><li>순천</li><li>여수</li><li>남해</li><li>고흥</li><li>녹동</li><li>제주</li>
+        </ul>
+        <a class="scope-link" href="tel:061-792-4525">권역 상담 전화
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </article>
+    </div>
+
+    <p class="scope-note reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <span>세부 사양·비용·일정은 선박과 엔진 상태에 따라 달라질 수 있으니 전화 상담으로 확인해 주세요. 대리점 등록 근거: 에스디엔 엔진사업부(혼다마린) 홈페이지 대리점 안내(engine.sdn-i.com/Customer/Agency).</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ Process ============ -->
+<section class="section section-white" id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Process · 진행 절차</span>
+      <h2>상담부터 수리·납품·사후 관리까지, 네 단계</h2>
+      <p class="section-lead">복잡한 절차 없이 전화 한 통에서 시작합니다. 원하시는 서비스를 알려 주시면 점검부터 견적, 처리, 사후 관리까지 이어서 안내합니다.</p>
+    </div>
+
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step-num">01</span>
+        <span class="step-k">STEP 01</span>
+        <h3>유선 상담</h3>
+        <p>선박·엔진의 상태와 원하시는 서비스(판매·수리·등록·폐기)를 전화로 알려 주세요. 061-792-4525로 바로 연결됩니다.</p>
+      </li>
+      <li class="step reveal" style="--d:.08s">
+        <span class="step-num">02</span>
+        <span class="step-k">STEP 02</span>
+        <h3>선박·엔진 점검 및 확인</h3>
+        <p>전화 상담 후 선박과 엔진의 상태를 점검하고 필요한 작업을 확인합니다.</p>
+      </li>
+      <li class="step reveal" style="--d:.16s">
+        <span class="step-num">03</span>
+        <span class="step-k">STEP 03</span>
+        <h3>견적·등록/폐기 안내</h3>
+        <p>확인된 내용을 기준으로 견적과 등록·폐기 절차, 예상 일정을 안내합니다.</p>
+      </li>
+      <li class="step reveal" style="--d:.24s">
+        <span class="step-num">04</span>
+        <span class="step-k">STEP 04</span>
+        <h3>수리·납품 및 사후 관리</h3>
+        <p>협의된 일정에 맞춰 수리와 납품을 진행하고, 이후 사후 관리까지 챙깁니다.</p>
+      </li>
+    </ol>
+
+    <p class="process-note reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <span>점검·수리 일정과 비용은 선박·엔진 상태와 현장 여건에 따라 달라질 수 있습니다.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ CTA band ============ -->
+<section class="cta-band" aria-label="전화 상담 안내">
+  <div class="container cta-inner">
+    <div class="cta-copy reveal">
+      <span class="eyebrow light">Contact</span>
+      <h2>소형선박·엔진·등록·폐기, 전화로 상담하세요</h2>
+      <p>선박 판매, 선외기 엔진 수리, 선박 등록·폐기 처리까지 용마린에 문의하세요.</p>
+    </div>
+    <div class="cta-actions reveal" style="--d:.08s">
+      <a class="cta-phone" href="tel:061-792-4525">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+        061-792-4525
+      </a>
+      <a class="btn btn-ghost btn-sm" href="https://naver.me/FDG5aSGN" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        네이버 지도 길찾기
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Location ============ -->
+<section class="section section-white" id="location">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Location · 오시는 길</span>
+      <h2>광양 거점, 남해안~제주 권역 대응</h2>
+      <p class="section-lead">전남 광양시 백운1로 219에 있습니다. 광양·순천·여수·남해·고흥·녹동·제주 권역의 선박과 엔진을 상담하고, 현장 출장으로 대응합니다.</p>
+    </div>
+
+    <div class="loc-grid">
+      <div class="contact-list">
+        <div class="contact-item reveal">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-body">
+            <span class="label">Address</span>
+            <span class="value">전남 광양시 백운1로 219</span>
+            <span class="sub">우편번호 57814 · 광양 거점</span>
+            <div class="contact-actions">
+              <a class="mini-btn" href="https://naver.me/FDG5aSGN" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+                네이버 지도
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item reveal" style="--d:.06s">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+          </div>
+          <div class="contact-body">
+            <span class="label">Tel</span>
+            <a class="value" href="tel:061-792-4525">061-792-4525</a>
+            <span class="sub">소형선박·엔진·등록/폐기 전화 상담</span>
+            <div class="contact-actions">
+              <a class="mini-btn" href="tel:061-792-4525">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+                바로 전화
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-item reveal" style="--d:.12s">
+          <div class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="9" rx="2"/><path d="M6 14h12v7H6z"/></svg>
+          </div>
+          <div class="contact-body">
+            <span class="label">Fax</span>
+            <span class="value">061-792-2001</span>
+            <span class="sub">문서 송수신용 팩스</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal" style="--d:.08s">
+        <div class="map-frame">
+          <span class="map-badge">위치 약도</span>
+          <svg viewBox="0 0 640 480" preserveAspectRatio="xMidYMid slice" role="img" aria-label="용마린 위치 약도 — 광양시 백운1로 219, 광양 거점">
+            <defs>
+              <linearGradient id="mpWater" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#bae6fd"/>
+                <stop offset="1" stop-color="#7dd3fc"/>
+              </linearGradient>
+              <linearGradient id="mpLand" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f4f9fd"/>
+                <stop offset="1" stop-color="#e6f0fa"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="480" fill="url(#mpLand)"/>
+
+            <!-- city blocks -->
+            <g fill="#dce8f4">
+              <rect x="86" y="112" width="58" height="36" rx="5"/>
+              <rect x="160" y="110" width="44" height="42" rx="5"/>
+              <rect x="96" y="212" width="70" height="44" rx="5"/>
+              <rect x="182" y="206" width="52" height="38" rx="5"/>
+              <rect x="368" y="150" width="52" height="36" rx="5"/>
+              <rect x="392" y="262" width="44" height="36" rx="5"/>
+              <rect x="120" y="342" width="66" height="42" rx="5"/>
+              <rect x="206" y="350" width="48" height="30" rx="5"/>
+              <rect x="330" y="330" width="46" height="34" rx="5"/>
+            </g>
+
+            <!-- minor streets -->
+            <g stroke="#d7e4f1" stroke-width="9" stroke-linecap="round" fill="none">
+              <path d="M40 62H300M44 168H420M40 386H300M112 40V430M250 60V400M436 120V430"/>
+            </g>
+            <g stroke="#e6eef7" stroke-width="3" stroke-linecap="round" fill="none">
+              <path d="M40 104H310M40 236H420M70 40V440M180 60V420M390 90V420"/>
+            </g>
+
+            <!-- water: Gwangyang harbour area -->
+            <path d="M640 0C600 110 560 170 520 230 480 290 470 350 400 390 350 420 300 450 290 480L640 480Z" fill="url(#mpWater)"/>
+            <path d="M640 0C600 110 560 170 520 230 480 290 470 350 400 390 350 420 300 450 290 480" fill="none" stroke="#38bdf8" stroke-width="5" stroke-opacity=".85"/>
+            <path d="M640 34C606 128 566 186 528 244 492 300 480 356 420 398 380 428 340 450 322 480" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 8" stroke-opacity=".7"/>
+
+            <!-- water marks -->
+            <g stroke="#fff" stroke-opacity=".65" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <path d="M556 112q12-8 24 0M578 118q12-8 24 0"/>
+              <path d="M560 292q12-8 24 0M582 298q12-8 24 0"/>
+              <path d="M486 360q12-8 24 0M508 366q12-8 24 0"/>
+              <path d="M416 430q12-8 24 0M438 436q12-8 24 0"/>
+            </g>
+
+            <!-- main road: Baegun 1-ro -->
+            <path d="M-20 372Q160 300 300 258T520 206" fill="none" stroke="#8fa3b8" stroke-width="20" stroke-linecap="round"/>
+            <path d="M-20 372Q160 300 300 258T520 206" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/>
+            <path d="M-20 372Q160 300 300 258T520 206" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="12 10"/>
+
+            <!-- water labels -->
+            <text x="574" y="236" text-anchor="middle" fill="#0369a1" font-size="21" font-weight="800" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif" letter-spacing="1">광양항</text>
+            <text x="548" y="346" text-anchor="middle" fill="#0369a1" font-size="14.5" font-weight="750" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif">여수광양항만</text>
+
+            <!-- road label -->
+            <text x="128" y="318" transform="rotate(-17 128 318)" fill="#44586f" font-size="14" font-weight="750" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif" letter-spacing="1">백운1로</text>
+            <text x="44" y="284" fill="#7488a0" font-size="12" font-weight="650" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif">광양읍 · 시내 방면</text>
+
+            <!-- compass -->
+            <g transform="translate(66 100)">
+              <circle r="25" fill="#ffffff" stroke="#c9dbec" stroke-width="1.5"/>
+              <path d="M0 -14 L6.5 3 L0 -0.5 L-6.5 3 Z" fill="#0ea5e9"/>
+              <path d="M0 14 L6.5 3 L0 -0.5 L-6.5 3 Z" fill="#cbd5e1"/>
+              <text y="-33" text-anchor="middle" fill="#44586f" font-size="12" font-weight="800" font-family="system-ui,sans-serif">N</text>
+            </g>
+
+            <!-- pin -->
+            <ellipse cx="300" cy="260" rx="20" ry="5" fill="#0a192f" fill-opacity=".22"/>
+            <circle cx="300" cy="214" r="42" fill="#0ea5e9" fill-opacity=".12"/>
+            <circle cx="300" cy="214" r="28" fill="#0ea5e9" fill-opacity=".18"/>
+            <path d="M300 258c0 0-24-24-24-42a24 24 0 1 1 48 0c0 18-24 42-24 42z" fill="#0ea5e9" stroke="#ffffff" stroke-width="4"/>
+            <circle cx="300" cy="216" r="8.5" fill="#ffffff"/>
+
+            <!-- label bubble -->
+            <g>
+              <path d="M336 204l-22 20 4-24z" fill="#0a192f"/>
+              <rect x="330" y="140" width="204" height="64" rx="14" fill="#0a192f"/>
+              <text x="348" y="167" fill="#ffffff" font-size="19" font-weight="800" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif">용마린</text>
+              <text x="348" y="188" fill="#9fd3f5" font-size="12.5" font-weight="650" font-family="'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif">광양시 백운1로 219</text>
+            </g>
+          </svg>
+          <div class="map-cta">
+            <a class="btn btn-navy" href="https://naver.me/FDG5aSGN" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              네이버 지도로 바로 열기
+            </a>
+          </div>
+        </div>
+        <p class="loc-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+          <span>위 약도는 위치 안내용 이미지입니다. 정확한 길안내는 ‘네이버 지도’ 버튼으로 확인해 주세요.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="용마린 홈으로">
+          <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="lgMarkF" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#38bdf8"/>
+                <stop offset="1" stop-color="#0369a1"/>
+              </linearGradient>
+            </defs>
+            <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#lgMarkF)"/>
+            <circle cx="24" cy="22" r="12.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.7"/>
+            <polygon points="24,10 28.5,22 24,19.3 19.5,22" fill="#fff"/>
+            <polygon points="24,34 28.5,22 24,24.7 19.5,22" fill="#fff" fill-opacity=".42"/>
+            <path d="M7.5 39.5c4.1 2.5 8.2 2.5 12.3 0s8.2-2.5 12.3 0 8.2 2.5 8.4 0" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-opacity=".9"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">용마린</span>
+            <span class="brand-sub">YONG MARINE</span>
+          </span>
+        </a>
+        <p>소형선박 판매 · 선박 엔진(혼다마린 선외기 등) 판매·수리 · 선박 등록/폐기 처리. 광양·순천·여수·남해·고흥·녹동·제주 권역 대응.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Menu</h4>
+        <nav class="footer-nav" aria-label="푸터 메뉴">
+          <a href="#about">회사 소개</a>
+          <a href="#scope">주요 서비스</a>
+          <a href="#process">진행 절차</a>
+          <a href="#location">오시는 길</a>
+        </nav>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          전남 광양시 백운1로 219<br>
+          T. <a href="tel:061-792-4525">061-792-4525</a><br>
+          F. 061-792-2001<br>
+          <a href="https://naver.me/FDG5aSGN" target="_blank" rel="noopener">네이버 지도에서 보기</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 YONG MARINE. All rights reserved.</span>
+      <span class="sample">본 페이지는 용마린 홈페이지 제작 시안(샘플)입니다. 실제 서비스 내용과 영업 정보는 용마린에 문의해 주세요.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ Mobile sticky bar ============ -->
+<div class="mobile-bar" aria-label="빠른 연결">
+  <a class="call" href="tel:061-792-4525">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+    전화 문의
+  </a>
+  <a class="map" href="https://naver.me/FDG5aSGN" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+    네이버 지도
+  </a>
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  var header = document.getElementById('siteHeader');
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+
+  function closeNav(){
+    if(!nav || !nav.classList.contains('open')) return;
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','메뉴 열기');
+  }
+  function openNav(){
+    nav.classList.add('open');
+    toggle.setAttribute('aria-expanded','true');
+    toggle.setAttribute('aria-label','메뉴 닫기');
+  }
+
+  if(toggle && nav){
+    toggle.addEventListener('click', function(){
+      if(nav.classList.contains('open')){ closeNav(); } else { openNav(); }
+    });
+    nav.addEventListener('click', function(e){
+      var target = e.target;
+      if(target && target.closest && target.closest('a')){ closeNav(); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ closeNav(); }
+    });
+    window.addEventListener('resize', function(){
+      if(window.innerWidth > 920){ closeNav(); }
+    });
+  }
+
+  function onScroll(){
+    if(header){ header.classList.toggle('scrolled', window.scrollY > 12); }
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  /* scroll spy */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-link[href^="#"]'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function setActive(){
+    var cur = null;
+    var marker = window.scrollY + window.innerHeight * 0.3;
+    for(var i = 0; i < sections.length; i++){
+      if(sections[i].offsetTop <= marker){ cur = sections[i]; }
+    }
+    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && sections.length){
+      cur = sections[sections.length - 1];
+    }
+    links.forEach(function(a){
+      a.classList.toggle('active', !!(cur && a.getAttribute('href') === '#' + cur.id));
+    });
+  }
+  window.addEventListener('scroll', setActive, { passive:true });
+  window.addEventListener('resize', setActive);
+  setActive();
+
+  /* reveal on scroll */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+})();
+</script>
+</body>
+</html>

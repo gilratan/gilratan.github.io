@@ -47,3 +47,37 @@ const CITY_DATA=[
 ["Rio de Janeiro","리우데자네이루","BR","GIG",85,"Christ the Redeemer","Sugarloaf Mountain","Feira de São Cristóvão","Copacabana","nature"],
 ["Mexico City","멕시코시티","MX","MEX",75,"Zócalo","National Museum of Anthropology","Mercado de Coyoacán","Chapultepec Park","culture"]
 ].map(([name,ko,country,airport,daily,...rest])=>({name,ko,country,airport,daily,places:rest.slice(0,4),kind:rest[4]}));
+/* Departure city / airport catalog for the origin dropdown. code = IATA (or city code for multi-airport cities); city is stored in config.origin, code in config.originCode. */
+const ORIGIN_DATA=[
+["PUS","Busan","부산","김해","Gimhae","KR"],
+["ICN","Seoul","서울","인천","Incheon","KR"],
+["GMP","Gimpo","김포","","","KR"],
+["CJJ","Cheongju","청주","","","KR"],
+["TAE","Daegu","대구","","","KR"],
+["MWX","Muan","무안","","","KR"],
+["CJU","Jeju","제주","","","KR"],
+["TYO","Tokyo","도쿄","","","JP"],
+["OSA","Osaka","오사카","","","JP"],
+["FUK","Fukuoka","후쿠오카","","","JP"],
+["BKK","Bangkok","방콕","","","TH"],
+["SIN","Singapore","싱가포르","","","SG"],
+["HAN","Hanoi","하노이","","","VN"],
+["DAD","Da Nang","다낭","","","VN"],
+["TPE","Taipei","타이베이","","","TW"],
+["HKG","Hong Kong","홍콩","","","HK"],
+["NYC","New York","뉴욕","","","US"],
+["PAR","Paris","파리","","","FR"],
+["LON","London","런던","","","GB"],
+["SYD","Sydney","시드니","","","AU"],
+["CTS","Sapporo","삿포로","","","JP"],
+["CEB","Cebu","세부","","","PH"],
+["KUL","Kuala Lumpur","쿠알라룸푸르","","","MY"],
+["DPS","Bali","발리","","","ID"],
+["MNL","Manila","마닐라","","","PH"],
+["PVG","Shanghai","상하이","","","CN"],
+["PEK","Beijing","베이징","","","CN"],
+["DXB","Dubai","두바이","","","AE"],
+["IST","Istanbul","이스탄불","","","TR"],
+["LAX","Los Angeles","로스앤젤레스","","","US"],
+["YVR","Vancouver","밴쿠버","","","CA"]
+].map(([code,city,ko,airKo,airEn,cc])=>({code,city,ko,airKo,airEn,cc}));

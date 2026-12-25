@@ -151,6 +151,9 @@ window.COUPANG = [
   {key:"cpPouch",      url:"https://link.coupang.com/a/jJOTXtnIVU"}
 ];
 
+/* Decorative destination emojis (render consistently on Windows/Linux where flag emojis show as letters) */
+window.DEST_EMOJI = {vietnam:"🏮", thailand:"🛕", indonesia:"🌋", malaysia:"🌇", singapore:"🌉", japan:"⛩️", taiwan:"🧋", france:"🗼", spain:"🏛️", italy:"🏟️", turkiye:"🕌", usa:"🗽"};
+
 /* LinkPrice affiliates (승인 2026-12-25): Agoda & USIMSA eSIM */
 window.AGODA_AFF = "https://lpweb.kr/click.php?m=agoda&a=A100712856&l=0000";
 window.USIMSA_AFF = "https://lpweb.kr/click.php?m=usimsa&a=A100712856&l=0000";

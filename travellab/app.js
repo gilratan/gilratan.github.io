@@ -48,7 +48,7 @@ function isCustom(k){ return typeof k === 'string' && k.indexOf('c:') === 0; }
 function destOf(key){
   if (isCustom(key)){
     const nm = key.slice(2);
-    return {id:key, custom:true, flag:'🧭', country:'', countryName:'', name:nm, tag:t('customTag'),
+    return {id:key, custom:true, flag:'🧭', emoji:'🧭', country:'', countryName:'', name:nm, tag:t('customTag'),
       spots:t('customSpots').split('|'), flight:600000, hotel:180000, daily:110000,
       cityId:null, trip:'', sky:'', klook:nm, en:nm};
   }
@@ -56,7 +56,7 @@ function destOf(key){
   const dl = (DESTL[lang] && DESTL[lang][b.id]) || DESTL.en[b.id];
   const sp = SPOTS[b.id] || {default:[]};
   const countryName = ((DESTL[lang] && DESTL[lang]._c && DESTL[lang]._c[b.country]) || ((DESTL.en._c||{})[b.country]) || b.country);
-  return Object.assign({}, b, {name:dl.n, tag:dl.t, countryName, spots: sp[lang] || sp.default});
+  return Object.assign({}, b, {name:dl.n, tag:dl.t, countryName, emoji:(window.DEST_EMOJI && DEST_EMOJI[b.country]) || '🌍', spots: sp[lang] || sp.default});
 }
 function gradFor(id){
   const palettes = [['#0f6b64','#8ec7a4'],['#1c5a72','#e0b37f'],['#2b6a56','#d6c58b'],['#4a5f7a','#d9b28c'],['#5b4b7a','#e3b4a3'],['#2e6e7e','#a9d0c4'],['#7a4a3a','#e2b07c'],['#3c5b4a','#c5d7a4']];
@@ -268,7 +268,7 @@ function destCard(key, selected, attr){
   const d = destOf(key), g = gradFor(d.id);
   const selector = attr || 'data-toggle-dest';
   return '<button type="button" class="dest-card ' + (selected ? 'selected' : '') + '" ' + selector + '="' + esc(key) + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
-    '<div class="dest-art" style="background:linear-gradient(135deg,' + g[0] + ',' + g[1] + ')"><span>' + d.flag + '</span></div>' +
+    '<div class="dest-art" style="background:linear-gradient(135deg,' + g[0] + ',' + g[1] + ')"><span>' + d.emoji + '</span></div>' +
     '<div class="dest-info"><div class="country">' + esc(d.countryName || t('customTag')) + '</div><h3>' + esc(d.name) + '</h3><div class="muted small">' + esc(d.tag) + '</div></div></button>';
 }
 function demoBox(txt){ return '<div class="demo"><b>ⓘ</b> ' + esc(txt) + '</div>'; }
@@ -319,7 +319,7 @@ function selectedDestList(){
   if (!cfg.dests.length) return '';
   return '<ol class="sel-dests">' + cfg.dests.map((k, i) => {
     const d = destOf(k);
-    return '<li><span class="sel-name">' + d.flag + ' <b>' + esc(d.name) + '</b>' + (d.custom ? ' <em class="tag">' + esc(t('customTag')) + '</em>' : '') + '</span>' +
+    return '<li><span class="sel-name">' + d.emoji + ' <b>' + esc(d.name) + '</b>' + (d.custom ? ' <em class="tag">' + esc(t('customTag')) + '</em>' : '') + '</span>' +
       '<span class="sel-tools">' +
       '<button type="button" data-dest-up="' + i + '" aria-label="' + esc(t('moveUp')) + '" ' + (i === 0 ? 'disabled' : '') + '>↑</button>' +
       '<button type="button" data-dest-down="' + i + '" aria-label="' + esc(t('moveDown')) + '" ' + (i === cfg.dests.length - 1 ? 'disabled' : '') + '>↓</button>' +
@@ -329,9 +329,10 @@ function selectedDestList(){
 }
 
 function optionsHtml(items, activeValue, dataAttr, multi){
+  const attr = dataAttr.toLowerCase();
   return '<div class="choices ' + (multi ? 'multi' : '') + '">' + items.map(it => {
     const active = multi ? (cfg[dataAttr] || []).indexOf(it.v) !== -1 : cfg[dataAttr] === it.v;
-    return '<button type="button" class="choice ' + (active ? 'active' : '') + '" data-' + dataAttr + '="' + esc(it.v) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+    return '<button type="button" class="choice ' + (active ? 'active' : '') + '" data-' + attr + '="' + esc(it.v) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
       '<span>' + (it.icon ? '<i class="ci">' + it.icon + '</i>' : '') + esc(it.label) + '</span><span class="mark">' + (active ? '✓' : '○') + '</span></button>';
   }).join('') + '</div>';
 }
@@ -373,9 +374,9 @@ function wizardPage(){
     ].map(p => ({v:p.v, label:t(p.key), icon:p.icon}));
     const budgetNow = Math.round(cfg.budget * rate());
     body = '<h3 class="h3">' + esc(t('purposeLabel')) + '</h3>' + optionsHtml(purposes, cfg.purpose, 'purpose') +
-      '<label class="field"><span>' + esc(t('budgetLabel', {cur:curInfo().cur})) + '</span>' +
+      '<div class="field"><span>' + esc(t('budgetLabel', {cur:curInfo().cur})) + '</span>' +
       '<div class="budget-presets">' + BUDGET_PRESETS.map((b, i) => '<button type="button" class="chipbtn ' + (Math.abs(cfg.budget - b) < 1000 ? 'active' : '') + '" data-budget="' + b + '"><small>' + esc(t('budgetPreset' + (i+1))) + '</small><b>' + esc(fmtKRW(b)) + '</b></button>').join('') + '</div>' +
-      '<input id="budgetInput" type="number" inputmode="numeric" min="0" step="1" value="' + budgetNow + '"></label>' +
+      '<input id="budgetInput" type="number" inputmode="numeric" min="0" step="1" value="' + budgetNow + '" aria-label="' + esc(t('budgetLabel', {cur:curInfo().cur})) + '"></div>' +
       '<label class="field"><span>' + esc(t('stayLabel')) + '</span><select id="staySel">' +
       [3,4,5].map(s => '<option value="' + s + '" ' + (cfg.stay === s ? 'selected' : '') + '>' + esc(stayLabel(s)) + '</option>').join('') + '</select></label>';
   } else if (step === 3){
@@ -470,7 +471,7 @@ function destGuideHtml(){
   return '<section class="section"><h2>' + esc(t('destGuideTitle')) + '</h2>' +
     current.perDest.map((pd, i) => {
       const d = destOf(pd.key);
-      return '<article class="card dest-guide"><div class="dest-guide-head"><span class="dest-emoji">' + d.flag + '</span><div>' +
+      return '<article class="card dest-guide"><div class="dest-guide-head"><span class="dest-emoji">' + d.emoji + '</span><div>' +
         '<div class="country">' + esc((d.countryName || '') + (d.custom ? '' : '')) + '</div><h3>' + esc(d.name) + '</h3><p class="muted">' + esc(d.tag) + '</p></div>' +
         '<span class="tag">' + esc(t('nightsFmt', {n:pd.nights, d:pd.nights+1})) + '</span></div>' +
         '<h4>' + esc(t('destGuideSpots')) + '</h4><ul class="spots">' + d.spots.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' +
@@ -728,8 +729,8 @@ document.addEventListener('click', e => {
   // choice controls
   if (b.dataset && b.dataset.purpose !== undefined){ cfg.purpose = b.dataset.purpose; render(); return; }
   if (b.dataset && b.dataset.pace !== undefined){ cfg.pace = b.dataset.pace; render(); return; }
-  if (b.dataset && b.dataset.outSlot !== undefined){ cfg.outSlot = b.dataset.outSlot; render(); return; }
-  if (b.dataset && b.dataset.backSlot !== undefined){ cfg.backSlot = b.dataset.backSlot; render(); return; }
+  if (b.dataset && b.dataset.outslot !== undefined){ cfg.outSlot = b.dataset.outslot; render(); return; }
+  if (b.dataset && b.dataset.backslot !== undefined){ cfg.backSlot = b.dataset.backslot; render(); return; }
   if (b.dataset && b.dataset.interest !== undefined){
     const v = b.dataset.interest; const i = cfg.interests.indexOf(v);
     if (i === -1) cfg.interests.push(v); else cfg.interests.splice(i, 1);

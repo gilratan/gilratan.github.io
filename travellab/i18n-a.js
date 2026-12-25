@@ -73,7 +73,7 @@ actActive1:"{spot} 액티비티", actActive2:"현지 투어 또는 레저 체험
 actBusiness1:"업무·미팅 일정", actBusiness2:"미팅 후 휴식 또는 짧은 산책",
 actShopping1:"{spot} 쇼핑", actShopping2:"시내 백화점·마켓 탐방",
 actFood1:"현지 시장·노포 탐방", actFood2:"쿠킹 클래스 또는 카페 투어", actSpot:"{spot} 방문",
-actTransfer1:"체크아웃 · {from}에서 {to}로 이동", actTransfer2:"{to} 도착 후 점심", actTransfer3:"숙소 체크인 후 {spot} 산책", actTransfer4:"새 도시에서 첫 저녁 식사",
+actTransfer1:"체크아웃 · {from} → {to} 이동", actTransfer2:"{to} 도착 후 점심", actTransfer3:"숙소 체크인 후 {spot} 산책", actTransfer4:"새 도시에서 첫 저녁 식사",
 actDepartDawn1:"이른 체크아웃 · 공항으로 이동", actDepartDawn2:"공항 도착 · 출국 수속",
 actDepartMorning1:"조식 · 체크아웃 후 공항으로 이동", actDepartMorning2:"공항 도착 · 출국 수속",
 actDepartAfternoon1:"체크아웃 · 짐 보관 후 {spot} 산책", actDepartAirport:"공항으로 이동 · 출국 수속",

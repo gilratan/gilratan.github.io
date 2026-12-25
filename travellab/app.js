@@ -448,7 +448,7 @@ function bookingHtml(){
     {icon:'🎟️', brand:'Klook', cat:t('catTours'), sub:d0.klook + ' · ' + t('openLink'), url:klookCityLink(c.dests[0]), partner:true},
     {icon:'🚐', brand:'Klook', cat:t('catTransport'), sub:d0.klook + ' · ' + t('openLink'), url:klookCityLink(c.dests[0]), partner:true},
     {icon:'🛏️', brand:'Agoda', cat:t('catHotels'), sub:t('openLink'), url:AGODA_AFF, partner:true},
-    {icon:'📶', brand:ko ? '유심사 USIMSA' : 'USIMSA', cat:t('catEsim'), sub:'eSIM · ' + t('openLink'), url:USIMSA_AFF, partner:true}
+    {icon:'📶', brand:ko ? '유심사 USIMSA' : 'USIMSA', cat:t('catEsim'), sub:t('openLink'), url:USIMSA_AFF, partner:true}
   ];
   const compare = [
     {icon:'✈️', brand:'Skyscanner', cat:t('catFlights'), sub:d0.name + ' · ' + t('openLink'), url:skyLink(c, c.dests[0]), partner:false},

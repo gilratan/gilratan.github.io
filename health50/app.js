@@ -463,7 +463,9 @@ function customNutrition(){
 }
 function syncCustom(){
   const inp=$('#foodName');const name=inp?inp.value.trim():'';
-  if(!name||inp.readOnly){if(!name)customFood=null;return}
+  if(!name){customFood=null;return}
+  if(recognizedFood&&recognizedFood.name===name)return;
+  if(FOODS.some(f=>f.name===name))return;
   customFood={name,...customNutrition(),custom:true};
 }
 function currentFood(){
@@ -505,7 +507,10 @@ function bind(){
     });
   };
   inp.addEventListener('click',()=>{if(!inp.readOnly)return;if(list.hidden)show();else close()});
-  inp.addEventListener('blur',()=>setTimeout(()=>{if(!inp.readOnly){inp.readOnly=true;syncCustom();estimate()}close()},200));
+  inp.addEventListener('blur',()=>setTimeout(()=>{
+    if(document.activeElement===inp)return; // '직접 입력'을 눌러 다시 포커스를 잡은 경우는 유지
+    if(!inp.readOnly){inp.readOnly=true;syncCustom();estimate()}close();
+  },200));
   inp.addEventListener('input',()=>{if(!inp.readOnly){syncCustom();estimate()}});
   ['cKcal','cProtein','cCarb','cSodium'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',()=>{syncCustom();estimate()})});
   document.addEventListener('mousedown',e=>{if(!wrap.contains(e.target))close()});
@@ -538,7 +543,7 @@ function bind(){
   });
 
   $('#addBtn').onclick=()=>{
-    syncCustom();
+    if(!$('#foodName').readOnly)syncCustom();
     const e=estimate();
     if(!e){toast('음식 종류를 먼저 골라 주세요.');return}
     const all=loadAll();const key=todayKey();

@@ -52,10 +52,15 @@ const $=s=>document.querySelector(s);
 const esc=x=>String(x??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 let photoData='';
 let recognizedFood=null; // 사진 인식 결과 (사진 전체 기준 추정값)
+let customFood=null;     // 목록에 없어 직접 입력한 음식 {name,kcal,carb,protein,fat,sodium,custom:true}
 let portion=1;      // 0.6 조금, 1 보통, 1.5 많이
 let people=1;       // 나누어 먹은 인원
 
-function todayKey(d=new Date()){return d.toISOString().slice(0,10)}
+// 한국 시간 기준 '오늘' 날짜(YYYY-MM-DD). UTC(toISOString)를 쓰면 새벽 0~9시에 전날로 저장된다.
+function todayKey(d=new Date()){
+  const p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
 function loadAll(){try{return JSON.parse(localStorage.getItem('health50-logs')||'{}')}catch(e){return{}}}
 function saveAll(all){try{localStorage.setItem('health50-logs',JSON.stringify(all))}catch(e){toast('저장 공간이 부족합니다. 오래된 기록을 지워 주세요.')}}
 function todayLogs(){const all=loadAll();return all[todayKey()]||[]}
@@ -334,7 +339,7 @@ async function recognizePhoto(){
       kcal:num(parsed.kcal,5000),carb:num(parsed.carb,500),
       protein:num(parsed.protein,300),fat:num(parsed.fat,300),sodium:num(parsed.sodium,10000)
     };
-    const inp=$('#foodName');inp.value=recognizedFood.name;inp.readOnly=true;
+    const inp=$('#foodName');inp.value=recognizedFood.name;inp.readOnly=true;customFood=null;const cn=$('#customNutri');if(cn)cn.hidden=true;
     estimate();
     setStatus(`✅ 사진 속 음식은 <b>${esc(recognizedFood.name)}</b> 같아요. 아래 예상 칼로리를 확인하고, 양이 다르면 양·인원 선택으로 조절해 주세요. (사진 기준 추정값입니다)`);
     toast('음식을 알아봤어요!');
@@ -368,6 +373,20 @@ function render(){
     <label class="field">2. 음식 종류
       <span class="combo"><input id="foodName" class="combo-input" autocomplete="off" readonly placeholder="눌러서 음식을 고르세요"></span>
     </label>
+    <div id="customNutri" class="notice" hidden>✏ 목록에 없는 음식의 영양 정보를 아는 만큼 적어 주세요. 모르면 비워 두어도 되고, 그때는 0으로 기록됩니다.
+      <label class="field" style="margin-top:12px">칼로리 (kcal)
+        <input type="number" id="cKcal" min="0" max="5000" inputmode="numeric" placeholder="예: 350">
+      </label>
+      <label class="field">단백질 (g)
+        <input type="number" id="cProtein" min="0" max="300" inputmode="numeric" placeholder="예: 20">
+      </label>
+      <label class="field">탄수화물 (g)
+        <input type="number" id="cCarb" min="0" max="500" inputmode="numeric" placeholder="예: 40">
+      </label>
+      <label class="field" style="margin-bottom:0">나트륨 (mg)
+        <input type="number" id="cSodium" min="0" max="10000" inputmode="numeric" placeholder="예: 600">
+      </label>
+    </div>
     <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">3. 얼마나 드셨어요?
       <div class="choice-grid" id="portionGrid">
         <button type="button" class="choice" data-portion="0.6">조금</button>
@@ -438,17 +457,30 @@ function render(){
   bind();
 }
 
+function customNutrition(){
+  const v=id=>{const el=document.getElementById(id);const n=el?Number(el.value):0;return isFinite(n)&&n>0?n:0};
+  return {kcal:v('cKcal'),carb:v('cCarb'),protein:v('cProtein'),fat:0,sodium:v('cSodium')};
+}
+function syncCustom(){
+  const inp=$('#foodName');const name=inp?inp.value.trim():'';
+  if(!name||inp.readOnly){if(!name)customFood=null;return}
+  customFood={name,...customNutrition(),custom:true};
+}
 function currentFood(){
   const name=$('#foodName').value.trim();
+  if(!name)return null;
   if(recognizedFood&&recognizedFood.name===name)return recognizedFood;
-  return FOODS.find(f=>f.name===name)||null;
+  const known=FOODS.find(f=>f.name===name);
+  if(known)return known;
+  if(customFood&&customFood.name===name)return customFood;
+  return null;
 }
 function estimate(){
   const f=currentFood();const box=$('#estimate');
   if(!f){box.textContent='음식을 고르거나, 사진으로 음식 알아보기를 눌러 주세요.';return null}
   const r=portion/people;
   const e={name:f.name,kcal:f.kcal*r,carb:f.carb*r,protein:f.protein*r,fat:f.fat*r,sodium:f.sodium*r};
-  box.innerHTML=`<b>${esc(f.name)}</b> · 예상 <b>${Math.round(e.kcal)} kcal</b><br>탄수화물 ${Math.round(e.carb)}g · 단백질 ${Math.round(e.protein)}g · 지방 ${Math.round(e.fat)}g · 나트륨 ${Math.round(e.sodium).toLocaleString()}mg`;
+  box.innerHTML=`<b>${esc(f.name)}</b>${f.custom?' <span class="small muted">(직접 입력)</span>':''} · 예상 <b>${Math.round(e.kcal)} kcal</b><br>탄수화물 ${Math.round(e.carb)}g · 단백질 ${Math.round(e.protein)}g · 지방 ${Math.round(e.fat)}g · 나트륨 ${Math.round(e.sodium).toLocaleString()}mg`+(f.custom?'<br><span class="small muted">직접 입력한 음식은 영양 정보 칸에 적은 값만 반영됩니다. 모든 값이 0이면 0 kcal로 기록되니, 아는 만큼 적어 주세요.</span>':'');
   return e;
 }
 
@@ -465,14 +497,17 @@ function bind(){
     list.querySelectorAll('.combo-item').forEach(item=>{
       item.addEventListener('click',e=>{
         e.preventDefault();e.stopPropagation();
-        if(item.classList.contains('combo-manual')){close();inp.readOnly=false;inp.value='';inp.focus();return}
-        recognizedFood=null;inp.value=item.textContent.replace(/\s*\d+ kcal\s*$/,'').trim();
+        if(item.classList.contains('combo-manual')){close();inp.readOnly=false;inp.value='';recognizedFood=null;customFood=null;const cn=$('#customNutri');if(cn)cn.hidden=false;inp.focus();estimate();return}
+        recognizedFood=null;customFood=null;const cn=$('#customNutri');if(cn)cn.hidden=true;
+        inp.value=item.textContent.replace(/\s*\d+ kcal\s*$/,'').trim();
         inp.readOnly=true;close();estimate();
       });
     });
   };
   inp.addEventListener('click',()=>{if(!inp.readOnly)return;if(list.hidden)show();else close()});
-  inp.addEventListener('blur',()=>setTimeout(()=>{if(!inp.readOnly){inp.readOnly=true;estimate()}close()},200));
+  inp.addEventListener('blur',()=>setTimeout(()=>{if(!inp.readOnly){inp.readOnly=true;syncCustom();estimate()}close()},200));
+  inp.addEventListener('input',()=>{if(!inp.readOnly){syncCustom();estimate()}});
+  ['cKcal','cProtein','cCarb','cSodium'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',()=>{syncCustom();estimate()})});
   document.addEventListener('mousedown',e=>{if(!wrap.contains(e.target))close()});
   document.addEventListener('touchstart',e=>{if(!wrap.contains(e.target))close()},{passive:true});
 
@@ -503,12 +538,14 @@ function bind(){
   });
 
   $('#addBtn').onclick=()=>{
+    syncCustom();
     const e=estimate();
     if(!e){toast('음식 종류를 먼저 골라 주세요.');return}
     const all=loadAll();const key=todayKey();
     all[key]=all[key]||[];
-    all[key].push({...e,photo:photoData,time:new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})});
-    saveAll(all);photoData='';recognizedFood=null;portion=1;people=1;
+    const {custom:isCustom,...nutri}=e;
+    all[key].push({...nutri,photo:photoData,time:new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})});
+    saveAll(all);photoData='';recognizedFood=null;customFood=null;portion=1;people=1;
     render();toast('기록했어요. 식후 10분 걷기 잊지 마세요!');
     window.scrollTo({top:0,behavior:'smooth'});
   };

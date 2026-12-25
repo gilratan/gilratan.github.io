@@ -48,14 +48,16 @@ const DEFAULTS = {
   subs: {}, subsUnused: false,
   insChecks: {}, penChecks: {}, govChecks: {}
 };
+// DEFAULTS의 중첩 객체(subs·insChecks·penChecks·govChecks)를 매번 새로 복사해 공유를 막는다
+const cloneDefaults = () => JSON.parse(JSON.stringify(DEFAULTS));
 let S = load();
 
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return Object.assign({}, DEFAULTS, JSON.parse(raw));
+    if (raw) return Object.assign(cloneDefaults(), JSON.parse(raw));
   } catch (e) { /* 무시 */ }
-  return Object.assign({}, DEFAULTS);
+  return cloneDefaults();
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* 무시 */ }
@@ -122,7 +124,7 @@ function render() {
     <p class="small muted">고정비는 한 번 줄이면 매달 계속 줄어듭니다. 커피값을 아끼는 것보다 통신 요금제를 한 단계 낮추는 편이 효과가 큽니다.</p>
   </section>
 
-  <section class="card" id="telecom">
+  <section class="card" id="sec-telecom">
     <h2>📱 가족 통신비 진단</h2>
     <div class="field">가족 몇 명이 휴대폰을 쓰나요?
       ${choiceGrid('peopleGrid', [1,2,3,4,5].map(n => ({ v: n, label: n + '명' + (n === 5 ? ' 이상' : '') })), S.people)}
@@ -144,7 +146,7 @@ function render() {
       <div class="small muted">한국정보통신진흥협회가 운영하는 공식 비교 창구입니다.</div></a>
   </section>
 
-  <section class="card" id="insurance">
+  <section class="card" id="sec-insurance">
     <h2>🛡️ 보험 점검</h2>
     ${moneyField('insurance', '가족 전체 월 보험료는 얼마인가요?', S.insurance)}
     ${moneyField('income', '월 소득은 대략 얼마인가요? (선택)', S.income, '소득 대비 보험료 비율을 계산하는 데만 쓰입니다.')}
@@ -289,7 +291,9 @@ function bindChoice(id, key, parse) {
   });
 }
 function bindMoney(id) {
-  const input = document.getElementById(id);
+  // 섹션 앵커가 아니라 입력칸을 정확히 잡는다(중복 id로 섹션을 잡던 버그 방지)
+  const input = document.querySelector('input#' + id);
+  if (!input) return;
   input.oninput = () => { S[id] = num(input.value); save(); update(); };
 }
 function bindChecks(id, key) {
@@ -315,7 +319,7 @@ function bind() {
   };
   document.getElementById('resetBtn').onclick = () => {
     if (confirm('입력하신 숫자와 체크를 모두 지울까요?')) {
-      S = Object.assign({}, DEFAULTS, { subs: {}, insChecks: {}, penChecks: {}, govChecks: {} });
+      S = cloneDefaults();
       save(); render();
     }
   };

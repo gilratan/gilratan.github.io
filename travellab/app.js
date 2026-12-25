@@ -126,6 +126,12 @@ function klookSearch(query){
   const ci = curInfo();
   return klookLink('https://www.klook.com/' + ci.klook + '/search/result/?query=' + encodeURIComponent(query));
 }
+/* Klook destination pages (verified city slugs): https://www.klook.com/destination/c28-tokyo/ */
+function klookCityLink(destKey){
+  const d = destOf(destKey);
+  if (d && d.kslug) return klookLink('https://www.klook.com/destination/' + d.kslug + '/');
+  return klookHome();
+}
 function klookHome(){ return klookLink('https://www.klook.com/' + curInfo().klook + '/'); }
 function skyLink(c, destKey){
   const ci = curInfo(), o = originInfo(c), d = destOf(destKey || c.dests[0]), pr = effectiveDates(c);
@@ -331,7 +337,7 @@ function selectedDestList(){
 function optionsHtml(items, activeValue, dataAttr, multi){
   const attr = dataAttr.toLowerCase();
   return '<div class="choices ' + (multi ? 'multi' : '') + '">' + items.map(it => {
-    const active = multi ? (cfg[dataAttr] || []).indexOf(it.v) !== -1 : cfg[dataAttr] === it.v;
+    const active = multi ? (cfg[dataAttr + 's'] || []).indexOf(it.v) !== -1 : cfg[dataAttr] === it.v;
     return '<button type="button" class="choice ' + (active ? 'active' : '') + '" data-' + attr + '="' + esc(it.v) + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
       '<span>' + (it.icon ? '<i class="ci">' + it.icon + '</i>' : '') + esc(it.label) + '</span><span class="mark">' + (active ? '✓' : '○') + '</span></button>';
   }).join('') + '</div>';
@@ -439,8 +445,8 @@ function bookingHtml(){
   const partners = [
     {icon:'✈️', brand:'Trip.com', cat:t('catFlights'), sub:t('openLink'), url:tripFlightLink(c), partner:true},
     {icon:'🏨', brand:'Trip.com', cat:t('catHotels'), sub:d0.name + ' · ' + t('openLink'), url:tripHotel, partner:true},
-    {icon:'🎟️', brand:'Klook', cat:t('catTours'), sub:d0.klook + ' · ' + t('openLink'), url:klookSearch(d0.klook), partner:true},
-    {icon:'🚐', brand:'Klook', cat:t('catTransport'), sub:d0.klook + ' · ' + t('openLink'), url:klookSearch(d0.klook + ' airport transfer'), partner:true},
+    {icon:'🎟️', brand:'Klook', cat:t('catTours'), sub:d0.klook + ' · ' + t('openLink'), url:klookCityLink(c.dests[0]), partner:true},
+    {icon:'🚐', brand:'Klook', cat:t('catTransport'), sub:d0.klook + ' · ' + t('openLink'), url:klookCityLink(c.dests[0]), partner:true},
     {icon:'🛏️', brand:'Agoda', cat:t('catHotels'), sub:t('openLink'), url:AGODA_AFF, partner:true},
     {icon:'📶', brand:ko ? '유심사 USIMSA' : 'USIMSA', cat:t('catEsim'), sub:'eSIM · ' + t('openLink'), url:USIMSA_AFF, partner:true}
   ];
@@ -483,7 +489,7 @@ function destGuideHtml(){
         '<span class="est">' + esc(t('destEstTotal')) + ' <b>' + esc(fmtKRW(pd.total)) + '</b></span></div>' +
         '<div class="dest-cta">' +
         '<a class="mini-link partner" href="' + esc(tripHotelLink(cfg, pd.key)) + '" target="_blank" rel="sponsored noopener noreferrer">🏨 ' + esc(t('destHotelBtn')) + ' ↗</a>' +
-        '<a class="mini-link partner" href="' + esc(klookSearch(d.klook)) + '" target="_blank" rel="sponsored noopener noreferrer">🎟️ ' + esc(t('destTourBtn')) + ' ↗</a>' +
+        '<a class="mini-link partner" href="' + esc(klookCityLink(pd.key)) + '" target="_blank" rel="sponsored noopener noreferrer">🎟️ ' + esc(t('destTourBtn')) + ' ↗</a>' +
         '</div></article>';
     }).join('') + '</section>';
 }
@@ -778,7 +784,21 @@ document.addEventListener('click', e => {
 /* change & input handlers */
 document.addEventListener('change', e => {
   const tgt = e.target;
-  if (!tgt || !tgt.id) return;
+  if (!tgt) return;
+  if (tgt.dataset && tgt.dataset.check !== undefined && current){
+    const i = Number(tgt.dataset.check);
+    if (tgt.checked){ if (current.checks.indexOf(i) === -1) current.checks.push(i); }
+    else current.checks = current.checks.filter(x => x !== i);
+    persist(); return;
+  }
+  if (tgt.dataset && tgt.dataset.cost && current){
+    let v = Number(tgt.value);
+    if (!Number.isFinite(v) || v < 0){ v = 0; tgt.value = 0; }
+    current.cost[tgt.dataset.cost] = toKRW(v);
+    const tot = $('#total'); if (tot) tot.innerHTML = costSummaryHtml();
+    persist(); return;
+  }
+  if (!tgt.id) return;
   if (tgt.id === 'langSel'){
     lang = tgt.value; write(LS_LANG, lang);
     if (current){

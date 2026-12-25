@@ -33,23 +33,23 @@ window.RATES = {KRW:1, USD:0.00072, JPY:0.112, CNY:0.0052, TWD:0.0233, EUR:0.000
    hotel  = per room per night (KRW, mid 4-star reference)
    daily  = food + local transport + tours per person per day (KRW) */
 window.DEST_BASE = [
-  {id:"danang",       flag:"🇻🇳", country:"vietnam",   flight:420000,  hotel:160000, daily:95000,  cityId:1356,  trip:"dad", sky:"dad", klook:"Da Nang",       en:"Da Nang"},
-  {id:"hanoi",        flag:"🇻🇳", country:"vietnam",   flight:450000,  hotel:150000, daily:90000,  cityId:286,   trip:"han", sky:"han", klook:"Hanoi",         en:"Hanoi"},
-  {id:"phuquoc",      flag:"🇻🇳", country:"vietnam",   flight:480000,  hotel:200000, daily:95000,  cityId:5649,  trip:"pqc", sky:"pqc", klook:"Phu Quoc",      en:"Phu Quoc"},
-  {id:"bangkok",      flag:"🇹🇭", country:"thailand",  flight:430000,  hotel:140000, daily:90000,  cityId:359,   trip:"bkk", sky:"bkk", klook:"Bangkok",       en:"Bangkok"},
-  {id:"samui",        flag:"🇹🇭", country:"thailand",  flight:560000,  hotel:230000, daily:110000, cityId:1229,  trip:"usm", sky:"usm", klook:"Koh Samui",     en:"Koh Samui"},
-  {id:"bali",         flag:"🇮🇩", country:"indonesia", flight:620000,  hotel:180000, daily:100000, cityId:723,   trip:"dps", sky:"dps", klook:"Bali",          en:"Bali"},
-  {id:"kotakinabalu", flag:"🇲🇾", country:"malaysia",  flight:550000,  hotel:190000, daily:100000, cityId:1393,  trip:"bki", sky:"bki", klook:"Kota Kinabalu", en:"Kota Kinabalu"},
-  {id:"singapore",    flag:"🇸🇬", country:"singapore", flight:650000,  hotel:320000, daily:130000, cityId:73,    trip:"sin", sky:"sin", klook:"Singapore",     en:"Singapore"},
-  {id:"tokyo",        flag:"🇯🇵", country:"japan",     flight:380000,  hotel:260000, daily:140000, cityId:228,   trip:"tyo", sky:"tyo", klook:"Tokyo",         en:"Tokyo"},
-  {id:"osaka",        flag:"🇯🇵", country:"japan",     flight:350000,  hotel:230000, daily:130000, cityId:219,   trip:"osa", sky:"osa", klook:"Osaka",         en:"Osaka"},
-  {id:"fukuoka",      flag:"🇯🇵", country:"japan",     flight:260000,  hotel:180000, daily:115000, cityId:248,   trip:"fuk", sky:"fuk", klook:"Fukuoka",       en:"Fukuoka"},
-  {id:"taipei",       flag:"🇹🇼", country:"taiwan",    flight:330000,  hotel:180000, daily:110000, cityId:617,   trip:"tpe", sky:"tpe", klook:"Taipei",        en:"Taipei"},
-  {id:"paris",        flag:"🇫🇷", country:"france",    flight:1250000, hotel:330000, daily:180000, cityId:192,   trip:"par", sky:"par", klook:"Paris",         en:"Paris"},
-  {id:"barcelona",    flag:"🇪🇸", country:"spain",     flight:1300000, hotel:280000, daily:170000, cityId:40795, trip:"bcn", sky:"bcn", klook:"Barcelona",     en:"Barcelona"},
-  {id:"rome",         flag:"🇮🇹", country:"italy",     flight:1280000, hotel:280000, daily:170000, cityId:343,   trip:"rom", sky:"rom", klook:"Rome",          en:"Rome"},
-  {id:"istanbul",     flag:"🇹🇷", country:"turkiye",   flight:1150000, hotel:200000, daily:130000, cityId:532,   trip:"ist", sky:"ist", klook:"Istanbul",      en:"Istanbul"},
-  {id:"newyork",      flag:"🇺🇸", country:"usa",       flight:1650000, hotel:380000, daily:210000, cityId:633,   trip:"nyc", sky:"nyc", klook:"New York",      en:"New York"}
+  {id:"danang",       flag:"🇻🇳", country:"vietnam",   flight:420000,  hotel:160000, daily:95000,  cityId:1356,  trip:"dad", sky:"dad", klook:"Da Nang",       kslug:"c74-da-nang",           en:"Da Nang"},
+  {id:"hanoi",        flag:"🇻🇳", country:"vietnam",   flight:450000,  hotel:150000, daily:90000,  cityId:286,   trip:"han", sky:"han", klook:"Hanoi",         kslug:"c34-hanoi",             en:"Hanoi"},
+  {id:"phuquoc",      flag:"🇻🇳", country:"vietnam",   flight:480000,  hotel:200000, daily:95000,  cityId:5649,  trip:"pqc", sky:"pqc", klook:"Phu Quoc",      kslug:"c130-phu-quoc",         en:"Phu Quoc"},
+  {id:"bangkok",      flag:"🇹🇭", country:"thailand",  flight:430000,  hotel:140000, daily:90000,  cityId:359,   trip:"bkk", sky:"bkk", klook:"Bangkok",       kslug:"c4-bangkok",            en:"Bangkok"},
+  {id:"samui",        flag:"🇹🇭", country:"thailand",  flight:560000,  hotel:230000, daily:110000, cityId:1229,  trip:"usm", sky:"usm", klook:"Koh Samui",     kslug:"c702414-koh-samui",     en:"Koh Samui"},
+  {id:"bali",         flag:"🇮🇩", country:"indonesia", flight:620000,  hotel:180000, daily:100000, cityId:723,   trip:"dps", sky:"dps", klook:"Bali",          kslug:"c8-bali",               en:"Bali"},
+  {id:"kotakinabalu", flag:"🇲🇾", country:"malaysia",  flight:550000,  hotel:190000, daily:100000, cityId:1393,  trip:"bki", sky:"bki", klook:"Kota Kinabalu", kslug:"c364959-kota-kinabalu", en:"Kota Kinabalu"},
+  {id:"singapore",    flag:"🇸🇬", country:"singapore", flight:650000,  hotel:320000, daily:130000, cityId:73,    trip:"sin", sky:"sin", klook:"Singapore",     kslug:"c6-singapore",          en:"Singapore"},
+  {id:"tokyo",        flag:"🇯🇵", country:"japan",     flight:380000,  hotel:260000, daily:140000, cityId:228,   trip:"tyo", sky:"tyo", klook:"Tokyo",         kslug:"c28-tokyo",             en:"Tokyo"},
+  {id:"osaka",        flag:"🇯🇵", country:"japan",     flight:350000,  hotel:230000, daily:130000, cityId:219,   trip:"osa", sky:"osa", klook:"Osaka",         kslug:"c29-osaka",             en:"Osaka"},
+  {id:"fukuoka",      flag:"🇯🇵", country:"japan",     flight:260000,  hotel:180000, daily:115000, cityId:248,   trip:"fuk", sky:"fuk", klook:"Fukuoka",       kslug:"c5209-fukuoka",         en:"Fukuoka"},
+  {id:"taipei",       flag:"🇹🇼", country:"taiwan",    flight:330000,  hotel:180000, daily:110000, cityId:617,   trip:"tpe", sky:"tpe", klook:"Taipei",        kslug:"c19-taipei",            en:"Taipei"},
+  {id:"paris",        flag:"🇫🇷", country:"france",    flight:1250000, hotel:330000, daily:180000, cityId:192,   trip:"par", sky:"par", klook:"Paris",         kslug:"c107-paris",            en:"Paris"},
+  {id:"barcelona",    flag:"🇪🇸", country:"spain",     flight:1300000, hotel:280000, daily:170000, cityId:40795, trip:"bcn", sky:"bcn", klook:"Barcelona",     kslug:"c108-barcelona",        en:"Barcelona"},
+  {id:"rome",         flag:"🇮🇹", country:"italy",     flight:1280000, hotel:280000, daily:170000, cityId:343,   trip:"rom", sky:"rom", klook:"Rome",          kslug:"c92-rome",              en:"Rome"},
+  {id:"istanbul",     flag:"🇹🇷", country:"turkiye",   flight:1150000, hotel:200000, daily:130000, cityId:532,   trip:"ist", sky:"ist", klook:"Istanbul",      kslug:"c186-istanbul",         en:"Istanbul"},
+  {id:"newyork",      flag:"🇺🇸", country:"usa",       flight:1650000, hotel:380000, daily:210000, cityId:633,   trip:"nyc", sky:"nyc", klook:"New York",      kslug:"c93-new-york",          en:"New York"}
 ];
 
 /* Spot names: CJK localised, default Latin names used for other languages (place names). */

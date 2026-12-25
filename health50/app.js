@@ -1,0 +1,515 @@
+'use strict';
+/* 50 건강코치 MVP
+   음식 데이터: 1인분 기준 추정값 (칼로리 kcal, 탄수화물/단백질/지방 g, 나트륨 mg) */
+const FOODS=[
+ {name:'흰쌀밥 1공기',kcal:300,carb:65,protein:6,fat:1,sodium:5},
+ {name:'잡곡밥 1공기',kcal:290,carb:60,protein:7,fat:2,sodium:5},
+ {name:'국밥 1그릇',kcal:650,carb:70,protein:35,fat:24,sodium:1800},
+ {name:'김치찌개 1인분',kcal:450,carb:25,protein:28,fat:26,sodium:1900},
+ {name:'된장찌개 1인분',kcal:250,carb:22,protein:16,fat:10,sodium:1700},
+ {name:'순두부찌개 1인분',kcal:320,carb:18,protein:20,fat:18,sodium:1600},
+ {name:'삼겹살 1인분(150g)',kcal:500,carb:0,protein:25,fat:45,sodium:120},
+ {name:'소고기 구이 1인분(150g)',kcal:380,carb:0,protein:38,fat:24,sodium:110},
+ {name:'닭가슴살 1개(120g)',kcal:170,carb:0,protein:36,fat:3,sodium:90},
+ {name:'생선구이 1토막',kcal:220,carb:0,protein:28,fat:11,sodium:350},
+ {name:'회 1인분',kcal:300,carb:2,protein:42,fat:13,sodium:250},
+ {name:'초밥 10개',kcal:480,carb:75,protein:20,fat:10,sodium:900},
+ {name:'라면 1개',kcal:500,carb:78,protein:10,fat:16,sodium:1900},
+ {name:'짜장면 1그릇',kcal:700,carb:105,protein:18,fat:22,sodium:1400},
+ {name:'짬뽕 1그릇',kcal:650,carb:90,protein:25,fat:20,sodium:2200},
+ {name:'칼국수 1그릇',kcal:550,carb:95,protein:18,fat:8,sodium:1600},
+ {name:'냉면 1그릇',kcal:500,carb:95,protein:15,fat:5,sodium:1800},
+ {name:'비빔밥 1그릇',kcal:600,carb:90,protein:18,fat:18,sodium:1100},
+ {name:'김밥 1줄',kcal:450,carb:70,protein:12,fat:13,sodium:900},
+ {name:'떡볶이 1인분',kcal:550,carb:95,protein:10,fat:12,sodium:1400},
+ {name:'치킨 반 마리',kcal:800,carb:25,protein:55,fat:52,sodium:1200},
+ {name:'피자 2조각',kcal:560,carb:64,protein:22,fat:24,sodium:1300},
+ {name:'햄버거 1개',kcal:550,carb:48,protein:26,fat:27,sodium:1000},
+ {name:'식빵 2장',kcal:260,carb:48,protein:8,fat:4,sodium:380},
+ {name:'크루아상 1개',kcal:230,carb:26,protein:5,fat:12,sodium:260},
+ {name:'계란프라이 2개',kcal:180,carb:1,protein:13,fat:14,sodium:180},
+ {name:'두부 반 모',kcal:160,carb:4,protein:16,fat:9,sodium:30},
+ {name:'나물 반찬 1접시',kcal:90,carb:10,protein:4,fat:4,sodium:450},
+ {name:'김치 1접시',kcal:30,carb:5,protein:2,fat:0,sodium:800},
+ {name:'샐러드 1접시',kcal:150,carb:12,protein:5,fat:9,sodium:300},
+ {name:'과일 1개(사과·배)',kcal:110,carb:28,protein:1,fat:0,sodium:2},
+ {name:'바나나 1개',kcal:105,carb:27,protein:1,fat:0,sodium:1},
+ {name:'요거트 1개',kcal:120,carb:16,protein:6,fat:4,sodium:70},
+ {name:'우유 1잔',kcal:130,carb:10,protein:7,fat:7,sodium:100},
+ {name:'아메리카노 1잔',kcal:10,carb:2,protein:0,fat:0,sodium:5},
+ {name:'믹스커피 1잔',kcal:55,carb:10,protein:1,fat:1,sodium:15},
+ {name:'카페라떼 1잔',kcal:180,carb:16,protein:8,fat:9,sodium:110},
+ {name:'콜라 1캔',kcal:140,carb:37,protein:0,fat:0,sodium:15},
+ {name:'소주 반 병',kcal:200,carb:0,protein:0,fat:0,sodium:0},
+ {name:'맥주 1캔(500ml)',kcal:215,carb:18,protein:2,fat:0,sodium:20},
+ {name:'하이볼 1캔',kcal:180,carb:20,protein:0,fat:0,sodium:30},
+ {name:'막걸리 1잔',kcal:110,carb:12,protein:2,fat:0,sodium:10},
+ {name:'견과류 한 줌',kcal:170,carb:6,protein:6,fat:15,sodium:5},
+ {name:'고구마 1개',kcal:160,carb:37,protein:2,fat:0,sodium:55}
+];
+const GOAL={kcal:2000,protein:75,sodium:2000};
+const $=s=>document.querySelector(s);
+const esc=x=>String(x??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+let photoData='';
+let portion=1;      // 0.6 조금, 1 보통, 1.5 많이
+let people=1;       // 나누어 먹은 인원
+
+function todayKey(d=new Date()){return d.toISOString().slice(0,10)}
+function loadAll(){try{return JSON.parse(localStorage.getItem('health50-logs')||'{}')}catch(e){return{}}}
+function saveAll(all){try{localStorage.setItem('health50-logs',JSON.stringify(all))}catch(e){toast('저장 공간이 부족합니다. 오래된 기록을 지워 주세요.')}}
+function todayLogs(){const all=loadAll();return all[todayKey()]||[]}
+function totals(logs){return logs.reduce((a,l)=>({kcal:a.kcal+l.kcal,carb:a.carb+l.carb,protein:a.protein+l.protein,fat:a.fat+l.fat,sodium:a.sodium+l.sodium}),{kcal:0,carb:0,protein:0,fat:0,sodium:0})}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+
+function tipsHtml(t){
+  const tips=[];
+  if(t.kcal===0)tips.push('<div class="tip">🍽 첫 식사를 기록해 보세요. 사진 한 장과 음식 종류만 고르면 됩니다.</div>');
+  if(t.kcal>0&&t.protein<GOAL.protein*0.6)tips.push('<div class="warn">💪 단백질이 부족해요. 50대 이후에는 근육을 지키려면 단백질이 중요합니다. 달걀, 두부, 생선, 닭가슴살을 챙겨 보세요.</div>');
+  if(t.sodium>GOAL.sodium)tips.push('<div class="warn">🧂 오늘 짠 음식을 많이 드셨어요. 국물과 김치는 조금만, 물은 충분히 드세요.</div>');
+  else if(t.sodium>GOAL.sodium*0.7)tips.push('<div class="tip">🧂 나트륨이 목표에 가까워졌어요. 다음 끼니는 싱겁게 드셔 보세요.</div>');
+  if(t.kcal>GOAL.kcal)tips.push('<div class="warn">🔥 오늘 칼로리가 목표를 넘었어요. 저녁은 가볍게, 식후 산책을 해보세요.</div>');
+  tips.push('<div class="tip">🚶 식후 10분만 걸어도 혈당이 천천히 오릅니다. 종아리 운동(발뒤꿈치 들기) 20번도 좋아요.</div>');
+  return tips.join('');
+}
+
+function weekHtml(){
+  const all=loadAll();const days=[];
+  for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=todayKey(d);const t=totals(all[key]||[]);days.push({key,label:'일월화수목금토'[d.getDay()],kcal:Math.round(t.kcal)})}
+  const max=Math.max(GOAL.kcal,...days.map(d=>d.kcal));
+  const avg=Math.round(days.reduce((a,d)=>a+d.kcal,0)/7);
+  return `<div class="card"><h2>📊 최근 7일 리포트</h2>
+    <p class="muted">하루 평균 <b>${avg.toLocaleString()} kcal</b> · 목표 ${GOAL.kcal.toLocaleString()} kcal</p>
+    <div class="week">${days.map(d=>`<div class="week-col"><div class="week-kcal">${d.kcal?d.kcal.toLocaleString():''}</div><div class="week-bar-wrap"><div class="week-bar ${d.kcal>GOAL.kcal?'over':''}" style="height:${Math.max(3,Math.round(d.kcal/max*100))}%"></div></div><div class="week-day">${d.label}</div></div>`).join('')}</div></div>`;
+}
+
+
+/* 운동 기록 */
+function loadExercise(){try{return JSON.parse(localStorage.getItem('health50-exercise')||'{}')}catch(e){return{}}}
+function todayExercise(){const all=loadExercise();return all[todayKey()]||{walkMin:0,calf:false,stretch:false,done:false}}
+function exerciseBurn(ex){return Math.round((ex.walkMin||0)*4 + (ex.calf?30:0) + (ex.stretch?40:0))}
+function exerciseHtml(t){
+  const ex=todayExercise();const burn=exerciseBurn(ex);
+  const excess=Math.max(0,Math.round(t.kcal-GOAL.kcal));
+  const recWalk=excess>0?Math.ceil(excess/4):20;
+  const net=Math.round(t.kcal-burn);
+  return `<section class="card">
+    <h2>🚶 오늘 운동 체크</h2>
+    <p>오늘 섭취 <b>${Math.round(t.kcal).toLocaleString()} kcal</b> · 운동 소모 <b>${burn} kcal</b> · 순칼로리 <b>${net.toLocaleString()} kcal</b></p>
+    <div class="tip">권장 운동량: ${excess>0?`목표보다 ${excess} kcal 많이 드셨어요. 걷기 약 <b>${recWalk}분</b>이면 그만큼 소모됩니다.`:`식후 걷기 <b>20분</b>을 추천해요. 약 80 kcal가 소모됩니다.`}<br>종아리 운동(발뒤꿈치 들기) 20번 × 3세트, 가벼운 스트레칭 10분도 함께 해보세요.</div>
+    <label class="field">실제로 걸은 시간 (분)
+      <input type="number" id="walkMin" min="0" max="600" inputmode="numeric" value="${ex.walkMin||''}" placeholder="예: 30">
+    </label>
+    <div class="check-list">
+      <label class="check-row"><input type="checkbox" id="calfDone" ${ex.calf?'checked':''}> 종아리 운동 했어요 (약 30 kcal)</label>
+      <label class="check-row"><input type="checkbox" id="stretchDone" ${ex.stretch?'checked':''}> 스트레칭 했어요 (약 40 kcal)</label>
+      <label class="check-row"><input type="checkbox" id="exerciseDone" ${ex.done?'checked':''}> 오늘 운동 완료!</label>
+    </div>
+    <button class="secondary big-btn" id="saveExercise">운동 기록 저장</button>
+  </section>`;
+}
+
+/* 약 복용 */
+const MED_TYPES=['혈압약','당뇨약','고지혈증약','영양제','오메가3','비타민D','유산균'];
+const MED_SLOTS=[['morning','아침'],['lunch','점심'],['evening','저녁'],['bedtime','취침 전']];
+function loadMeds(){try{return JSON.parse(localStorage.getItem('health50-meds')||'{"types":[],"custom":"","slots":[],"time":"","alarm":false,"taken":{}}')}catch(e){return{types:[],custom:'',slots:[],time:'',alarm:false,taken:{}}}}
+function saveMeds(m){localStorage.setItem('health50-meds',JSON.stringify(m))}
+function medsHtml(){
+  const m=loadMeds();const taken=m.taken[todayKey()]||{};
+  const perm=('Notification' in window)?Notification.permission:'unsupported';
+  return `<section class="card">
+    <h2>💊 먹는 약과 알람</h2>
+    <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">먹는 약을 골라 주세요
+      <div class="check-list">
+        ${MED_TYPES.map(x=>`<label class="check-row"><input type="checkbox" class="med-type" value="${x}" ${m.types.includes(x)?'checked':''}> ${x}</label>`).join('')}
+      </div>
+      <input type="text" id="medCustom" placeholder="기타 약 이름 직접 입력" value="${esc(m.custom||'')}">
+    </div>
+    <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">약 먹는 시간
+      <div class="check-list">
+        ${MED_SLOTS.map(([k,label])=>`<label class="check-row"><input type="checkbox" class="med-slot" value="${k}" ${m.slots.includes(k)?'checked':''}> ${label}</label>`).join('')}
+      </div>
+      <label class="field">알람 시간
+        <input type="time" id="medTime" value="${esc(m.time||'')}">
+      </label>
+    </div>
+    <div class="check-list">
+      <label class="check-row"><input type="checkbox" id="medAlarm" ${m.alarm?'checked':''}> 알람 켜기 (이 페이지가 열려 있을 때 알려드립니다)</label>
+    </div>
+    <button class="secondary big-btn" id="notifyBtn">🔔 알림 권한 허용하기</button>
+    <p class="small muted">${perm==='granted'?'알림 권한이 허용되어 있어요.':perm==='denied'?'알림이 차단되어 있어요. 브라우저 설정에서 허용해 주세요.':'알림 권한을 허용하면 설정 시간에 알려드립니다.'}</p>
+    <h3 style="font-size:21px;margin:16px 0 8px">오늘 약 먹었어요 체크</h3>
+    <div class="check-list">
+      ${MED_SLOTS.filter(([k])=>m.slots.includes(k)).map(([k,label])=>`<label class="check-row"><input type="checkbox" class="med-taken" value="${k}" ${taken[k]?'checked':''}> ${label} 약 먹었어요</label>`).join('')||'<p class="muted">위에서 약 먹는 시간을 먼저 골라 주세요.</p>'}
+    </div>
+    <button class="secondary big-btn" id="saveMeds">약 설정 저장</button>
+    <p class="small muted">약 복용 시간과 종류는 처방대로 따르세요. 이 알람은 보조 안내입니다.</p>
+  </section>`;
+}
+let lastAlarmMinute='';
+function checkMedAlarm(){
+  const m=loadMeds();if(!m.alarm||!m.time)return;
+  const now=new Date();const hhmm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  if(hhmm!==m.time||lastAlarmMinute===todayKey()+hhmm)return;
+  lastAlarmMinute=todayKey()+hhmm;
+  const names=[...m.types,m.custom].filter(Boolean).join(', ')||'약';
+  const msg=`💊 약 드실 시간이에요: ${names}`;
+  toast(msg);
+  if(navigator.vibrate)navigator.vibrate([300,150,300]);
+  if('Notification' in window&&Notification.permission==='granted'){try{new Notification('50 건강코치 약 알람',{body:msg})}catch(e){}}
+}
+setInterval(checkMedAlarm,20000);
+
+/* 혈당·혈압·병원 일정 */
+function loadHealth(){try{return JSON.parse(localStorage.getItem('health50-health')||'{"glucose":[],"bp":[],"visits":[]}')}catch(e){return{glucose:[],bp:[],visits:[]}}}
+function saveHealth(h){localStorage.setItem('health50-health',JSON.stringify(h))}
+function fmtDT(ts){return new Date(ts).toLocaleString('ko-KR',{month:'long',day:'numeric',weekday:'short',hour:'numeric',minute:'2-digit'})}
+function avg(arr){return arr.length?Math.round(arr.reduce((a,b)=>a+b,0)/arr.length):0}
+
+function glucoseHtml(){
+  const h=loadHealth();const list=[...h.glucose].reverse();
+  const last=list[0];
+  const fastingAvg=avg(h.glucose.filter(g=>g.kind==='공복').map(g=>g.value));
+  const postAvg=avg(h.glucose.filter(g=>g.kind==='식후').map(g=>g.value));
+  return `<section class="card">
+    <h2>🩸 혈당 체크</h2>
+    ${last?`<p>최근 혈당: <b>${last.value} mg/dL</b> (${esc(last.kind)} · ${fmtDT(last.ts)})</p>
+    <p class="muted">공복 평균 ${fastingAvg||'-'} mg/dL · 식후 평균 ${postAvg||'-'} mg/dL (전체 기록 기준)</p>`:'<p class="muted">아직 혈당 기록이 없습니다.</p>'}
+    <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">언제 쟀어요?
+      <div class="choice-grid" id="glucoseKindGrid">
+        <button type="button" class="choice selected" data-gkind="공복">공복</button>
+        <button type="button" class="choice" data-gkind="식후">식후 2시간</button>
+      </div>
+    </div>
+    <label class="field">혈당 수치 (mg/dL)
+      <input type="number" id="glucoseValue" min="20" max="600" inputmode="numeric" placeholder="예: 110">
+    </label>
+    <button class="secondary big-btn" id="addGlucose">혈당 기록 추가</button>
+    <div class="tip">참고 범위(일반 정보): 공복 70~99 mg/dL, 식후 2시간 140 mg/dL 미만이 정상 범위로 알려져 있어요. 개인 목표 수치는 의사와 정하세요.</div>
+    ${list.slice(0,10).map((g)=>{const idx=h.glucose.length-1-list.indexOf(g);return `<div class="log-item"><div class="log-main"><div class="log-name">${g.value} mg/dL · ${esc(g.kind)}</div><div class="log-meta">${fmtDT(g.ts)}</div></div><button class="danger" data-del-glucose="${idx}">삭제</button></div>`}).join('')}
+  </section>`;
+}
+
+function bpHtml(){
+  const h=loadHealth();const list=[...h.bp].reverse();
+  const last=list[0];
+  return `<section class="card">
+    <h2>❤️ 혈압 체크</h2>
+    ${last?`<p>최근 혈압: <b>${last.sys}/${last.dia} mmHg</b>${last.pulse?` · 맥박 ${last.pulse}`:''} (${fmtDT(last.ts)})</p>
+    <p class="muted">평균 ${avg(h.bp.map(b=>b.sys))}/${avg(h.bp.map(b=>b.dia))} mmHg (전체 기록 기준)</p>`:'<p class="muted">아직 혈압 기록이 없습니다.</p>'}
+    <label class="field">수축기 (위 숫자)
+      <input type="number" id="bpSys" min="60" max="260" inputmode="numeric" placeholder="예: 120">
+    </label>
+    <label class="field">이완기 (아래 숫자)
+      <input type="number" id="bpDia" min="30" max="180" inputmode="numeric" placeholder="예: 80">
+    </label>
+    <label class="field">맥박 (선택)
+      <input type="number" id="bpPulse" min="30" max="200" inputmode="numeric" placeholder="예: 72">
+    </label>
+    <button class="secondary big-btn" id="addBp">혈압 기록 추가</button>
+    <div class="tip">참고 범위(일반 정보): 정상 혈압은 120/80 mmHg 미만으로 알려져 있어요. 재기 전 5분 앉아서 쉬고, 같은 시간에 재면 비교하기 좋습니다.</div>
+    ${list.slice(0,10).map((b)=>{const idx=h.bp.length-1-list.indexOf(b);return `<div class="log-item"><div class="log-main"><div class="log-name">${b.sys}/${b.dia} mmHg${b.pulse?` · 맥박 ${b.pulse}`:''}</div><div class="log-meta">${fmtDT(b.ts)}</div></div><button class="danger" data-del-bp="${idx}">삭제</button></div>`}).join('')}
+  </section>`;
+}
+
+function visitsHtml(){
+  const h=loadHealth();const now=Date.now();
+  const sorted=h.visits.map((v,i)=>({...v,idx:i})).sort((a,b)=>a.ts-b.ts);
+  const upcoming=sorted.filter(v=>v.ts>=now-864e5);
+  const past=sorted.filter(v=>v.ts<now-864e5);
+  const row=v=>`<div class="log-item" ${v.ts<now?'style="opacity:.55"':''}><div class="log-main"><div class="log-name">🏥 ${esc(v.hospital)}${v.dept?' · '+esc(v.dept):''}</div><div class="log-meta">${fmtDT(v.ts)}${v.alarm?' · 알람 켜짐':''}${v.ts<now?' · 지난 일정':''}</div></div><button class="danger" data-del-visit="${v.idx}">삭제</button></div>`;
+  const perm=('Notification' in window)?Notification.permission:'unsupported';
+  return `<section class="card">
+    <h2>🏥 병원 가는 날짜</h2>
+    <label class="field">병원 이름
+      <input type="text" id="visitHospital" placeholder="예: 김해중앙병원">
+    </label>
+    <label class="field">진료과 (선택)
+      <input type="text" id="visitDept" placeholder="예: 내과, 안과, 치과">
+    </label>
+    <label class="field">날짜
+      <input type="date" id="visitDate">
+    </label>
+    <label class="field">시간
+      <input type="time" id="visitTime" value="10:00">
+    </label>
+    <div class="check-list">
+      <label class="check-row"><input type="checkbox" id="visitAlarm" checked> 하루 전과 당일 아침에 알람 (이 페이지가 열려 있을 때)</label>
+    </div>
+    <button class="secondary big-btn" id="addVisit">병원 일정 추가</button>
+    <button class="secondary big-btn" id="visitNotifyBtn">🔔 알림 권한 허용하기</button>
+    <p class="small muted">${perm==='granted'?'알림 권한이 허용되어 있어요.':perm==='denied'?'알림이 차단되어 있어요. 브라우저 설정에서 허용해 주세요.':'알림 권한을 허용하면 병원 일정 전날과 당일에 알려드립니다.'}</p>
+    <h3 style="font-size:21px;margin:16px 0 8px">다가오는 일정</h3>
+    ${upcoming.length?upcoming.map(row).join(''):'<p class="muted">등록된 병원 일정이 없습니다.</p>'}
+    ${past.length?`<h3 style="font-size:21px;margin:16px 0 8px">지난 일정</h3>${past.map(row).join('')}`:''}
+  </section>`;
+}
+
+let lastVisitAlarm='';
+function checkVisitAlarm(){
+  const h=loadHealth();const now=new Date();
+  h.visits.forEach(v=>{
+    if(!v.alarm)return;
+    const d=new Date(v.ts);
+    const dayBefore=new Date(d);dayBefore.setDate(dayBefore.getDate()-1);dayBefore.setHours(20,0,0,0);
+    const dayOf=new Date(d);dayOf.setHours(8,0,0,0);
+    [['전날',dayBefore],['당일',dayOf]].forEach(([label,when])=>{
+      const key=v.ts+label;
+      if(now>=when&&now<new Date(when.getTime()+36e5)&&lastVisitAlarm!==key){
+        lastVisitAlarm=key;
+        const msg=label==='전날'?`🏥 내일 병원 일정이 있어요: ${v.hospital}${v.dept?' '+v.dept:''} ${fmtDT(v.ts)}`:`🏥 오늘 병원 가는 날이에요: ${v.hospital}${v.dept?' '+v.dept:''} ${fmtDT(v.ts)}`;
+        toast(msg);
+        if(navigator.vibrate)navigator.vibrate([300,150,300]);
+        if('Notification' in window&&Notification.permission==='granted'){try{new Notification('50 건강코치 병원 알람',{body:msg})}catch(e){}}
+      }
+    });
+  });
+}
+setInterval(checkVisitAlarm,60000);
+
+
+function render(){
+  const logs=todayLogs();const t=totals(logs);
+  $('#todayLabel').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
+  $('#app').innerHTML=`
+  <section class="card">
+    <h2>➕ 식사 기록하기</h2>
+    <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">1. 먹기 전에 사진 찍기 (선택)
+      <div class="choice-grid">
+        <label class="choice photo-btn" for="photoCamera">📷 사진 찍기</label>
+        <label class="choice photo-btn" for="photoGallery">🖼 사진 고르기</label>
+      </div>
+      <input type="file" id="photoCamera" accept="image/*" capture="environment" class="hidden-file">
+      <input type="file" id="photoGallery" accept="image/*" class="hidden-file">
+      <img id="photoPreview" class="photo-preview" alt="음식 사진 미리보기">
+      <div id="photoHint" class="small muted">사진을 찍으면 여기에 크게 보입니다. 먹기 전에 한 번 확인하세요.</div>
+    </div>
+    <label class="field">2. 음식 종류
+      <span class="combo"><input id="foodName" class="combo-input" autocomplete="off" readonly placeholder="눌러서 음식을 고르세요"></span>
+    </label>
+    <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">3. 얼마나 드셨어요?
+      <div class="choice-grid" id="portionGrid">
+        <button type="button" class="choice" data-portion="0.6">조금</button>
+        <button type="button" class="choice selected" data-portion="1">보통</button>
+        <button type="button" class="choice" data-portion="1.5">많이</button>
+      </div>
+    </div>
+    <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">4. 몇 명이 나누어 드셨어요?
+      <div class="choice-grid" id="peopleGrid">
+        <button type="button" class="choice selected" data-people="1">혼자</button>
+        <button type="button" class="choice" data-people="2">2명</button>
+        <button type="button" class="choice" data-people="3">3명</button>
+        <button type="button" class="choice" data-people="4">4명</button>
+      </div>
+    </div>
+    <div id="estimate" class="notice">음식을 고르면 예상 칼로리가 여기에 나옵니다.</div>
+    <button class="primary" id="addBtn">기록 추가하기</button>
+  </section>
+
+  <section class="card">
+    <h2>🍽 오늘 기록 (${logs.length}개)</h2>
+    ${logs.length?logs.map((l,i)=>`<div class="log-item">${l.photo?`<img src="${l.photo}" alt="">`:''}<div class="log-main"><div class="log-name">${esc(l.name)}</div><div class="log-meta">${Math.round(l.kcal)} kcal · 단백질 ${Math.round(l.protein)}g · 나트륨 ${Math.round(l.sodium).toLocaleString()}mg · ${esc(l.time)}</div></div><button class="danger" data-del="${i}">삭제</button></div>`).join(''):'<p class="muted">아직 기록이 없습니다.</p>'}
+  </section>
+
+  <section class="card">
+    <h2>📊 오늘 영양 합계</h2>
+    <div class="summary">
+      <div class="stat"><div class="num">${Math.round(t.kcal).toLocaleString()}</div><div class="label">오늘 칼로리 (kcal)</div>
+        <div class="bar-track"><div class="bar-fill ${t.kcal>GOAL.kcal?'over':''}" style="width:${Math.min(100,t.kcal/GOAL.kcal*100)}%"></div></div>
+        <div class="small muted">목표 ${GOAL.kcal.toLocaleString()} kcal</div></div>
+      <div class="stat"><div class="num">${Math.round(t.protein)}g</div><div class="label">단백질</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,t.protein/GOAL.protein*100)}%"></div></div>
+        <div class="small muted">목표 ${GOAL.protein}g</div></div>
+      <div class="stat"><div class="num">${Math.round(t.carb)}g</div><div class="label">탄수화물</div>
+        <div class="small muted">오늘 섭취량</div></div>
+      <div class="stat"><div class="num">${Math.round(t.fat)}g</div><div class="label">지방</div>
+        <div class="small muted">오늘 섭취량</div></div>
+      <div class="stat"><div class="num">${Math.round(t.sodium).toLocaleString()}mg</div><div class="label">나트륨</div>
+        <div class="bar-track"><div class="bar-fill ${t.sodium>GOAL.sodium?'over':''}" style="width:${Math.min(100,t.sodium/GOAL.sodium*100)}%"></div></div>
+        <div class="small muted">목표 ${GOAL.sodium.toLocaleString()}mg 이하</div></div>
+    </div>
+    ${tipsHtml(t)}
+  </section>
+
+
+  ${exerciseHtml(t)}
+
+  ${medsHtml()}
+
+  ${glucoseHtml()}
+
+  ${bpHtml()}
+
+  ${visitsHtml()}
+
+  ${weekHtml()}
+
+  <section class="card">
+    <h2>🛒 건강 챙기기</h2>
+    <p class="muted">단백질 보충제, 혈압계, 걷기 운동용품 같은 건강 상품을 모아둘 자리입니다.</p>
+    <a class="book" href="https://www.coupang.com/np/search?q=%EA%B1%B4%EA%B0%95%EC%8B%9D%ED%92%88" target="_blank" rel="noopener noreferrer">
+      <span class="tag">제휴 연결 예정</span><br><b>쿠팡 건강식품 보러 가기</b>
+      <div class="small muted">일반 링크입니다. 제휴 링크 연결 후 구매 시 수수료가 지급될 수 있습니다.</div>
+    </a>
+  </section>`;
+  bind();
+}
+
+function currentFood(){
+  const name=$('#foodName').value.trim();
+  return FOODS.find(f=>f.name===name)||null;
+}
+function estimate(){
+  const f=currentFood();const box=$('#estimate');
+  if(!f){box.textContent='음식을 고르면 예상 칼로리가 여기에 나옵니다. 목록에 없으면 직접 입력 후 대략적인 음식으로 골라 주세요.';return null}
+  const r=portion/people;
+  const e={name:f.name,kcal:f.kcal*r,carb:f.carb*r,protein:f.protein*r,fat:f.fat*r,sodium:f.sodium*r};
+  box.innerHTML=`<b>${esc(f.name)}</b> · 예상 <b>${Math.round(e.kcal)} kcal</b><br>탄수화물 ${Math.round(e.carb)}g · 단백질 ${Math.round(e.protein)}g · 지방 ${Math.round(e.fat)}g · 나트륨 ${Math.round(e.sodium).toLocaleString()}mg`;
+  return e;
+}
+
+function bind(){
+  /* 음식 선택 드롭다운: 흰 배경 검정 글씨, 터치해도 키보드 안 올라옴 */
+  const inp=$('#foodName');const wrap=inp.parentElement;
+  const arrow=document.createElement('span');arrow.className='combo-arrow';arrow.textContent='▼';wrap.appendChild(arrow);
+  const list=document.createElement('div');list.className='combo-list';list.hidden=true;wrap.appendChild(list);
+  const close=()=>{list.hidden=true};
+  const show=()=>{
+    list.innerHTML=FOODS.map(f=>`<div class="combo-item">${esc(f.name)} <span class="muted small">${f.kcal} kcal</span></div>`).join('')
+      +'<div class="combo-item combo-manual">✏ 직접 입력</div>';
+    list.hidden=false;
+    list.querySelectorAll('.combo-item').forEach(item=>{
+      item.addEventListener('click',e=>{
+        e.preventDefault();e.stopPropagation();
+        if(item.classList.contains('combo-manual')){close();inp.readOnly=false;inp.value='';inp.focus();return}
+        inp.value=item.textContent.replace(/\s*\d+ kcal\s*$/,'').trim();
+        inp.readOnly=true;close();estimate();
+      });
+    });
+  };
+  inp.addEventListener('click',()=>{if(!inp.readOnly)return;if(list.hidden)show();else close()});
+  inp.addEventListener('blur',()=>setTimeout(()=>{if(!inp.readOnly){inp.readOnly=true;estimate()}close()},200));
+  document.addEventListener('mousedown',e=>{if(!wrap.contains(e.target))close()});
+  document.addEventListener('touchstart',e=>{if(!wrap.contains(e.target))close()},{passive:true});
+
+  document.querySelectorAll('#photoCamera,#photoGallery').forEach(inp=>inp.addEventListener('change',e=>{
+    const file=e.target.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const c=document.createElement('canvas');const scale=Math.min(1,640/img.width);
+        c.width=img.width*scale;c.height=img.height*scale;
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        photoData=c.toDataURL('image/jpeg',0.75);
+        const prev=$('#photoPreview');prev.src=photoData;prev.style.display='block';const hint=$('#photoHint');if(hint)hint.textContent='사진이 준비됐어요. 음식 종류를 골라 기록하세요.';
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  }));
+
+  document.querySelectorAll('#portionGrid .choice').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#portionGrid .choice').forEach(x=>x.classList.remove('selected'));
+    b.classList.add('selected');portion=Number(b.dataset.portion);estimate();
+  });
+  document.querySelectorAll('#peopleGrid .choice').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#peopleGrid .choice').forEach(x=>x.classList.remove('selected'));
+    b.classList.add('selected');people=Number(b.dataset.people);estimate();
+  });
+
+  $('#addBtn').onclick=()=>{
+    const e=estimate();
+    if(!e){toast('음식 종류를 먼저 골라 주세요.');return}
+    const all=loadAll();const key=todayKey();
+    all[key]=all[key]||[];
+    all[key].push({...e,photo:photoData,time:new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})});
+    saveAll(all);photoData='';portion=1;people=1;
+    render();toast('기록했어요. 식후 10분 걷기 잊지 마세요!');
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    const all=loadAll();const key=todayKey();
+    all[key].splice(Number(b.dataset.del),1);saveAll(all);render();toast('삭제했어요.');
+  });
+  const saveEx=$('#saveExercise');
+  if(saveEx)saveEx.onclick=()=>{
+    const all=loadExercise();
+    all[todayKey()]={walkMin:Math.max(0,Number($('#walkMin').value)||0),calf:$('#calfDone').checked,stretch:$('#stretchDone').checked,done:$('#exerciseDone').checked};
+    localStorage.setItem('health50-exercise',JSON.stringify(all));
+    render();toast('운동 기록을 저장했어요. 수고하셨어요!');
+  };
+  const collectMeds=()=>{
+    const m=loadMeds();
+    m.types=[...document.querySelectorAll('.med-type:checked')].map(x=>x.value);
+    m.custom=$('#medCustom').value.trim();
+    m.slots=[...document.querySelectorAll('.med-slot:checked')].map(x=>x.value);
+    m.time=$('#medTime').value;
+    m.alarm=$('#medAlarm').checked;
+    m.taken[todayKey()]={};
+    document.querySelectorAll('.med-taken').forEach(x=>{m.taken[todayKey()][x.value]=x.checked});
+    return m;
+  };
+  const saveMedsBtn=$('#saveMeds');
+  if(saveMedsBtn)saveMedsBtn.onclick=()=>{saveMeds(collectMeds());render();toast('약 설정을 저장했어요.');checkMedAlarm()};
+  document.querySelectorAll('.med-taken').forEach(x=>x.onchange=()=>{saveMeds(collectMeds())});
+  const notifyBtn=$('#notifyBtn');
+  if(notifyBtn)notifyBtn.onclick=async()=>{
+    if(!('Notification' in window)){toast('이 브라우저는 알림을 지원하지 않아요.');return}
+    const perm=await Notification.requestPermission();
+    saveMeds(collectMeds());render();
+    toast(perm==='granted'?'알림 권한이 허용됐어요.':'알림 권한이 허용되지 않았어요.');
+  };
+
+  /* 혈당·혈압·병원 일정 */
+  let glucoseKind='공복';
+  document.querySelectorAll('#glucoseKindGrid .choice').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#glucoseKindGrid .choice').forEach(x=>x.classList.remove('selected'));
+    b.classList.add('selected');glucoseKind=b.dataset.gkind;
+  });
+  const addGlucose=$('#addGlucose');
+  if(addGlucose)addGlucose.onclick=()=>{
+    const value=Number($('#glucoseValue').value);
+    if(!value||value<20||value>600){toast('혈당 수치를 확인해 주세요.');return}
+    const h=loadHealth();h.glucose.push({kind:glucoseKind,value,ts:Date.now()});saveHealth(h);
+    render();toast('혈당을 기록했어요.');
+  };
+  document.querySelectorAll('[data-del-glucose]').forEach(b=>b.onclick=()=>{
+    const h=loadHealth();h.glucose.splice(Number(b.dataset.delGlucose),1);saveHealth(h);render();toast('삭제했어요.');
+  });
+  const addBp=$('#addBp');
+  if(addBp)addBp.onclick=()=>{
+    const sys=Number($('#bpSys').value),dia=Number($('#bpDia').value),pulse=Number($('#bpPulse').value)||0;
+    if(!sys||!dia||sys<60||sys>260||dia<30||dia>180){toast('혈압 수치를 확인해 주세요.');return}
+    const h=loadHealth();h.bp.push({sys,dia,pulse,ts:Date.now()});saveHealth(h);
+    render();toast('혈압을 기록했어요.');
+  };
+  document.querySelectorAll('[data-del-bp]').forEach(b=>b.onclick=()=>{
+    const h=loadHealth();h.bp.splice(Number(b.dataset.delBp),1);saveHealth(h);render();toast('삭제했어요.');
+  });
+  const addVisit=$('#addVisit');
+  if(addVisit)addVisit.onclick=()=>{
+    const hospital=$('#visitHospital').value.trim();
+    const dept=$('#visitDept').value.trim();
+    const date=$('#visitDate').value;const time=$('#visitTime').value||'10:00';
+    if(!hospital){toast('병원 이름을 입력해 주세요.');return}
+    if(!date){toast('날짜를 골라 주세요.');return}
+    const ts=new Date(date+'T'+time+':00').getTime();
+    const h=loadHealth();h.visits.push({hospital,dept,ts,alarm:$('#visitAlarm').checked});saveHealth(h);
+    render();toast('병원 일정을 저장했어요.');checkVisitAlarm();
+  };
+  document.querySelectorAll('[data-del-visit]').forEach(b=>b.onclick=()=>{
+    const h=loadHealth();h.visits.splice(Number(b.dataset.delVisit),1);saveHealth(h);render();toast('삭제했어요.');
+  });
+  const visitNotifyBtn=$('#visitNotifyBtn');
+  if(visitNotifyBtn)visitNotifyBtn.onclick=async()=>{
+    if(!('Notification' in window)){toast('이 브라우저는 알림을 지원하지 않아요.');return}
+    const perm=await Notification.requestPermission();
+    render();toast(perm==='granted'?'알림 권한이 허용됐어요.':'알림 권한이 허용되지 않았어요.');
+  };
+
+
+}
+
+render();
+checkVisitAlarm();

@@ -1,46 +1,24 @@
 <!DOCTYPE html>
-<html lang="ko" dir="ltr">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#123e39">
-<meta name="description" content="TravelLab — 20개국어 여행 가이드 & 예약 비교 플래너">
-<title>TravelLab | 글로벌 여행 가이드 &amp; 예약</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23123e39'/%3E%3Ccircle cx='32' cy='27' r='11' fill='%23f6dfb7'/%3E%3Cpath d='M10 50c8-7 14-9 22-9s14 2 22 9' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=5">
-<script defer src="i18n-core.js?v=5"></script>
-<script defer src="i18n-a.js?v=5"></script>
-<script defer src="i18n-b.js?v=5"></script>
-<script defer src="i18n-c.js?v=5"></script>
-<script defer src="i18n-d.js?v=5"></script>
-<script defer src="i18n-e.js?v=5"></script>
-<script defer src="i18n-f.js?v=5"></script>
-<script defer src="data.js?v=5"></script>
-<script defer src="app.js?v=5"></script>
+<meta name="description" content="TravelLab - global multilingual travel guide and booking web app">
+<title>TravelLab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
 </head>
 <body>
 <header class="top">
   <div class="bar">
-    <button class="brand" data-go="home" aria-label="TravelLab">
-      <span class="mark">✈</span>
-      <span class="brandtxt">TravelLab<small id="brandSub">GLOBAL TRAVEL PLANNER</small></span>
-    </button>
-    <div class="top-tools">
-      <label class="langwrap">
-        <span id="langAria" class="sr-only">Language</span>
-        <select id="langSel" aria-label="Language & currency"></select>
-      </label>
-    </div>
+    <div class="brand"><span class="mark">✈</span><span>TravelLab<small id="brandSub">Global Travel Guide</small></span></div>
+    <label class="langbox"><span id="langLabel">Language</span>
+      <select id="langSelect" aria-label="Language"></select>
+    </label>
   </div>
 </header>
-<main id="main" tabindex="-1"></main>
-<nav class="bottom" id="bottomNav">
-  <button data-go="home" class="navitem on"><span>⌂</span><b data-nav="home">Home</b></button>
-  <button data-go="dest" class="navitem"><span>◎</span><b data-nav="dest">Destinations</b></button>
-  <button data-go="plan" class="navitem"><span>▤</span><b data-nav="plan">Plan</b></button>
-  <button data-go="saved" class="navitem"><span>♡</span><b data-nav="trips">My Trips</b></button>
-</nav>
+<main id="main"></main>
+<footer id="footer"></footer>
 <div id="toast" role="status" aria-live="polite"></div>
-<footer id="foot"></footer>
 </body>
 </html>

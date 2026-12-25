@@ -1,24 +1,3 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="TravelLab - global multilingual travel guide and booking web app">
-<title>TravelLab</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
-</head>
-<body>
-<header class="top">
-  <div class="bar">
-    <div class="brand"><span class="mark">✈</span><span>TravelLab<small id="brandSub">Global Travel Guide</small></span></div>
-    <label class="langbox"><span id="langLabel">Language</span>
-      <select id="langSelect" aria-label="Language"></select>
-    </label>
-  </div>
-</header>
-<main id="main"></main>
-<footer id="footer"></footer>
-<div id="toast" role="status" aria-live="polite"></div>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#153a47"><meta name="description" content="TravelLab — multilingual travel itinerary planner and booking links"><title>TravelLab</title><link rel="stylesheet" href="./style.css"><script defer src="./i18n.js"></script><script defer src="./destinations.js"></script><script defer src="./app.js"></script></head>
+<body><header><div class="top"><a class="brand" href="./" aria-label="TravelLab"><i>TL</i> TravelLab</a><div class="language"><span aria-hidden="true">◎</span><select id="language" aria-label="Language"></select><span id="currency" class="currency"></span></div></div></header><main id="app"></main><div id="toast" role="status" aria-live="polite"></div><footer><strong>TravelLab</strong><p id="disclosure"></p><p id="disclaimer"></p></footer></body></html>

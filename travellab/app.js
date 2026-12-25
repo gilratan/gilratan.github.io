@@ -1,753 +1,120 @@
 'use strict';
-const LANGS=[{"code": "ko", "name": "한국어", "cur": "KRW", "rate": 1}, {"code": "en", "name": "English", "cur": "USD", "rate": 0.00072}, {"code": "ja", "name": "日本語", "cur": "JPY", "rate": 0.11}, {"code": "zh-CN", "name": "中文简体", "cur": "CNY", "rate": 0.0052}, {"code": "zh-TW", "name": "中文繁體", "cur": "TWD", "rate": 0.023}, {"code": "es", "name": "Español", "cur": "EUR", "rate": 0.00066}, {"code": "fr", "name": "Français", "cur": "EUR", "rate": 0.00066}, {"code": "de", "name": "Deutsch", "cur": "EUR", "rate": 0.00066}, {"code": "it", "name": "Italiano", "cur": "EUR", "rate": 0.00066}, {"code": "pt", "name": "Português", "cur": "USD", "rate": 0.00072}, {"code": "vi", "name": "Tiếng Việt", "cur": "VND", "rate": 18}, {"code": "th", "name": "ภาษาไทย", "cur": "THB", "rate": 0.026}, {"code": "id", "name": "Bahasa Indonesia", "cur": "IDR", "rate": 11.5}, {"code": "ms", "name": "Bahasa Melayu", "cur": "MYR", "rate": 0.0034}, {"code": "fil", "name": "Filipino", "cur": "PHP", "rate": 0.042}, {"code": "ar", "name": "العربية", "cur": "USD", "rate": 0.00072}, {"code": "hi", "name": "हिन्दी", "cur": "INR", "rate": 0.06}, {"code": "ru", "name": "Русский", "cur": "USD", "rate": 0.00072}, {"code": "tr", "name": "Türkçe", "cur": "TRY", "rate": 0.025}, {"code": "nl", "name": "Nederlands", "cur": "EUR", "rate": 0.00066}];
-const I18N={"ko": {"subtitle": "글로벌 여행 가이드", "heroTitle": "전 세계 어디든, 나만의 여행 일정", "heroText": "혼자, 커플, 친구, 가족, 효도, 비즈니스까지. 여행지를 고르면 일정과 예약 연결을 한 번에 만듭니다.", "plan": "여행 조건", "from": "출발 공항/도시", "destinations": "여행지", "addDest": "+ 여행지 추가", "remove": "삭제", "date": "출발일", "nights": "박수", "people": "인원", "purpose": "여행 목적", "budget": "총 예산", "outbound": "가는 편", "inbound": "오는 편", "timeSlot": "출발 시간대", "airline": "항공사", "airlinePh": "항공사 직접 입력", "generate": "맞춤 일정 만들기", "itinerary": "맞춤 일정표", "day": "일차", "move": "이동", "intro": "여행지 소개", "booking": "가격 비교·예약 연결", "disclosure": "일부 링크는 제휴 링크입니다. 링크를 통해 예약하시면 일정 수수료를 지급받을 수 있습니다.", "save": "나만의 여행상품 저장", "share": "공유 URL 복사", "saved": "저장한 여행상품", "load": "불러오기", "del": "삭제", "estimate": "예상 경비", "perPerson": "1인당", "total": "전체", "affiliate": "제휴 링크", "general": "일반 비교 링크", "recommended": "추천 도시", "solo": "혼자", "couple": "커플", "friends": "친구", "family": "가족", "parents": "효도", "business": "비즈니스", "dawn": "새벽", "morning": "오전", "afternoon": "오후", "evening": "저녁", "night": "심야", "arrival": "도착 및 숙소 이동", "departure": "공항으로 이동 및 출발", "free": "자유 시간과 현지 맛집", "checkin": "숙소 체크인과 휴식", "checkout": "체크아웃", "copied": "공유 URL을 복사했습니다.", "savedMsg": "저장했습니다.", "lang": "언어"}, "en": {"subtitle": "Global Travel Guide", "heroTitle": "Your trip, anywhere in the world", "heroText": "Solo, couple, friends, family, parents or business. Pick destinations and get an itinerary with booking links.", "plan": "Trip details", "from": "Departure airport/city", "destinations": "Destinations", "addDest": "+ Add destination", "remove": "Remove", "date": "Departure date", "nights": "Nights", "people": "Travelers", "purpose": "Purpose", "budget": "Total budget", "outbound": "Outbound", "inbound": "Return", "timeSlot": "Departure time", "airline": "Airline", "airlinePh": "Type airline", "generate": "Create itinerary", "itinerary": "Your itinerary", "day": "Day", "move": "Transfer", "intro": "Destination guide", "booking": "Compare prices & book", "disclosure": "Some links are affiliate links. We may earn a commission if you book through them.", "save": "Save my trip", "share": "Copy share URL", "saved": "Saved trips", "load": "Load", "del": "Delete", "estimate": "Estimated cost", "perPerson": "Per person", "total": "Total", "affiliate": "Affiliate link", "general": "General comparison link", "recommended": "Recommended cities", "solo": "Solo", "couple": "Couple", "friends": "Friends", "family": "Family", "parents": "Parents", "business": "Business", "dawn": "Dawn", "morning": "Morning", "afternoon": "Afternoon", "evening": "Evening", "night": "Late night", "arrival": "Arrive and transfer to hotel", "departure": "Transfer to airport and depart", "free": "Free time and local food", "checkin": "Hotel check-in and rest", "checkout": "Check-out", "copied": "Share URL copied.", "savedMsg": "Saved.", "lang": "Language"}, "ja": {"subtitle": "グローバル旅行ガイド", "heroTitle": "世界中どこへでも、あなただけの旅程", "heroText": "一人、カップル、友人、家族、親孝行、ビジネスまで。目的地を選ぶと旅程と予約リンクを作成します。", "plan": "旅行条件", "from": "出発空港/都市", "destinations": "目的地", "addDest": "+ 目的地を追加", "remove": "削除", "date": "出発日", "nights": "泊数", "people": "人数", "purpose": "旅行目的", "budget": "総予算", "outbound": "往路", "inbound": "復路", "timeSlot": "出発時間帯", "airline": "航空会社", "airlinePh": "航空会社を入力", "generate": "旅程を作成", "itinerary": "カスタム旅程", "day": "日目", "move": "移動", "intro": "目的地紹介", "booking": "価格比較・予約", "disclosure": "一部のリンクはアフィリエイトリンクです。予約により手数料を受け取る場合があります。", "save": "マイ旅行を保存", "share": "共有URLをコピー", "saved": "保存した旅行", "load": "読み込む", "del": "削除", "estimate": "予想費用", "perPerson": "1人あたり", "total": "合計", "affiliate": "提携リンク", "general": "一般比較リンク", "recommended": "おすすめ都市", "solo": "一人", "couple": "カップル", "friends": "友人", "family": "家族", "parents": "親孝行", "business": "ビジネス", "dawn": "早朝", "morning": "午前", "afternoon": "午後", "evening": "夕方", "night": "深夜", "arrival": "到着とホテル移動", "departure": "空港へ移動し出発", "free": "自由時間と地元グルメ", "checkin": "チェックインと休憩", "checkout": "チェックアウト", "copied": "共有URLをコピーしました。", "savedMsg": "保存しました。", "lang": "言語"}, "zh-CN": {"subtitle": "全球旅行指南", "heroTitle": "世界任何地方，专属您的行程", "heroText": "独行、情侣、朋友、家庭、孝亲、商务均可。选择目的地即可生成行程和预订链接。", "plan": "旅行条件", "from": "出发机场/城市", "destinations": "目的地", "addDest": "+ 添加目的地", "remove": "删除", "date": "出发日期", "nights": "晚数", "people": "人数", "purpose": "旅行目的", "budget": "总预算", "outbound": "去程", "inbound": "回程", "timeSlot": "出发时段", "airline": "航空公司", "airlinePh": "输入航空公司", "generate": "生成行程", "itinerary": "定制行程", "day": "天", "move": "移动", "intro": "目的地介绍", "booking": "比价与预订", "disclosure": "部分链接为联盟链接。通过链接预订，我们可能获得佣金。", "save": "保存我的旅行", "share": "复制分享链接", "saved": "已保存旅行", "load": "打开", "del": "删除", "estimate": "预计费用", "perPerson": "每人", "total": "总计", "affiliate": "联盟链接", "general": "普通比价链接", "recommended": "推荐城市", "solo": "独行", "couple": "情侣", "friends": "朋友", "family": "家庭", "parents": "孝亲", "business": "商务", "dawn": "凌晨", "morning": "上午", "afternoon": "下午", "evening": "傍晚", "night": "深夜", "arrival": "抵达并前往酒店", "departure": "前往机场并出发", "free": "自由活动与当地美食", "checkin": "入住酒店并休息", "checkout": "退房", "copied": "分享链接已复制。", "savedMsg": "已保存。", "lang": "语言"}, "zh-TW": {"subtitle": "全球旅遊指南", "heroTitle": "世界任何地方，專屬您的行程", "heroText": "獨行、情侶、朋友、家庭、孝親、商務皆可。選擇目的地即可產生行程和預訂連結。", "plan": "旅遊條件", "from": "出發機場/城市", "destinations": "目的地", "addDest": "+ 新增目的地", "remove": "刪除", "date": "出發日期", "nights": "晚數", "people": "人數", "purpose": "旅遊目的", "budget": "總預算", "outbound": "去程", "inbound": "回程", "timeSlot": "出發時段", "airline": "航空公司", "airlinePh": "輸入航空公司", "generate": "產生行程", "itinerary": "客製行程", "day": "天", "move": "移動", "intro": "目的地介紹", "booking": "比價與預訂", "disclosure": "部分連結為聯盟連結。透過連結預訂，我們可能獲得佣金。", "save": "儲存我的旅遊", "share": "複製分享連結", "saved": "已儲存旅遊", "load": "開啟", "del": "刪除", "estimate": "預估費用", "perPerson": "每人", "total": "總計", "affiliate": "聯盟連結", "general": "一般比價連結", "recommended": "推薦城市", "solo": "獨行", "couple": "情侶", "friends": "朋友", "family": "家庭", "parents": "孝親", "business": "商務", "dawn": "凌晨", "morning": "上午", "afternoon": "下午", "evening": "傍晚", "night": "深夜", "arrival": "抵達並前往飯店", "departure": "前往機場並出發", "free": "自由活動與在地美食", "checkin": "入住飯店並休息", "checkout": "退房", "copied": "分享連結已複製。", "savedMsg": "已儲存。", "lang": "語言"}, "es": {"subtitle": "Guía global de viajes", "heroTitle": "Tu viaje, a cualquier lugar del mundo", "heroText": "Solo, pareja, amigos, familia, padres o negocios. Elige destinos y crea tu itinerario con enlaces de reserva.", "plan": "Detalles del viaje", "from": "Aeropuerto/ciudad de salida", "destinations": "Destinos", "addDest": "+ Añadir destino", "remove": "Eliminar", "date": "Fecha de salida", "nights": "Noches", "people": "Viajeros", "purpose": "Motivo", "budget": "Presupuesto total", "outbound": "Ida", "inbound": "Vuelta", "timeSlot": "Horario de salida", "airline": "Aerolínea", "airlinePh": "Escribe la aerolínea", "generate": "Crear itinerario", "itinerary": "Tu itinerario", "day": "Día", "move": "Traslado", "intro": "Guía del destino", "booking": "Comparar precios y reservar", "disclosure": "Algunos enlaces son de afiliado. Podemos ganar una comisión si reservas a través de ellos.", "save": "Guardar mi viaje", "share": "Copiar URL para compartir", "saved": "Viajes guardados", "load": "Abrir", "del": "Eliminar", "estimate": "Costo estimado", "perPerson": "Por persona", "total": "Total", "affiliate": "Enlace afiliado", "general": "Enlace general", "recommended": "Ciudades recomendadas", "solo": "Solo", "couple": "Pareja", "friends": "Amigos", "family": "Familia", "parents": "Padres", "business": "Negocios", "dawn": "Madrugada", "morning": "Mañana", "afternoon": "Tarde", "evening": "Noche", "night": "Madrugada tardía", "arrival": "Llegada y traslado al hotel", "departure": "Traslado al aeropuerto y salida", "free": "Tiempo libre y comida local", "checkin": "Registro en hotel y descanso", "checkout": "Salida del hotel", "copied": "URL copiada.", "savedMsg": "Guardado.", "lang": "Idioma"}, "fr": {"subtitle": "Guide de voyage mondial", "heroTitle": "Votre voyage, partout dans le monde", "heroText": "Solo, couple, amis, famille, parents ou affaires. Choisissez vos destinations et créez un itinéraire avec liens de réservation.", "plan": "Détails du voyage", "from": "Aéroport/ville de départ", "destinations": "Destinations", "addDest": "+ Ajouter une destination", "remove": "Supprimer", "date": "Date de départ", "nights": "Nuits", "people": "Voyageurs", "purpose": "Motif", "budget": "Budget total", "outbound": "Aller", "inbound": "Retour", "timeSlot": "Horaire de départ", "airline": "Compagnie aérienne", "airlinePh": "Saisir la compagnie", "generate": "Créer l'itinéraire", "itinerary": "Votre itinéraire", "day": "Jour", "move": "Transfert", "intro": "Guide de destination", "booking": "Comparer et réserver", "disclosure": "Certains liens sont affiliés. Nous pouvons recevoir une commission si vous réservez via ces liens.", "save": "Enregistrer mon voyage", "share": "Copier l'URL de partage", "saved": "Voyages enregistrés", "load": "Ouvrir", "del": "Supprimer", "estimate": "Coût estimé", "perPerson": "Par personne", "total": "Total", "affiliate": "Lien affilié", "general": "Lien général", "recommended": "Villes recommandées", "solo": "Solo", "couple": "Couple", "friends": "Amis", "family": "Famille", "parents": "Parents", "business": "Affaires", "dawn": "Aube", "morning": "Matin", "afternoon": "Après-midi", "evening": "Soir", "night": "Nuit tardive", "arrival": "Arrivée et transfert à l'hôtel", "departure": "Transfert à l'aéroport et départ", "free": "Temps libre et cuisine locale", "checkin": "Enregistrement à l'hôtel et repos", "checkout": "Départ de l'hôtel", "copied": "URL copiée.", "savedMsg": "Enregistré.", "lang": "Langue"}, "de": {"subtitle": "Globaler Reiseführer", "heroTitle": "Ihre Reise, überall auf der Welt", "heroText": "Allein, Paar, Freunde, Familie, Eltern oder Geschäft. Ziele wählen und Reiseplan mit Buchungslinks erstellen.", "plan": "Reisedetails", "from": "Abflughafen/-stadt", "destinations": "Reiseziele", "addDest": "+ Ziel hinzufügen", "remove": "Entfernen", "date": "Abreisedatum", "nights": "Nächte", "people": "Reisende", "purpose": "Zweck", "budget": "Gesamtbudget", "outbound": "Hinflug", "inbound": "Rückflug", "timeSlot": "Abflugzeit", "airline": "Fluggesellschaft", "airlinePh": "Fluggesellschaft eingeben", "generate": "Reiseplan erstellen", "itinerary": "Ihr Reiseplan", "day": "Tag", "move": "Transfer", "intro": "Zielguide", "booking": "Preise vergleichen & buchen", "disclosure": "Einige Links sind Affiliate-Links. Bei Buchung darüber erhalten wir möglicherweise eine Provision.", "save": "Meine Reise speichern", "share": "Teilen-URL kopieren", "saved": "Gespeicherte Reisen", "load": "Öffnen", "del": "Löschen", "estimate": "Geschätzte Kosten", "perPerson": "Pro Person", "total": "Gesamt", "affiliate": "Affiliate-Link", "general": "Allgemeiner Vergleichslink", "recommended": "Empfohlene Städte", "solo": "Allein", "couple": "Paar", "friends": "Freunde", "family": "Familie", "parents": "Eltern", "business": "Geschäft", "dawn": "Morgengrauen", "morning": "Morgen", "afternoon": "Nachmittag", "evening": "Abend", "night": "Späte Nacht", "arrival": "Ankunft und Transfer zum Hotel", "departure": "Transfer zum Flughafen und Abflug", "free": "Freizeit und lokales Essen", "checkin": "Hotel-Check-in und Ruhe", "checkout": "Check-out", "copied": "URL kopiert.", "savedMsg": "Gespeichert.", "lang": "Sprache"}, "it": {"subtitle": "Guida di viaggio globale", "heroTitle": "Il tuo viaggio, ovunque nel mondo", "heroText": "Solo, coppia, amici, famiglia, genitori o lavoro. Scegli le destinazioni e crea l'itinerario con link di prenotazione.", "plan": "Dettagli viaggio", "from": "Aeroporto/città di partenza", "destinations": "Destinazioni", "addDest": "+ Aggiungi destinazione", "remove": "Rimuovi", "date": "Data di partenza", "nights": "Notti", "people": "Viaggiatori", "purpose": "Motivo", "budget": "Budget totale", "outbound": "Andata", "inbound": "Ritorno", "timeSlot": "Orario di partenza", "airline": "Compagnia aerea", "airlinePh": "Inserisci compagnia", "generate": "Crea itinerario", "itinerary": "Il tuo itinerario", "day": "Giorno", "move": "Trasferimento", "intro": "Guida destinazione", "booking": "Confronta prezzi e prenota", "disclosure": "Alcuni link sono affiliati. Potremmo guadagnare una commissione se prenoti tramite essi.", "save": "Salva il mio viaggio", "share": "Copia URL di condivisione", "saved": "Viaggi salvati", "load": "Apri", "del": "Elimina", "estimate": "Costo stimato", "perPerson": "A persona", "total": "Totale", "affiliate": "Link affiliato", "general": "Link generale", "recommended": "Città consigliate", "solo": "Solo", "couple": "Coppia", "friends": "Amici", "family": "Famiglia", "parents": "Genitori", "business": "Lavoro", "dawn": "Alba", "morning": "Mattina", "afternoon": "Pomeriggio", "evening": "Sera", "night": "Notte fonda", "arrival": "Arrivo e trasferimento in hotel", "departure": "Trasferimento in aeroporto e partenza", "free": "Tempo libero e cibo locale", "checkin": "Check-in in hotel e riposo", "checkout": "Check-out", "copied": "URL copiato.", "savedMsg": "Salvato.", "lang": "Lingua"}, "pt": {"subtitle": "Guia global de viagens", "heroTitle": "Sua viagem, para qualquer lugar do mundo", "heroText": "Sozinho, casal, amigos, família, pais ou negócios. Escolha destinos e crie seu roteiro com links de reserva.", "plan": "Detalhes da viagem", "from": "Aeroporto/cidade de partida", "destinations": "Destinos", "addDest": "+ Adicionar destino", "remove": "Remover", "date": "Data de partida", "nights": "Noites", "people": "Viajantes", "purpose": "Motivo", "budget": "Orçamento total", "outbound": "Ida", "inbound": "Volta", "timeSlot": "Horário de partida", "airline": "Companhia aérea", "airlinePh": "Digite a companhia", "generate": "Criar roteiro", "itinerary": "Seu roteiro", "day": "Dia", "move": "Transferência", "intro": "Guia do destino", "booking": "Comparar preços e reservar", "disclosure": "Alguns links são de afiliado. Podemos ganhar comissão se você reservar por eles.", "save": "Salvar minha viagem", "share": "Copiar URL de compartilhamento", "saved": "Viagens salvas", "load": "Abrir", "del": "Excluir", "estimate": "Custo estimado", "perPerson": "Por pessoa", "total": "Total", "affiliate": "Link afiliado", "general": "Link geral", "recommended": "Cidades recomendadas", "solo": "Sozinho", "couple": "Casal", "friends": "Amigos", "family": "Família", "parents": "Pais", "business": "Negócios", "dawn": "Madrugada", "morning": "Manhã", "afternoon": "Tarde", "evening": "Noite", "night": "Noite tarde", "arrival": "Chegada e transfer ao hotel", "departure": "Transfer ao aeroporto e partida", "free": "Tempo livre e comida local", "checkin": "Check-in no hotel e descanso", "checkout": "Check-out", "copied": "URL copiada.", "savedMsg": "Salvo.", "lang": "Idioma"}, "vi": {"subtitle": "Hướng dẫn du lịch toàn cầu", "heroTitle": "Chuyến đi của bạn, đến mọi nơi trên thế giới", "heroText": "Một mình, cặp đôi, bạn bè, gia đình, cha mẹ hoặc công tác. Chọn điểm đến để tạo lịch trình và liên kết đặt chỗ.", "plan": "Chi tiết chuyến đi", "from": "Sân bay/thành phố khởi hành", "destinations": "Điểm đến", "addDest": "+ Thêm điểm đến", "remove": "Xóa", "date": "Ngày khởi hành", "nights": "Số đêm", "people": "Số khách", "purpose": "Mục đích", "budget": "Tổng ngân sách", "outbound": "Chiều đi", "inbound": "Chiều về", "timeSlot": "Giờ khởi hành", "airline": "Hãng hàng không", "airlinePh": "Nhập hãng hàng không", "generate": "Tạo lịch trình", "itinerary": "Lịch trình của bạn", "day": "Ngày", "move": "Di chuyển", "intro": "Giới thiệu điểm đến", "booking": "So sánh giá & đặt chỗ", "disclosure": "Một số liên kết là liên kết tiếp thị. Chúng tôi có thể nhận hoa hồng khi bạn đặt qua đó.", "save": "Lưu chuyến đi", "share": "Sao chép URL chia sẻ", "saved": "Chuyến đi đã lưu", "load": "Mở", "del": "Xóa", "estimate": "Chi phí ước tính", "perPerson": "Mỗi người", "total": "Tổng", "affiliate": "Liên kết tiếp thị", "general": "Liên kết so sánh chung", "recommended": "Thành phố gợi ý", "solo": "Một mình", "couple": "Cặp đôi", "friends": "Bạn bè", "family": "Gia đình", "parents": "Cha mẹ", "business": "Công tác", "dawn": "Rạng sáng", "morning": "Buổi sáng", "afternoon": "Buổi chiều", "evening": "Buổi tối", "night": "Đêm khuya", "arrival": "Đến nơi và về khách sạn", "departure": "Ra sân bay và khởi hành", "free": "Thời gian tự do và ẩm thực địa phương", "checkin": "Nhận phòng và nghỉ ngơi", "checkout": "Trả phòng", "copied": "Đã sao chép URL.", "savedMsg": "Đã lưu.", "lang": "Ngôn ngữ"}, "th": {"subtitle": "คู่มือท่องเที่ยวทั่วโลก", "heroTitle": "ทริปของคุณ ไปได้ทุกที่ทั่วโลก", "heroText": "คนเดียว คู่รัก เพื่อน ครอบครัว พ่อแม่ หรือธุรกิจ เลือกจุดหมายเพื่อสร้างแผนเที่ยวและลิงก์จอง", "plan": "รายละเอียดทริป", "from": "สนามบิน/เมืองต้นทาง", "destinations": "จุดหมาย", "addDest": "+ เพิ่มจุดหมาย", "remove": "ลบ", "date": "วันเดินทาง", "nights": "จำนวนคืน", "people": "จำนวนผู้เดินทาง", "purpose": "วัตถุประสงค์", "budget": "งบทั้งหมด", "outbound": "ขาไป", "inbound": "ขากลับ", "timeSlot": "เวลาออกเดินทาง", "airline": "สายการบิน", "airlinePh": "พิมพ์สายการบิน", "generate": "สร้างแผนเที่ยว", "itinerary": "แผนเที่ยวของคุณ", "day": "วันที่", "move": "การเดินทาง", "intro": "แนะนำจุดหมาย", "booking": "เปรียบเทียบราคาและจอง", "disclosure": "บางลิงก์เป็นลิงก์พันธมิตร เราอาจได้รับค่าคอมมิชชันเมื่อคุณจองผ่านลิงก์", "save": "บันทึกทริปของฉัน", "share": "คัดลอก URL แชร์", "saved": "ทริปที่บันทึก", "load": "เปิด", "del": "ลบ", "estimate": "ค่าใช้จ่ายโดยประมาณ", "perPerson": "ต่อคน", "total": "รวม", "affiliate": "ลิงก์พันธมิตร", "general": "ลิงก์เปรียบเทียบทั่วไป", "recommended": "เมืองแนะนำ", "solo": "คนเดียว", "couple": "คู่รัก", "friends": "เพื่อน", "family": "ครอบครัว", "parents": "พ่อแม่", "business": "ธุรกิจ", "dawn": "เช้ามืด", "morning": "เช้า", "afternoon": "บ่าย", "evening": "เย็น", "night": "ดึก", "arrival": "เดินทางถึงและไปโรงแรม", "departure": "ไปสนามบินและออกเดินทาง", "free": "เวลาว่างและอาหารท้องถิ่น", "checkin": "เช็กอินโรงแรมและพักผ่อน", "checkout": "เช็กเอาต์", "copied": "คัดลอก URL แล้ว", "savedMsg": "บันทึกแล้ว", "lang": "ภาษา"}, "id": {"subtitle": "Panduan perjalanan global", "heroTitle": "Perjalanan Anda, ke mana pun di dunia", "heroText": "Sendiri, pasangan, teman, keluarga, orang tua, atau bisnis. Pilih destinasi dan buat itinerary dengan tautan pemesanan.", "plan": "Detail perjalanan", "from": "Bandara/kota keberangkatan", "destinations": "Destinasi", "addDest": "+ Tambah destinasi", "remove": "Hapus", "date": "Tanggal berangkat", "nights": "Malam", "people": "Wisatawan", "purpose": "Tujuan", "budget": "Total anggaran", "outbound": "Pergi", "inbound": "Pulang", "timeSlot": "Waktu berangkat", "airline": "Maskapai", "airlinePh": "Ketik maskapai", "generate": "Buat itinerary", "itinerary": "Itinerary Anda", "day": "Hari", "move": "Transfer", "intro": "Panduan destinasi", "booking": "Bandingkan harga & pesan", "disclosure": "Beberapa tautan adalah afiliasi. Kami dapat menerima komisi jika Anda memesan melalui tautan tersebut.", "save": "Simpan perjalanan saya", "share": "Salin URL berbagi", "saved": "Perjalanan tersimpan", "load": "Buka", "del": "Hapus", "estimate": "Perkiraan biaya", "perPerson": "Per orang", "total": "Total", "affiliate": "Tautan afiliasi", "general": "Tautan perbandingan umum", "recommended": "Kota rekomendasi", "solo": "Sendiri", "couple": "Pasangan", "friends": "Teman", "family": "Keluarga", "parents": "Orang tua", "business": "Bisnis", "dawn": "Subuh", "morning": "Pagi", "afternoon": "Siang", "evening": "Sore/malam", "night": "Larut malam", "arrival": "Tiba dan transfer ke hotel", "departure": "Transfer ke bandara dan berangkat", "free": "Waktu bebas dan kuliner lokal", "checkin": "Check-in hotel dan istirahat", "checkout": "Check-out", "copied": "URL disalin.", "savedMsg": "Tersimpan.", "lang": "Bahasa"}, "ms": {"subtitle": "Panduan perjalanan global", "heroTitle": "Perjalanan anda, ke mana sahaja di dunia", "heroText": "Solo, pasangan, rakan, keluarga, ibu bapa atau perniagaan. Pilih destinasi dan bina itinerari dengan pautan tempahan.", "plan": "Butiran perjalanan", "from": "Lapangan terbang/bandar berlepas", "destinations": "Destinasi", "addDest": "+ Tambah destinasi", "remove": "Buang", "date": "Tarikh berlepas", "nights": "Malam", "people": "Pengembara", "purpose": "Tujuan", "budget": "Jumlah bajet", "outbound": "Pergi", "inbound": "Balik", "timeSlot": "Waktu berlepas", "airline": "Syarikat penerbangan", "airlinePh": "Taip syarikat penerbangan", "generate": "Bina itinerari", "itinerary": "Itinerari anda", "day": "Hari", "move": "Pemindahan", "intro": "Panduan destinasi", "booking": "Banding harga & tempah", "disclosure": "Sesetengah pautan ialah pautan afiliasi. Kami mungkin menerima komisen jika anda menempah melaluinya.", "save": "Simpan perjalanan saya", "share": "Salin URL kongsi", "saved": "Perjalanan tersimpan", "load": "Buka", "del": "Padam", "estimate": "Anggaran kos", "perPerson": "Seorang", "total": "Jumlah", "affiliate": "Pautan afiliasi", "general": "Pautan perbandingan umum", "recommended": "Bandar disyorkan", "solo": "Solo", "couple": "Pasangan", "friends": "Rakan", "family": "Keluarga", "parents": "Ibu bapa", "business": "Perniagaan", "dawn": "Subuh", "morning": "Pagi", "afternoon": "Petang", "evening": "Malam", "night": "Lewat malam", "arrival": "Tiba dan pindah ke hotel", "departure": "Pindah ke lapangan terbang dan berlepas", "free": "Masa bebas dan makanan tempatan", "checkin": "Daftar masuk hotel dan rehat", "checkout": "Daftar keluar", "copied": "URL disalin.", "savedMsg": "Disimpan.", "lang": "Bahasa"}, "fil": {"subtitle": "Global na gabay sa paglalakbay", "heroTitle": "Ang biyahe mo, saanman sa mundo", "heroText": "Solo, magkasintahan, kaibigan, pamilya, magulang o negosyo. Pumili ng destinasyon at gumawa ng itinerary na may booking links.", "plan": "Detalye ng biyahe", "from": "Paliparan/lungsod ng alis", "destinations": "Mga destinasyon", "addDest": "+ Magdagdag ng destinasyon", "remove": "Alisin", "date": "Petsa ng alis", "nights": "Gabi", "people": "Manlalakbay", "purpose": "Layunin", "budget": "Kabuuang budget", "outbound": "Papunta", "inbound": "Pabalik", "timeSlot": "Oras ng alis", "airline": "Airline", "airlinePh": "I-type ang airline", "generate": "Gumawa ng itinerary", "itinerary": "Itinerary mo", "day": "Araw", "move": "Transfer", "intro": "Gabay sa destinasyon", "booking": "Ihambing ang presyo at mag-book", "disclosure": "Ang ilang link ay affiliate. Maaari kaming kumita ng komisyon kung mag-book ka sa pamamagitan nito.", "save": "I-save ang biyahe ko", "share": "Kopyahin ang share URL", "saved": "Na-save na biyahe", "load": "Buksan", "del": "Tanggalin", "estimate": "Tinatayang gastos", "perPerson": "Bawat tao", "total": "Kabuuan", "affiliate": "Affiliate link", "general": "Pangkalahatang link", "recommended": "Inirerekomendang lungsod", "solo": "Solo", "couple": "Magkasintahan", "friends": "Kaibigan", "family": "Pamilya", "parents": "Magulang", "business": "Negosyo", "dawn": "Madaling-araw", "morning": "Umaga", "afternoon": "Hapon", "evening": "Gabi", "night": "Hatinggabi", "arrival": "Dumating at pumunta sa hotel", "departure": "Pumunta sa paliparan at umalis", "free": "Free time at lokal na pagkain", "checkin": "Hotel check-in at pahinga", "checkout": "Check-out", "copied": "Nakopya ang URL.", "savedMsg": "Na-save.", "lang": "Wika"}, "ar": {"subtitle": "دليل سفر عالمي", "heroTitle": "رحلتك إلى أي مكان في العالم", "heroText": "منفرد أو زوجان أو أصدقاء أو عائلة أو والدين أو عمل. اختر الوجهات وأنشئ خطة مع روابط الحجز.", "plan": "تفاصيل الرحلة", "from": "مطار/مدينة المغادرة", "destinations": "الوجهات", "addDest": "+ إضافة وجهة", "remove": "حذف", "date": "تاريخ المغادرة", "nights": "الليالي", "people": "المسافرون", "purpose": "الغرض", "budget": "الميزانية الكلية", "outbound": "الذهاب", "inbound": "العودة", "timeSlot": "وقت المغادرة", "airline": "شركة الطيران", "airlinePh": "اكتب شركة الطيران", "generate": "إنشاء الخطة", "itinerary": "خطتك", "day": "اليوم", "move": "الانتقال", "intro": "دليل الوجهة", "booking": "مقارنة الأسعار والحجز", "disclosure": "بعض الروابط تابعة. قد نحصل على عمولة إذا حجزت من خلالها.", "save": "حفظ رحلتي", "share": "نسخ رابط المشاركة", "saved": "الرحلات المحفوظة", "load": "فتح", "del": "حذف", "estimate": "التكلفة التقديرية", "perPerson": "للشخص", "total": "المجموع", "affiliate": "رابط تابع", "general": "رابط مقارنة عام", "recommended": "مدن موصى بها", "solo": "منفرد", "couple": "زوجان", "friends": "أصدقاء", "family": "عائلة", "parents": "والدين", "business": "عمل", "dawn": "فجر", "morning": "صباح", "afternoon": "بعد الظهر", "evening": "مساء", "night": "ليل متأخر", "arrival": "الوصول والانتقال إلى الفندق", "departure": "الانتقال إلى المطار والمغادرة", "free": "وقت حر وطعام محلي", "checkin": "تسجيل الوصول والراحة", "checkout": "تسجيل المغادرة", "copied": "تم نسخ الرابط.", "savedMsg": "تم الحفظ.", "lang": "اللغة"}, "hi": {"subtitle": "वैश्विक यात्रा गाइड", "heroTitle": "आपकी यात्रा, दुनिया में कहीं भी", "heroText": "अकेले, जोड़ा, दोस्त, परिवार, माता-पिता या व्यवसाय। गंतव्य चुनें और बुकिंग लिंक के साथ यात्रा योजना बनाएं।", "plan": "यात्रा विवरण", "from": "प्रस्थान हवाईअड्डा/शहर", "destinations": "गंतव्य", "addDest": "+ गंतव्य जोड़ें", "remove": "हटाएं", "date": "प्रस्थान तिथि", "nights": "रातें", "people": "यात्री", "purpose": "उद्देश्य", "budget": "कुल बजट", "outbound": "जाना", "inbound": "वापसी", "timeSlot": "प्रस्थान समय", "airline": "एयरलाइन", "airlinePh": "एयरलाइन लिखें", "generate": "यात्रा योजना बनाएं", "itinerary": "आपकी यात्रा योजना", "day": "दिन", "move": "स्थानांतरण", "intro": "गंतव्य गाइड", "booking": "कीमत तुलना और बुकिंग", "disclosure": "कुछ लिंक एफिलिएट हैं। उनके माध्यम से बुकिंग पर हमें कमीशन मिल सकता है।", "save": "मेरी यात्रा सहेजें", "share": "शेयर URL कॉपी करें", "saved": "सहेजी गई यात्राएं", "load": "खोलें", "del": "हटाएं", "estimate": "अनुमानित लागत", "perPerson": "प्रति व्यक्ति", "total": "कुल", "affiliate": "एफिलिएट लिंक", "general": "सामान्य तुलना लिंक", "recommended": "सुझाए गए शहर", "solo": "अकेले", "couple": "जोड़ा", "friends": "दोस्त", "family": "परिवार", "parents": "माता-पिता", "business": "व्यवसाय", "dawn": "भोर", "morning": "सुबह", "afternoon": "दोपहर", "evening": "शाम", "night": "देर रात", "arrival": "पहुंचना और होटल जाना", "departure": "हवाईअड्डा जाना और प्रस्थान", "free": "खाली समय और स्थानीय भोजन", "checkin": "होटल चेक-इन और आराम", "checkout": "चेक-आउट", "copied": "URL कॉपी हो गया।", "savedMsg": "सहेजा गया।", "lang": "भाषा"}, "ru": {"subtitle": "Глобальный гид по путешествиям", "heroTitle": "Ваша поездка в любую точку мира", "heroText": "Соло, пара, друзья, семья, родители или бизнес. Выберите направления и создайте маршрут со ссылками для бронирования.", "plan": "Детали поездки", "from": "Аэропорт/город вылета", "destinations": "Направления", "addDest": "+ Добавить направление", "remove": "Удалить", "date": "Дата вылета", "nights": "Ночей", "people": "Путешественники", "purpose": "Цель", "budget": "Общий бюджет", "outbound": "Туда", "inbound": "Обратно", "timeSlot": "Время вылета", "airline": "Авиакомпания", "airlinePh": "Введите авиакомпанию", "generate": "Создать маршрут", "itinerary": "Ваш маршрут", "day": "День", "move": "Переезд", "intro": "Гид по направлению", "booking": "Сравнить цены и забронировать", "disclosure": "Некоторые ссылки партнёрские. Мы можем получить комиссию при бронировании по ним.", "save": "Сохранить поездку", "share": "Копировать ссылку", "saved": "Сохранённые поездки", "load": "Открыть", "del": "Удалить", "estimate": "Оценка стоимости", "perPerson": "На человека", "total": "Итого", "affiliate": "Партнёрская ссылка", "general": "Обычная ссылка", "recommended": "Рекомендуемые города", "solo": "Соло", "couple": "Пара", "friends": "Друзья", "family": "Семья", "parents": "Родители", "business": "Бизнес", "dawn": "Рассвет", "morning": "Утро", "afternoon": "День", "evening": "Вечер", "night": "Поздняя ночь", "arrival": "Прибытие и трансфер в отель", "departure": "Трансфер в аэропорт и вылет", "free": "Свободное время и местная еда", "checkin": "Заселение в отель и отдых", "checkout": "Выезд", "copied": "Ссылка скопирована.", "savedMsg": "Сохранено.", "lang": "Язык"}, "tr": {"subtitle": "Küresel seyahat rehberi", "heroTitle": "Dünyanın her yerine seyahatiniz", "heroText": "Tek, çift, arkadaşlar, aile, ebeveynler veya iş. Destinasyonları seçin, rezervasyon bağlantılarıyla program oluşturun.", "plan": "Seyahat detayları", "from": "Kalkış havaalanı/şehri", "destinations": "Destinasyonlar", "addDest": "+ Destinasyon ekle", "remove": "Kaldır", "date": "Kalkış tarihi", "nights": "Gece", "people": "Yolcular", "purpose": "Amaç", "budget": "Toplam bütçe", "outbound": "Gidiş", "inbound": "Dönüş", "timeSlot": "Kalkış saati", "airline": "Havayolu", "airlinePh": "Havayolunu yazın", "generate": "Program oluştur", "itinerary": "Programınız", "day": "Gün", "move": "Transfer", "intro": "Destinasyon rehberi", "booking": "Fiyat karşılaştır ve rezervasyon yap", "disclosure": "Bazı bağlantılar ortaklık bağlantısıdır. Onlarla rezervasyon yaparsanız komisyon alabiliriz.", "save": "Seyahatimi kaydet", "share": "Paylaşım URL'sini kopyala", "saved": "Kaydedilen seyahatler", "load": "Aç", "del": "Sil", "estimate": "Tahmini maliyet", "perPerson": "Kişi başı", "total": "Toplam", "affiliate": "Ortaklık bağlantısı", "general": "Genel karşılaştırma bağlantısı", "recommended": "Önerilen şehirler", "solo": "Tek", "couple": "Çift", "friends": "Arkadaşlar", "family": "Aile", "parents": "Ebeveynler", "business": "İş", "dawn": "Şafak", "morning": "Sabah", "afternoon": "Öğleden sonra", "evening": "Akşam", "night": "Gece geç", "arrival": "Varış ve otele transfer", "departure": "Havaalanına transfer ve kalkış", "free": "Serbest zaman ve yerel yemek", "checkin": "Otele giriş ve dinlenme", "checkout": "Çıkış", "copied": "URL kopyalandı.", "savedMsg": "Kaydedildi.", "lang": "Dil"}, "nl": {"subtitle": "Wereldwijde reisgids", "heroTitle": "Uw reis, overal ter wereld", "heroText": "Solo, koppel, vrienden, familie, ouders of zaken. Kies bestemmingen en maak een reisplan met boekingslinks.", "plan": "Reisgegevens", "from": "Vertrekluchthaven/-stad", "destinations": "Bestemmingen", "addDest": "+ Bestemming toevoegen", "remove": "Verwijderen", "date": "Vertrekdatum", "nights": "Nachten", "people": "Reizigers", "purpose": "Doel", "budget": "Totaalbudget", "outbound": "Heen", "inbound": "Terug", "timeSlot": "Vertrektijd", "airline": "Luchtvaartmaatschappij", "airlinePh": "Typ luchtvaartmaatschappij", "generate": "Reisplan maken", "itinerary": "Uw reisplan", "day": "Dag", "move": "Transfer", "intro": "Bestemmingsgids", "booking": "Prijzen vergelijken & boeken", "disclosure": "Sommige links zijn affiliatelinks. We kunnen commissie ontvangen als u via hen boekt.", "save": "Mijn reis opslaan", "share": "Deel-URL kopiëren", "saved": "Opgeslagen reizen", "load": "Openen", "del": "Verwijderen", "estimate": "Geschatte kosten", "perPerson": "Per persoon", "total": "Totaal", "affiliate": "Affiliatelink", "general": "Algemene vergelijkingslink", "recommended": "Aanbevolen steden", "solo": "Solo", "couple": "Koppel", "friends": "Vrienden", "family": "Familie", "parents": "Ouders", "business": "Zaken", "dawn": "Dageraad", "morning": "Ochtend", "afternoon": "Middag", "evening": "Avond", "night": "Late nacht", "arrival": "Aankomst en transfer naar hotel", "departure": "Transfer naar luchthaven en vertrek", "free": "Vrije tijd en lokaal eten", "checkin": "Hotel inchecken en rusten", "checkout": "Uitchecken", "copied": "URL gekopieerd.", "savedMsg": "Opgeslagen.", "lang": "Taal"}};
-
-const CITIES=["Seoul","Busan","Jeju","Tokyo","Osaka","Fukuoka","Taipei","Hong Kong","Shanghai","Beijing","Bangkok","Da Nang","Hanoi","Ninh Binh","Ha Long Bay","Ho Chi Minh","Manila","Cebu","Kuala Lumpur","Singapore","Jakarta","Bali","Manado","Labuan Bajo","Kota Kinabalu","Koh Samui","Khao Lak","Delhi","Dubai","Istanbul","Paris","London","Rome","Barcelona","New York","Los Angeles","Sydney"];
-const AIRLINES=["Korean Air","Asiana","Jeju Air","Jin Air","T'way","Air Busan","ANA","JAL","China Airlines","EVA Air","Cathay Pacific","Singapore Airlines","Thai Airways","Vietnam Airlines","AirAsia","Emirates","Qatar Airways","Turkish Airlines","Lufthansa","Air France"];
-
-const KR_AIRPORTS=[
- {code:'ICN',ko:'인천국제공항',en:'Incheon Intl',city:'Seoul'},
- {code:'GMP',ko:'김포국제공항',en:'Gimpo Intl',city:'Seoul'},
- {code:'PUS',ko:'김해국제공항',en:'Gimhae Intl (Busan)',city:'Busan'},
- {code:'TAE',ko:'대구국제공항',en:'Daegu Intl',city:'Daegu'},
- {code:'CJJ',ko:'청주국제공항',en:'Cheongju Intl',city:'Cheongju'},
- {code:'CJU',ko:'제주국제공항',en:'Jeju Intl',city:'Jeju'},
- {code:'MWX',ko:'무안국제공항',en:'Muan Intl',city:'Muan'},
- {code:'YNY',ko:'양양국제공항',en:'Yangyang Intl',city:'Yangyang'},
- {code:'KWJ',ko:'광주공항',en:'Gwangju Airport',city:'Gwangju'},
- {code:'USN',ko:'울산공항',en:'Ulsan Airport',city:'Ulsan'},
- {code:'RSU',ko:'여수공항',en:'Yeosu Airport',city:'Yeosu'},
- {code:'KUV',ko:'군산공항',en:'Gunsan Airport',city:'Gunsan'}];
-const DEST_AIRPORTS={
- 'Seoul':[['ICN','인천국제공항','Incheon Intl'],['GMP','김포국제공항','Gimpo Intl']],
- 'Busan':[['PUS','김해국제공항','Gimhae Intl']],
- 'Jeju':[['CJU','제주국제공항','Jeju Intl']],
- 'Tokyo':[['NRT','나리타국제공항','Narita Intl'],['HND','하네다공항','Haneda Airport']],
- 'Osaka':[['KIX','간사이국제공항','Kansai Intl'],['ITM','이타미공항','Itami Airport']],
- 'Fukuoka':[['FUK','후쿠오카공항','Fukuoka Airport']],
- 'Taipei':[['TPE','타오위안국제공항','Taoyuan Intl'],['TSA','쑹산공항','Songshan Airport']],
- 'Hong Kong':[['HKG','홍콩국제공항','Hong Kong Intl']],
- 'Shanghai':[['PVG','푸둥국제공항','Pudong Intl'],['SHA','훙차오공항','Hongqiao Airport']],
- 'Beijing':[['PEK','베이징 수도국제공항','Beijing Capital Intl'],['PKX','베이징 다싱국제공항','Beijing Daxing Intl']],
- 'Bangkok':[['BKK','수완나품공항','Suvarnabhumi Airport'],['DMK','돈므앙공항','Don Mueang Airport']],
- 'Da Nang':[['DAD','다낭국제공항','Da Nang Intl']],
- 'Hanoi':[['HAN','노이바이국제공항','Noi Bai Intl']],
- 'Ninh Binh':[['HAN','하노이 노이바이국제공항 경유','via Hanoi Noi Bai Intl']],
- 'Ha Long Bay':[['HAN','하노이 노이바이국제공항 경유','via Hanoi Noi Bai Intl']],
- 'Ho Chi Minh':[['SGN','떤선녓국제공항','Tan Son Nhat Intl']],
- 'Manila':[['MNL','니노이아키노국제공항','Ninoy Aquino Intl']],
- 'Cebu':[['CEB','막탄세부국제공항','Mactan-Cebu Intl']],
- 'Kuala Lumpur':[['KUL','쿠알라룸푸르국제공항','Kuala Lumpur Intl']],
- 'Singapore':[['SIN','창이국제공항','Changi Airport']],
- 'Jakarta':[['CGK','수카르노하타국제공항','Soekarno-Hatta Intl']],
- 'Bali':[['DPS','응우라라이국제공항','Ngurah Rai Intl']],
- 'Manado':[['MDC','샘라툴랑이국제공항','Sam Ratulangi Intl']],
- 'Labuan Bajo':[['LBJ','코모도공항','Komodo Airport']],
- 'Kota Kinabalu':[['BKI','코타키나발루국제공항','Kota Kinabalu Intl']],
- 'Koh Samui':[['USM','사무이공항','Samui Airport']],
- 'Khao Lak':[['HKT','푸켓국제공항 경유','via Phuket Intl']],
- 'Delhi':[['DEL','인디라간디국제공항','Indira Gandhi Intl']],
- 'Dubai':[['DXB','두바이국제공항','Dubai Intl']],
- 'Istanbul':[['IST','이스탄불공항','Istanbul Airport'],['SAW','사비하괵첸공항','Sabiha Gokcen Airport']],
- 'Paris':[['CDG','샤를드골공항','Charles de Gaulle Airport'],['ORY','오를리공항','Orly Airport']],
- 'London':[['LHR','히드로공항','Heathrow Airport'],['LGW','개트윅공항','Gatwick Airport']],
- 'Rome':[['FCO','피우미치노공항','Fiumicino Airport'],['CIA','참피노공항','Ciampino Airport']],
- 'Barcelona':[['BCN','엘프라트공항','El Prat Airport']],
- 'New York':[['JFK','JFK국제공항','JFK Intl'],['EWR','뉴어크공항','Newark Airport'],['LGA','라과디아공항','LaGuardia Airport']],
- 'Los Angeles':[['LAX','로스앤젤레스국제공항','Los Angeles Intl']],
- 'Sydney':[['SYD','시드니공항','Sydney Airport']]};
-// Flight duration (minutes from Korea) and timezone offset vs KST (hours) per destination city
-const FLIGHT_META={
- 'Seoul':[65,0],'Busan':[60,0],'Jeju':[65,0],'Tokyo':[150,0],'Osaka':[110,0],'Fukuoka':[80,0],
- 'Taipei':[165,-1],'Hong Kong':[245,0],'Shanghai':[125,-1],'Beijing':[135,-1],
- 'Bangkok':[355,-2],'Da Nang':[285,-2],'Hanoi':[275,-2],'Ninh Binh':[275,-2],'Ha Long Bay':[275,-2],
- 'Ho Chi Minh':[335,-2],'Manila':[245,-1],'Cebu':[275,-1],'Kuala Lumpur':[385,-1],'Singapore':[395,-1],
- 'Jakarta':[435,-2],'Bali':[445,0],'Manado':[420,0],'Labuan Bajo':[480,0],'Kota Kinabalu':[325,-1],
- 'Koh Samui':[420,-2],'Khao Lak':[375,-2],'Delhi':[485,-3.5],'Dubai':[575,-5],'Istanbul':[665,-6],
- 'Paris':[845,-8],'London':[845,-9],'Rome':[785,-8],'Barcelona':[845,-8],
- 'New York':[845,-14],'Los Angeles':[725,-17],'Sydney':[615,1]};
-const AIRLINE_KO={'Korean Air':'대한항공','Asiana':'아시아나항공','Jeju Air':'제주항공','Jin Air':'진에어',"T'way":'티웨이항공','Air Busan':'에어부산','Air Seoul':'에어서울','ANA':'전일본공수(ANA)','JAL':'일본항공(JAL)','China Airlines':'중화항공','EVA Air':'에바항공','Cathay Pacific':'캐세이퍼시픽','Singapore Airlines':'싱가포르항공','Thai Airways':'타이항공','Vietnam Airlines':'베트남항공','VietJet Air':'비엣젯항공','AirAsia':'에어아시아','AirAsia X':'에어아시아 X','Cebu Pacific':'세부퍼시픽','Philippine Airlines':'필리핀항공','Malaysia Airlines':'말레이시아항공','Garuda Indonesia':'가루다인도네시아','Emirates':'에미레이트항공','Qatar Airways':'카타르항공','Turkish Airlines':'터키항공','Lufthansa':'루프트한자','Air France':'에어프랑스','Eastar Jet':'이스타항공','Aero K':'에어로케이','Parata Air':'파라타항공'};
-function airlineName(a){return lang==='ko'?(AIRLINE_KO[a]||a):a}
-// Sample outbound timetables per origin airport > destination city: [airline, departure time]
-const ROUTE_TIMETABLE={
- 'PUS>Hanoi':[['VietJet Air','08:10'],['Air Busan','21:55'],['Jeju Air','22:35']],
- 'ICN>Hanoi':[['VietJet Air','06:40'],['Korean Air','09:05'],['Vietnam Airlines','10:35'],['Asiana','19:20'],['Jeju Air','21:25']],
- 'TAE>Hanoi':[['VietJet Air','07:00'],["T'way",'21:40']],
- 'CJJ>Hanoi':[['VietJet Air','06:55']],
- 'CJU>Hanoi':[['VietJet Air','22:10']],
- 'PUS>Da Nang':[['VietJet Air','07:30'],['Air Busan','09:00'],['Jeju Air','21:40']],
- 'ICN>Da Nang':[['VietJet Air','06:50'],['Korean Air','18:40'],['Asiana','19:10'],["T'way",'20:35'],['Jeju Air','21:00']],
- 'TAE>Da Nang':[['VietJet Air','06:40'],["T'way",'21:30']],
- 'CJJ>Da Nang':[['VietJet Air','07:10'],['Aero K','20:50']],
- 'PUS>Ho Chi Minh':[['VietJet Air','07:20'],['Air Busan','20:30']],
- 'ICN>Ho Chi Minh':[['VietJet Air','06:30'],['Korean Air','09:00'],['Vietnam Airlines','10:20'],['Asiana','19:30']],
- 'PUS>Bangkok':[['Air Busan','08:30'],['Jin Air','19:40'],['Jeju Air','20:10']],
- 'ICN>Bangkok':[['Thai Airways','09:35'],['Korean Air','09:40'],['Asiana','10:10'],['Jeju Air','20:05'],['Jin Air','20:40'],['AirAsia X','21:15']],
- 'TAE>Bangkok':[["T'way",'20:20']],
- 'PUS>Tokyo':[['Air Busan','09:00'],['Jeju Air','10:30'],['Korean Air','13:20']],
- 'ICN>Tokyo':[['Korean Air','09:00'],['Asiana','09:10'],['ANA','12:40'],['Jeju Air','13:00'],['Jin Air','14:10']],
- 'GMP>Tokyo':[['Korean Air','08:40'],['Asiana','09:00'],['ANA','12:30'],['JAL','19:50']],
- 'PUS>Osaka':[['Air Busan','08:40'],['Jeju Air','09:20'],['Korean Air','12:50']],
- 'ICN>Osaka':[['Korean Air','09:05'],['Asiana','09:15'],['Jeju Air','10:20'],['Jin Air','13:40']],
- 'PUS>Fukuoka':[['Air Busan','08:20'],['Jeju Air','09:10'],['Korean Air','11:30']],
- 'ICN>Fukuoka':[['Korean Air','08:50'],['Asiana','09:00'],['Jeju Air','10:40']],
- 'PUS>Taipei':[['Air Busan','09:10'],['Jeju Air','10:00'],['China Airlines','13:00']],
- 'ICN>Taipei':[['Korean Air','09:10'],['EVA Air','12:40'],['China Airlines','13:10'],['Jeju Air','20:30']],
- 'TAE>Taipei':[["T'way",'10:30']],
- 'PUS>Cebu':[['Air Busan','20:20'],['Jeju Air','21:00']],
- 'ICN>Cebu':[['Korean Air','19:30'],['Jeju Air','20:40'],['Jin Air','21:10'],['Cebu Pacific','01:00']],
- 'PUS>Manila':[['Air Busan','20:00'],['Cebu Pacific','01:20']],
- 'ICN>Manila':[['Korean Air','09:20'],['Asiana','19:50'],['Cebu Pacific','00:50'],['Philippine Airlines','12:30']],
- 'PUS>Kuala Lumpur':[['AirAsia X','09:30']],
- 'ICN>Kuala Lumpur':[['Korean Air','10:00'],['Malaysia Airlines','11:00'],['AirAsia X','08:20'],['Jin Air','16:30']],
- 'PUS>Singapore':[['Air Busan','18:30']],
- 'ICN>Singapore':[['Korean Air','09:30'],['Singapore Airlines','09:00'],['Asiana','16:40'],["T'way",'20:20']],
- 'ICN>Bali':[['Korean Air','18:20'],['Garuda Indonesia','11:20'],['Jeju Air','17:30']],
- 'PUS>Bali':[['Air Busan','17:40']],
- 'ICN>Kota Kinabalu':[['Jeju Air','19:00'],['Jin Air','19:30'],['Air Busan','20:10']],
- 'PUS>Kota Kinabalu':[['Air Busan','19:50']],
- 'ICN>Hong Kong':[['Korean Air','09:00'],['Asiana','09:20'],['Cathay Pacific','13:40'],['Jeju Air','20:30']],
- 'PUS>Hong Kong':[['Air Busan','09:30'],['Hong Kong Express','14:00']],
- 'ICN>Shanghai':[['Korean Air','09:00'],['Asiana','09:30'],['China Eastern','13:00']],
- 'PUS>Shanghai':[['Air Busan','10:00'],['Korean Air','12:40']],
- 'ICN>Beijing':[['Korean Air','09:00'],['Asiana','09:20'],['Air China','13:30']],
- 'PUS>Beijing':[['Air Busan','09:40']],
- 'ICN>Jakarta':[['Korean Air','15:40'],['Garuda Indonesia','11:00'],['Asiana','16:20']],
- 'ICN>Dubai':[['Emirates','23:55'],['Korean Air','13:20']],
- 'ICN>Istanbul':[['Turkish Airlines','23:20'],['Asiana','10:20']],
- 'ICN>Paris':[['Korean Air','13:20'],['Air France','09:00'],["T'way",'11:30']],
- 'ICN>London':[['Korean Air','13:00'],['Asiana','12:40']],
- 'ICN>Rome':[['Korean Air','12:50'],["T'way",'11:00']],
- 'ICN>Barcelona':[['Korean Air','13:10'],["T'way",'11:20']],
- 'ICN>New York':[['Korean Air','10:00'],['Asiana','10:20'],['Air Premia','21:30']],
- 'ICN>Los Angeles':[['Korean Air','14:30'],['Asiana','14:50'],['Air Premia','13:20']],
- 'ICN>Sydney':[['Korean Air','19:00'],['Asiana','20:00'],['Jetstar','21:30']],
- 'PUS>Jeju':[['Air Busan','07:00'],['Jeju Air','08:30'],['Korean Air','10:00'],['Jin Air','13:00']],
- 'GMP>Jeju':[['Korean Air','06:30'],['Asiana','07:00'],['Jeju Air','08:00'],['Jin Air','09:30']],
- 'GMP>Busan':[['Korean Air','07:00'],['Air Busan','08:30'],['Jin Air','10:00']]};
-// Return departure time patterns (local time at destination) rotated by airline index
-const RETURN_TIMES=['23:55','10:30','01:10','21:40','09:15','13:20'];
-const GENERIC_AIRLINES=['Korean Air','Jeju Air','Jin Air',"T'way",'Asiana'];
-function krAirport(code){return KR_AIRPORTS.find(a=>a.code===code)}
-function airportLabel(code,custom){
- if(code==='CUSTOM')return custom||F('customAirport');
- const kr=krAirport(code);
- if(kr)return (lang==='ko'?kr.ko:kr.en)+' ('+kr.code+')';
- for(const city of Object.keys(DEST_AIRPORTS)){const hit=DEST_AIRPORTS[city].find(a=>a[0]===code);if(hit)return (lang==='ko'?hit[1]:hit[2])+' ('+hit[0]+')'}
- return code||'';
+const $=s=>document.querySelector(s), E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function write(key,v){try{localStorage.setItem(key,JSON.stringify(v));return true}catch{return false}}
+function detect(){for(let raw of (navigator.languages||[navigator.language||'en'])){let l=raw.toLowerCase();if(l.startsWith('zh'))return /tw|hk|mo|hant/.test(l)?'zh-TW':'zh-CN';if(l.startsWith('tl'))return 'fil';let p=l.split('-')[0];if(LOCALES[p])return p}return'en'}
+let lang=read('travellab-lang-v1',detect());if(!LOCALES[lang])lang='en';
+const T=(key,vars={})=>String(I18N[lang][key]||I18N.en[key]||key).replace(/\{(\w+)\}/g,(_,k)=>String(vars[k]??''));
+const cur=()=>LOCALES[lang][1],rate=()=>LOCALES[lang][3],money=usd=>new Intl.NumberFormat(LOCALES[lang][2],{style:'currency',currency:cur(),maximumFractionDigits:0}).format(Math.round(Number(usd||0)*rate()));
+const num=n=>new Intl.NumberFormat(LOCALES[lang][2]).format(n);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const plus=(s,n)=>{let d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const today=()=>iso(new Date()),nights=(a,b)=>Math.round((Date.parse(b+'T12:00:00Z')-Date.parse(a+'T12:00:00Z'))/86400000);
+const datefmt=s=>{try{return new Intl.DateTimeFormat(LOCALES[lang][2],{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(s+'T12:00:00Z'))}catch{return s}};
+const AIRLINES=['Korean Air','Asiana Airlines','Air Busan','Jin Air','Jeju Air','T’way Air','Vietjet Air','Vietnam Airlines','Thai Airways','Singapore Airlines','AirAsia','Malaysia Airlines','Philippine Airlines','Cathay Pacific','China Airlines','EVA Air','Air China','China Eastern','Japan Airlines','ANA','Emirates','Qatar Airways','Turkish Airlines','Etihad Airways','Air India','IndiGo','Lufthansa','Air France','KLM','British Airways','Iberia','TAP Air Portugal','United Airlines','Delta Air Lines','American Airlines','Qantas','Air Canada','LATAM','KLM'];
+const WINDOWS={dawn:'04:00–06:59',morning:'07:00–11:59',afternoon:'12:00–17:59',evening:'18:00–22:59',late:'23:00–03:59',any:''};
+const GROUPS=['solo','couple','friends','family','parents','business'],INTERESTS=['leisure','cultureTrip','foodTrip','adventure','business'],TRANSPORTS=['trainBook','bus','car','flightBook'];
+function region(c){try{return new Intl.DisplayNames([LOCALES[lang][2]],{type:'region'}).of(c)}catch{return c}}
+function findCity(q){let n=String(q||'').trim().toLowerCase();return CITY_DATA.find(d=>[d.name,d.ko,d.airport].some(v=>v.toLowerCase()===n))}
+function cityName(q){let d=findCity(q);return d?(lang==='ko'?d.ko:d.name):String(q||'')}
+function airport(v,override){return /^[A-Z]{3}$/i.test(override||'')?override.toUpperCase():findCity(v)?.airport||(/^[A-Z]{3}$/i.test(v||'')?v.toUpperCase():'')}
+function normalizeCity(s){return findCity(s)?.name||String(s||'').trim().slice(0,90)}
+const defaultConfig=()=>{let start=plus(today(),30);return {origin:'Seoul',originCode:'',cities:[{name:'Da Nang',code:''},{name:'Hoi An',code:''}],start,end:plus(start,5),people:2,group:'friends',interest:'leisure',budgetUSD:1800,transport:'car',outTime:'morning',outAirline:'',inTime:'evening',inAirline:''}};
+function sanitize(raw){if(!raw||typeof raw!=='object')return null;let d=defaultConfig(),str=(v,max=90)=>typeof v==='string'?v.slice(0,max):'',choose=(v,arr,def)=>arr.includes(v)?v:def;const cities=Array.isArray(raw.cities)?raw.cities.slice(0,12).map(v=>typeof v==='string'?{name:normalizeCity(v),code:''}:{name:normalizeCity(v?.name),code:str(v?.code,3).toUpperCase()}):d.cities;let x={...d,origin:normalizeCity(raw.origin)||d.origin,originCode:str(raw.originCode,3).toUpperCase(),cities,start:str(raw.start,10),end:str(raw.end,10),people:Number(raw.people),budgetUSD:Number(raw.budgetUSD),group:choose(raw.group,GROUPS,d.group),interest:choose(raw.interest,INTERESTS,d.interest),transport:choose(raw.transport,TRANSPORTS,d.transport),outTime:choose(raw.outTime,Object.keys(WINDOWS),d.outTime),inTime:choose(raw.inTime,Object.keys(WINDOWS),d.inTime),outAirline:str(raw.outAirline),inAirline:str(raw.inAirline)};return check(x,false)?x:null}
+function check(c,show=true){let n=nights(c.start,c.end),ok=c.origin&&c.cities.length&&c.cities.every(x=>x.name.trim()&&(!x.code||/^[A-Z]{3}$/i.test(x.code)))&&(!c.originCode||/^[A-Z]{3}$/i.test(c.originCode))&&/^\d{4}-\d{2}-\d{2}$/.test(c.start)&&/^\d{4}-\d{2}-\d{2}$/.test(c.end)&&Number.isInteger(n)&&n>=1&&n<=60&&Number.isInteger(c.people)&&c.people>=1&&c.people<=50&&Number.isFinite(c.budgetUSD)&&c.budgetUSD>0&&c.budgetUSD<=1e8;if(!ok){if(show)toast(T('invalid'));return false}if(n+1<c.cities.length){if(show)toast(T('minCities'));return false}return true}
+let cfg=defaultConfig(),page='plan',activeTrip=null,stored=read('travellab-trips-v1',[]);if(!Array.isArray(stored))stored=[];
+function toast(msg){const e=$('#toast');e.textContent=msg;e.classList.add('on');clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove('on'),2800)}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+function encodeShare(x){const bytes=new TextEncoder().encode(JSON.stringify({v:1,lang,config:x}));let s='';for(let b of bytes)s+=String.fromCharCode(b);return btoa(s).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')}
+function decodeShare(s){if(!s||s.length>20000)return null;try{let raw=atob(s.replaceAll('-','+').replaceAll('_','/')),j=JSON.parse(new TextDecoder().decode(Uint8Array.from(raw,c=>c.charCodeAt(0))));let c=sanitize(j.config);return j.v===1&&c?{lang:LOCALES[j.lang]?j.lang:lang,config:c}:null}catch{return null}}
+const shareURL=x=>{let u=new URL(location.href);u.search='';u.hash='trip='+encodeShare(x);return u.href};
+function readShare(){let j=decodeShare(new URLSearchParams(location.hash.slice(1)).get('trip'));if(j){lang=j.lang;cfg=j.config;activeTrip={id:uid(),config:JSON.parse(JSON.stringify(cfg))};page='result';return true}return false}
+readShare();
+function select(name,values,selected){return '<select name="'+E(name)+'">'+values.map(v=>'<option value="'+E(v)+'" '+(v===selected?'selected':'')+'>'+E(T(v))+'</option>').join('')+'</select>'}
+const field=(label,content)=>'<label class="field">'+E(T(label))+content+'</label>';
+const input=(name,value,type='text',attrs='')=>'<input name="'+E(name)+'" type="'+type+'" value="'+E(value)+'" '+attrs+'>';
+const link=(url,text,primary=false)=>'<a class="btn '+(primary?'primary':'secondary')+'" href="'+E(url)+'" target="_blank" rel="noopener noreferrer">'+E(text)+'</a>';
+function datalists(){return '<datalist id="cityList">'+CITY_DATA.map(d=>'<option value="'+E(cityName(d.name))+'">'+E(d.name+' · '+region(d.country)+' · '+d.airport)+'</option>').join('')+'</datalist><datalist id="airlines">'+[...new Set(AIRLINES)].map(a=>'<option value="'+E(a)+'"></option>').join('')+'</datalist>'}
+function routeString(c){return [cityName(c.origin),...c.cities.map(x=>cityName(x.name)),cityName(c.origin)].join(' → ')}
+function duration(c){let n=nights(c.start,c.end);return Number.isFinite(n)?num(n)+' '+T('night')+' / '+num(n+1)+' '+T('days'):'–'}
+function allocate(c){let count=nights(c.start,c.end)+1,m=c.cities.length,slots=[];for(let i=0;i<count;i++){let idx=Math.min(m-1,Math.floor(i*m/count));slots.push(idx)}return slots}
+function budget(c){
+ const slots=allocate(c),days=slots.length,people=c.people,avg=c.cities.reduce((s,x)=>s+(findCity(x.name)?.daily||90),0)/c.cities.length;
+ const origin=findCity(c.origin),first=findCity(c.cities[0]?.name),last=findCity(c.cities.at(-1)?.name);
+ let flight=(origin&&first&&origin.country===first.country&&last?.country===origin.country?180:Math.max(250,avg*4))*people;
+ let transit=(c.cities.length-1)*(c.transport==='flightBook'?130:c.transport==='car'?75:c.transport==='trainBook'?45:30)*people;
+ let lodging=0;for(let i=0;i<days-1;i++)lodging+=(findCity(c.cities[slots[i]].name)?.daily||90)*.62*Math.ceil(people/2);
+ let meals=avg*.30*days*people,local=avg*.15*days*people,activity=avg*.18*Math.max(0,days-2)*people;
+ let base=flight+transit+lodging+meals+local,extras=base*.08,allow=Math.max(0,c.budgetUSD-base-extras);activity=Math.min(activity,allow);
+ return {air:flight+transit,lodging,meals,local,activities:activity,other:extras};
 }
-function destAirportOptions(cityName){
- const inf=cityInfo(cityName);
- return DEST_AIRPORTS[inf.name]||[[inf.name.slice(0,3).toUpperCase(),inf.ko+' 공항',inf.name+' Airport']];
-}
-function effectiveCode(sel,custom,fallback){return sel==='CUSTOM'?(custom||'CUSTOM'):(sel||fallback)}
-function flightMeta(cityName){const inf=cityInfo(cityName);return FLIGHT_META[inf.name]||[300,-1]}
-function addMinutesToTime(hhmm,mins){const total=timeMin(hhmm,540)+Math.round(mins);const day=Math.floor(total/1440);return {time:fmtTime(total),nextDay:day>0}}
-function slotOf(hhmm){const m=timeMin(hhmm,540);return m<360?'dawn':m<720?'morning':m<1080?'afternoon':m<1320?'evening':'night'}
-// Build sample flight options. dir: 'out' (Korea -> first destination) or 'in' (last destination -> Korea)
-function flightOptions(dir){
- const dests=(state.dests||[]).filter(Boolean).length?state.dests.filter(Boolean):['Tokyo'];
- const cityName=dir==='out'?cityInfo(dests[0]).name:cityInfo(dests[dests.length-1]).name;
- const [dur,tz]=flightMeta(cityName);
- const krCode=dir==='out'?effectiveCode(state.fromAirport,state.fromAirportCustom,'PUS'):effectiveCode(state.inDestAirport,state.inDestAirportCustom,state.fromAirport||'PUS');
- const destCode=dir==='out'?effectiveCode(state.outDestAirport,state.outDestAirportCustom,destAirportOptions(dests[0])[0][0]):effectiveCode(state.inFromAirport,state.inFromAirportCustom,destAirportOptions(dests[dests.length-1])[0][0]);
- const gateway={'Ninh Binh':'Hanoi','Ha Long Bay':'Hanoi'}[cityName]||cityName;
- let entries=ROUTE_TIMETABLE[krCode+'>'+gateway];
- if(dir==='in'&&entries)entries=entries.map(([air],i)=>[air,RETURN_TIMES[i%RETURN_TIMES.length]]);
- if(!entries){
-   const pool=krCode==='PUS'?['Air Busan','Jeju Air','Jin Air','Korean Air']:GENERIC_AIRLINES;
-   const starts=dir==='out'?['06:40','09:05','13:20','19:30','22:10']:['01:10','10:30','13:20','21:40','23:55'];
-   entries=pool.map((air,i)=>[air,starts[i%starts.length]]);
+const total=cost=>Object.values(cost).reduce((s,n)=>s+n,0);
+function summary(c){let b=check(c,false)?budget(c):null,n=b?total(b):0;return '<div class="summary-row"><span>'+E(T('route'))+'</span><b>'+E(routeString(c))+'</b></div><div class="summary-row"><span>'+E(T('duration'))+'</span><b>'+E(duration(c))+'</b></div><div class="summary-row"><span>'+E(T('travelers'))+'</span><b>'+num(c.people)+'</b></div><div class="summary-row"><span>'+E(T('total'))+'</span><b>'+money(c.budgetUSD)+'</b></div>'+(b?'<div class="estimate '+(n>c.budgetUSD?'over':'')+'"><small>'+E(T('estimate'))+'</small><div class="amount">'+money(n)+'</div><b>'+E(T(n>c.budgetUSD?'over':'remaining'))+' '+money(Math.abs(c.budgetUSD-n))+'</b></div>':'')+'<p class="hint">'+E(T('currencyNote'))+'</p>'}
+function cityRows(){return cfg.cities.map((x,i)=>'<div class="city-row"><span class="num">'+(i+1)+'</span><div>'+input('city'+i,cityName(x.name),'text','required maxlength="90" list="cityList" aria-label="'+E(T('cities'))+' '+(i+1)+'"')+'</div><button class="danger" type="button" data-remove="'+i+'" '+(cfg.cities.length===1?'disabled':'')+'>'+E(T('remove'))+'</button></div><div class="fields" style="margin:0 0 12px 40px">'+field('airport',input('code'+i,x.code,'text','maxlength="3" pattern="[A-Za-z]{3}" placeholder="'+E(airport(x.name)||'IATA')+'"'))+'</div>').join('')}
+function planner(){return '<form id="planner" class="layout">'+datalists()+'<div><section class="card"><h2>'+E(T('route'))+'</h2><div class="fields">'+field('origin',input('origin',cityName(cfg.origin),'text','required list="cityList" maxlength="90"'))+field('originCode',input('originCode',cfg.originCode,'text','maxlength="3" pattern="[A-Za-z]{3}" placeholder="'+E(airport(cfg.origin)||'IATA')+'"'))+'</div><div class="line"></div><h3>'+E(T('cities'))+'</h3><div id="cities">'+cityRows()+'</div><button type="button" class="secondary full" data-action="add">'+E(T('add'))+'</button><p class="hint">'+E(T('cityHint'))+'</p></section><section class="card"><h2>'+E(T('plan'))+'</h2><div class="fields">'+field('start',input('start',cfg.start,'date','required'))+field('end',input('end',cfg.end,'date','required'))+field('travelers',input('people',cfg.people,'number','required min="1" max="50"'))+field('budget',input('budget',Math.round(cfg.budgetUSD*rate()),'number','required min="1" max="10000000000000" step="1"'))+field('group',select('group',GROUPS,cfg.group))+field('interest',select('interest',INTERESTS,cfg.interest))+field('transport',select('transport',TRANSPORTS,cfg.transport))+'</div></section><section class="card"><h2>'+E(T('flight'))+'</h2><h3>'+E(T('outbound'))+'</h3><div class="fields">'+field('time',select('outTime',Object.keys(WINDOWS),cfg.outTime))+field('airline',input('outAirline',cfg.outAirline,'text','list="airlines" maxlength="90"'))+'</div><div class="line"></div><h3>'+E(T('inbound'))+'</h3><div class="fields">'+field('time',select('inTime',Object.keys(WINDOWS),cfg.inTime))+field('airline',input('inAirline',cfg.inAirline,'text','list="airlines" maxlength="90"'))+'</div><p class="hint">'+E(T('flightUnknown'))+'</p></section></div><aside class="card side"><h2>'+E(T('summary'))+'</h2><div id="summary">'+summary(cfg)+'</div><button class="primary full" type="submit">'+E(T('generate'))+'</button></aside></form>'}
+function syncForm(){let f=$('#planner');if(!f)return;let v=Object.fromEntries(new FormData(f));cfg={...cfg,origin:normalizeCity(v.origin),originCode:String(v.originCode||'').toUpperCase(),cities:cfg.cities.map((c,i)=>({name:normalizeCity(v['city'+i]),code:String(v['code'+i]||'').toUpperCase()})),start:v.start,end:v.end,people:Number(v.people),budgetUSD:Number(v.budget)/rate(),group:v.group,interest:v.interest,transport:v.transport,outTime:v.outTime,inTime:v.inTime,outAirline:v.outAirline,inAirline:v.inAirline};$('#summary').innerHTML=summary(cfg)}
+function intro(city){let d=findCity(city);let places=d?d.places.slice(0,3).join(', '):T('generic');return T('intro',{city:cityName(city),kind:T(d?.kind||'generic'),places})}
+function buildDays(c){
+ let slots=allocate(c),days=[];for(let i=0;i<slots.length;i++){let idx=slots[i],city=c.cities[idx].name,d=findCity(city),arr=[],changed=i>0&&slots[i-1]!==idx,first=i===0,last=i===slots.length-1,places=d?.places||[], add=(time,text,place='')=>arr.push({time,text,place});
+ if(first){add(WINDOWS[c.outTime]||'–',T('outbound')+' · '+T(c.outTime)+(c.outAirline?' · '+c.outAirline:'')+' · '+cityName(c.origin)+' → '+cityName(city));add('–',T('arrival'));add('–',T('airportTransfer'));if(c.outTime==='dawn'||c.outTime==='morning')add('–',T('rest'))}
+ if(changed){let prev=c.cities[slots[i-1]].name;add('–',T('transfer')+' '+cityName(city)+' · '+T(c.transport)+' · '+cityName(prev)+' → '+cityName(city))}
+ if(last){if(c.inTime==='evening')add('–',T('rest'));if(c.inTime==='dawn'||c.inTime==='late')add('–',T('airportPrevious'));add('–',T('depart'));add(WINDOWS[c.inTime]||'–',T('inbound')+' · '+T(c.inTime)+(c.inAirline?' · '+c.inAirline:'')+' · '+cityName(city)+' → '+cityName(c.origin))}
+ if(!first&&!last){
+ let k=c.interest==='foodTrip'?2:c.interest==='adventure'?3:c.interest==='cultureTrip'?1:0;
+ let place=places.length?places[(k+i-1)%places.length]:T('generic');
+ add(changed?'–':'10:00',T('explore')+' · '+place,d?place:'');
+ add(changed?'–':'12:30',T('lunch')+(places[2]?' · '+places[2]:''),places[2]||'');
+ if(c.group==='parents'||c.group==='family'||c.interest==='leisure'||c.interest==='business'||changed)add('15:00',T('rest'));else{let p=places[(i+2)%4]||T('generic');add('15:00',T('explore')+' · '+p,d?p:'')}
+ add('18:30',T('dinner'));
  }
- return entries.map(([air,dep])=>{
-   const arr=dir==='out'?addMinutesToTime(dep,dur+tz*60):addMinutesToTime(dep,dur-tz*60);
-   return {airline:air,dep,arr:arr.time,nextDay:arr.nextDay,dur,
-     fromCode:dir==='out'?krCode:destCode,toCode:dir==='out'?destCode:krCode,city:cityName};
- });
+ days.push({i:i+1,date:plus(c.start,i),city,arr,idx,first,last})
+ }return days;
 }
-function durLabel(mins){const h=Math.floor(mins/60),m=mins%60;return lang==='ko'?h+'시간'+(m?' '+m+'분':''):h+'h'+(m?' '+m+'m':'')}
-
-const $=s=>document.querySelector(s);
-const esc=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-let lang=localStorage.getItem('tl-lang')||detectLang();
-let state=defaultState();
-function detectLang(){const n=(navigator.language||'en').toLowerCase();if(n.startsWith('zh-tw')||n.startsWith('zh-hk'))return 'zh-TW';if(n.startsWith('zh'))return 'zh-CN';const base=n.split('-')[0];return LANGS.some(l=>l.code===base)?base:'en'}
-function defaultState(){return {from:'Busan',fromAirport:'PUS',fromAirportCustom:'',outDestAirport:'',outDestAirportCustom:'',inFromAirport:'',inFromAirportCustom:'',inDestAirport:'PUS',inDestAirportCustom:'',outFlightPick:'',inFlightPick:'',dests:['Tokyo'],date:new Date(Date.now()+30*864e5).toISOString().slice(0,10),nights:3,people:2,purpose:'healing',purposes:['healing','food'],stayTypes:[],budget:1500000,outTime:'morning',outAir:'Korean Air',outDepTime:'09:00',outArrTime:'12:30',inTime:'evening',inAir:'Korean Air',inDepTime:'23:00',inArrTime:'05:30',flightConfirmed:false}}
-
-const PURPOSES=['healing','food','sightseeing','activity','relaxation','shopping','nature','parents','family','business'];
-const STAY_TYPES=['hotel','resort','poolVilla','ryokan','guesthouse','apartment','cruise','other'];
-function normalizeState(){
- if(!state||typeof state!=='object')state=defaultState();
- const d=defaultState();
- for(const k of Object.keys(d))if(state[k]===undefined)state[k]=d[k];
- if(!Array.isArray(state.dests)||!state.dests.length)state.dests=d.dests;
- if(!Array.isArray(state.purposes)){
-  const legacy={family:['family'],parents:['parents'],business:['business'],couple:['healing','food'],friends:['sightseeing','food'],solo:['sightseeing']};
-  state.purposes=legacy[state.purpose]||['healing','food'];
- }
- state.purposes=state.purposes.filter(x=>PURPOSES.includes(x));
- state.purpose=state.purposes[0]||'sightseeing';
- if(!Array.isArray(state.stayTypes))state.stayTypes=[];
- state.stayTypes=state.stayTypes.filter(x=>STAY_TYPES.includes(x));
- state.flightConfirmed=!!state.flightConfirmed;
- if(!state.fromAirport){const f=String(state.from||'').toLowerCase();state.fromAirport=/busan|부산|김해/.test(f)?'PUS':/jeju|제주/.test(f)?'CJU':/daegu|대구/.test(f)?'TAE':/cheongju|청주/.test(f)?'CJJ':'ICN'}
- if(!state.inDestAirport)state.inDestAirport=state.fromAirport;
- return state;
+function mapURL(city,place){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(city+' '+place)}
+function itinerary(c){return buildDays(c).map(d=>'<article class="card day"><div class="date"><strong>'+E(T('day'))+' '+num(d.i)+'</strong><span>'+E(datefmt(d.date))+'</span></div><div><h3 class="day-title">'+E(cityName(d.city))+'</h3><p class="intro">'+E(intro(d.city))+'</p><ul class="timeline">'+d.arr.map(a=>'<li><span class="time">'+E(a.time)+'</span><div>'+E(a.text)+(a.place?' <a class="maplink" href="'+E(mapURL(d.city,a.place))+'" target="_blank" rel="noopener noreferrer">'+E(T('map'))+'</a>':'')+'</div></li>').join('')+'</ul></div></article>').join('')}
+/* Affiliate identifiers supplied by TravelLab owner. No secret keys in a static app. */
+// Public affiliate landing links supplied by the owner, 2026-12-25.
+// LinkPrice landing links are kept unmodified; no unverified deeplink parameters.
+const AGODA_AFF='https://lpweb.kr/click.php?m=agoda&a=A100712856&l=0000';
+const USIMSA_AFF='https://lpweb.kr/click.php?m=usimsa&a=A100712856&l=0000';
+const TRIP_AFF={Allianceid:'11823883',SID:'339054304',trip_sub1:'',trip_sub3:'D22593034'};
+const BOOK_LANG={ko:'ko',en:'en-gb',ja:'ja','zh-CN':'zh-cn','zh-TW':'zh-tw',es:'es',fr:'fr',de:'de',it:'it',pt:'pt-br',vi:'vi',th:'th',id:'id',ms:'ms',fil:'tl',ar:'ar',hi:'hi',ru:'ru',tr:'tr',nl:'nl'};
+function url(base,params={}){let u=new URL(base);Object.entries(params).forEach(([k,v])=>{if(v!==undefined&&v!==null)u.searchParams.set(k,String(v))});return u.href}
+function trip(path='/',params={}){return url('https://'+(lang==='ko'?'kr.trip.com':'www.trip.com')+path,{...params,...TRIP_AFF,locale:LOCALES[lang][2],curr:cur()})}
+function klook(query='',date='',people=1){let prefix=LOCALES[lang][4],target=url('https://www.klook.com/'+prefix+(query?'/search/result/':'/'),query?{query,date,adults:people,currency:cur()}:{});return url('https://affiliate.klook.com/redirect',{aid:'149854',aff_adid:'1702548',k_site:target})}
+function hotelCompare(s,c){return url('https://www.booking.com/searchresults.'+(BOOK_LANG[lang]||'en-gb')+'.html',{ss:s.city,checkin:s.in,checkout:s.out,group_adults:c.people,no_rooms:Math.ceil(c.people/2),group_children:0,selected_currency:cur()})}
+function agoda(s,c){return url('https://www.agoda.com/search',{city:s.city,checkIn:s.in,checkOut:s.out,rooms:Math.ceil(c.people/2),adults:c.people,children:0,currency:cur(),locale:LOCALES[lang][2]})}
+function skyscanner(a,b,date,c){if(!a.code||!b.code||a.code===b.code)return url('https://www.skyscanner.net/',{origin:a.name,destination:b.name,departure:date,adults:c.people});return url('https://www.skyscanner.net/transport/flights/'+a.code.toLowerCase()+'/'+b.code.toLowerCase()+'/'+date.slice(2).replaceAll('-','')+'/',{adults:c.people,cabinclass:'economy',currency:cur(),locale:LOCALES[lang][2]})}
+function flightTrip(a,b,date,c,time,airline){let path=a.code&&b.code&&a.code!==b.code?'/flights/airport-'+a.code.toLowerCase()+'-'+b.code.toLowerCase()+'/':'/flights/';return trip(path,{dcity:a.code||a.name,acity:b.code||b.name,ddate:date,triptype:'ow',quantity:c.people,adult:c.people,departureTime:WINDOWS[time]||'',airline:airline||''})}
+function stays(c){let slots=allocate(c),result=[];for(let i=0;i<slots.length-1;i++){let idx=slots[i],s=result.at(-1);if(s&&s.idx===idx)s.out=plus(c.start,i+1);else result.push({idx,city:c.cities[idx].name,in:plus(c.start,i),out:plus(c.start,i+1)})}return result}
+function provider(name,kind,links,featured=false,foot=''){return '<div class="provider '+(featured?'featured':'')+'"><h3>'+E(name)+'<span class="tag">'+E(T(featured?'affiliate':'compare'))+'</span></h3><p>'+E(kind)+'</p>'+links.map(([label,u])=>link(u,label,featured)).join('')+(foot?'<p>'+E(foot)+'</p>':'')+'</div>'}
+function bookings(c){
+ const i=0,first=c.cities[0],last=c.cities.at(-1),a={name:c.origin,code:airport(c.origin,c.originCode)},b={name:first.name,code:airport(first.name,first.code)},z={name:last.name,code:airport(last.name,last.code)},flights=[{from:a,to:b,date:c.start,t:c.outTime,airline:c.outAirline,key:'outbound'},{from:z,to:a,date:c.end,t:c.inTime,airline:c.inAirline,key:'inbound'}],ss=stays(c),slots=allocate(c);
+ const inter=[];for(let k=1;k<c.cities.length;k++){let j=slots.indexOf(k),from=c.cities[k-1],to=c.cities[k],date=plus(c.start,j);inter.push({from,to,date})}
+ if(c.transport==='flightBook') for(const seg of inter)flights.splice(flights.length-1,0,{from:{name:seg.from.name,code:airport(seg.from.name,seg.from.code)},to:{name:seg.to.name,code:airport(seg.to.name,seg.to.code)},date:seg.date,t:'any',airline:'',key:'routeLeg'});
+ const flightLabel=f=>T(f.key)+' · '+cityName(f.from.name)+' → '+cityName(f.to.name)+' · '+datefmt(f.date);
+ const tripLinks=[[T('search')+' · Trip.com',trip('/')],...flights.map(f=>[T('flightBook')+' · '+flightLabel(f),flightTrip(f.from,f.to,f.date,c,f.t,f.airline)])];
+ for(const s of ss)tripLinks.push([T('hotelBook')+' · '+cityName(s.city)+' · '+datefmt(s.in)+' – '+datefmt(s.out),trip('/hotels/',{cityName:s.city,checkin:s.in,checkout:s.out,checkIn:s.in,checkOut:s.out,adult:c.people,room:Math.ceil(c.people/2)})]);
+ for(const s of inter)tripLinks.push([T('trainBook')+' · '+cityName(s.from.name)+' → '+cityName(s.to.name)+' · '+datefmt(s.date),trip('/trains/',{departureCity:s.from.name,arrivalCity:s.to.name,departureDate:s.date,adult:c.people})]);
+ const kl=[[T('search')+' · Klook',klook()]];for(let j=0;j<c.cities.length;j++){let x=c.cities[j],date=plus(c.start,slots.indexOf(j));kl.push([T('tourBook')+' · '+cityName(x.name)+' · '+datefmt(date),klook(x.name+' tours tickets',date,c.people)]);kl.push([T('pickupBook')+' · '+cityName(x.name),klook(x.name+' airport transfer',date,c.people)]);kl.push([T('esimBook')+' · '+cityName(x.name),klook((findCity(x.name)?.country?region(findCity(x.name).country):x.name)+' eSIM',date,c.people)])}
+ return '<section class="card"><h2>'+E(T('booking'))+'</h2><p class="notice">'+E(T('disclosure'))+'</p><p class="muted">'+E(T('bookingNotice'))+' '+E(T('actualCheck'))+'</p><div class="bookgrid">'+
+ provider('Trip.com',T('flightBook')+' · '+T('hotelBook')+' · '+T('trainBook'),tripLinks,true)+provider('Klook',T('tourBook')+' · '+T('pickupBook')+' · '+T('esimBook'),kl,true)+
+ provider('Agoda',T('hotelBook'),[[T('search')+' · Agoda',AGODA_AFF]],true,T('actualCheck'))+
+ provider('USIMSA',T('esimBook'),[[T('search')+' · USIMSA',USIMSA_AFF]],true,T('actualCheck'))+
+ provider('Skyscanner',T('flightBook'),flights.map(f=>[flightLabel(f),skyscanner(f.from,f.to,f.date,c)]),false)+
+ provider('Booking.com',T('hotelBook'),ss.map(s=>[cityName(s.city)+' · '+datefmt(s.in)+' – '+datefmt(s.out),hotelCompare(s,c)]),false)+
+ provider('Agoda · '+T('compare'),T('hotelBook'),ss.map(s=>[cityName(s.city)+' · '+datefmt(s.in)+' – '+datefmt(s.out),agoda(s,c)]),false)+
+ (lang==='ko'?provider('마이리얼트립',T('tourBook')+' · '+T('hotelBook'),c.cities.map(x=>[cityName(x.name)+' '+T('search'),url('https://www.myrealtrip.com/search',{q:x.name,keyword:x.name})]),false)+provider('쿠팡',T('supplies'),[[T('supplies')+' '+T('search'),url('https://www.coupang.com/np/search',{q:'해외여행 준비물 보조배터리 여행용품'})]],false):'')+'</div></section>'
 }
-function F(k){
- const D={
- ko:{purposeHint:'여러 개 선택 가능',depTime:'출발 시간',arrTime:'도착 시간',flightCheck:'항공 시간 확인',flightCheckText:'가는 편과 오는 편의 출발·도착 시간을 확인했습니다. 이 시간을 기준으로 1일차와 마지막 날 일정을 짜겠습니다.',confirmFirst:'항공 시간을 먼저 확인해 주세요',confirmFirstText:'가는 편·오는 편의 출발 시간과 도착 시간을 입력한 뒤 “항공 시간 확인”에 체크하면 맞춤 일정과 예약 상품을 만들 수 있습니다.',purposeReflect:'선택한 여행 목적 반영',flightSummary:'확인한 항공 일정',outboundFlight:'가는 편',inboundFlight:'오는 편',airportExit:'입국·수하물 수령 후 공항 출발 예상',hotelArrive:'숙소 도착·체크인 예상',earlyCheckin:'체크인 시간 전 도착할 수 있어 짐 보관 또는 얼리 체크인을 미리 요청하세요.',lateCheckin:'늦게 도착하므로 첫날은 가벼운 저녁과 휴식 위주로 잡았습니다.',leaveHotel:'숙소에서 공항으로 출발',airportBy:'공항 도착 권장',nextDay:'다음 날 도착 가능',purposeBox:'목적 반영 포인트',bookingForPlan:'이 일정에 맞는 여행상품',planFirst:'먼저 위 상세 플랜을 확인하고, 아래 상품을 예약하세요.',transfer:'이동',cruiseStay:'크루즈 선실 1박',noPurpose:'선택한 목적 없음 · 기본 관광 일정',fromAirport:'출발 공항',destAirport:'도착 공항',returnFromAirport:'오는 편 출발 공항',returnDestAirport:'오는 편 도착 공항',customAirport:'직접 입력',customAirportPh:'공항 이름/코드 직접 입력 (예: 김해국제공항 PUS)',timetable:'항공사·시간표에서 선택',timetableNote:'예시 시간표입니다. 실제 운항 요일·시간은 예약 페이지에서 꼭 확인하세요.',chooseFlight:'항공편을 선택하면 항공사와 출발·도착 시간이 자동 입력됩니다.',flightDur:'비행시간 약',nextDayMark:'다음 날 도착',selectedFlight:'선택한 항공편'},
- en:{purposeHint:'Select multiple',depTime:'Departure time',arrTime:'Arrival time',flightCheck:'Flight times checked',flightCheckText:'I have checked outbound and return departure/arrival times. Day 1 and the final day will be planned around them.',confirmFirst:'Please check flight times first',confirmFirstText:'Enter outbound and return departure/arrival times, tick “Flight times checked”, then create the itinerary and booking options.',purposeReflect:'How your purposes shape this plan',flightSummary:'Checked flights',outboundFlight:'Outbound',inboundFlight:'Return',airportExit:'Estimated airport exit after immigration/baggage',hotelArrive:'Estimated hotel arrival/check-in',earlyCheckin:'You may arrive before check-in; request luggage storage or early check-in ahead.',lateCheckin:'Late arrival: keep day 1 to a light dinner and rest.',leaveHotel:'Leave hotel for airport',airportBy:'Recommended airport arrival',nextDay:'May arrive next day',purposeBox:'Purpose highlights',bookingForPlan:'Travel products for this itinerary',planFirst:'Review the detailed plan above, then book the products below.',transfer:'Transfer',cruiseStay:'Overnight cruise cabin',noPurpose:'No purpose selected · standard sightseeing plan',fromAirport:'Departure airport',destAirport:'Arrival airport',returnFromAirport:'Return departure airport',returnDestAirport:'Return arrival airport',customAirport:'Type manually',customAirportPh:'Type airport name/code (e.g. Gimhae PUS)',timetable:'Choose airline & timetable',timetableNote:'Sample timetable. Always confirm actual operating days/times on the booking page.',chooseFlight:'Picking a flight auto-fills the airline and departure/arrival times.',flightDur:'Flight time approx.',nextDayMark:'arrives next day',selectedFlight:'Selected flight'}};
- return (D[lang]||D.en)[k]||D.en[k]||k;
-}
-function purposeLabel(k){
- const ko={healing:'힐링',food:'미식',sightseeing:'관광',activity:'액티비티',relaxation:'휴양',shopping:'쇼핑',nature:'자연·풍경',parents:'효도',family:'가족',business:'비즈니스'};
- const en={healing:'Healing',food:'Food',sightseeing:'Sightseeing',activity:'Activities',relaxation:'Relaxation',shopping:'Shopping',nature:'Nature & scenery',parents:'Parents',family:'Family',business:'Business'};
- return (lang==='ko'?ko:en)[k]||k;
-}
-function purposeLabels(){normalizeState();return state.purposes.length?state.purposes.map(purposeLabel).join(' · '):F('noPurpose')}
-function hasPurpose(k){return Array.isArray(state.purposes)&&state.purposes.includes(k)}
-function stayLabel(k){
- const ko={hotel:'호텔',resort:'리조트',poolVilla:'풀빌라',ryokan:'온천 료칸',guesthouse:'게스트하우스',apartment:'아파트·레지던스',cruise:'크루즈',other:'기타'};
- const en={hotel:'Hotel',resort:'Resort',poolVilla:'Pool villa',ryokan:'Onsen ryokan',guesthouse:'Guesthouse',apartment:'Apartment / residence',cruise:'Cruise',other:'Other'};
- return (lang==='ko'?ko:en)[k]||k;
-}
-function stayLabels(){normalizeState();return state.stayTypes.map(stayLabel).join(' · ')}
-function staySearchTerm(k){
- const ko={hotel:'호텔',resort:'리조트',poolVilla:'풀빌라',ryokan:'온천 료칸',guesthouse:'게스트하우스',apartment:'레지던스 아파트',cruise:'크루즈',other:'숙소'};
- const en={hotel:'hotel',resort:'resort',poolVilla:'pool villa',ryokan:'onsen ryokan',guesthouse:'guesthouse',apartment:'apartment residence',cruise:'cruise',other:'accommodation'};
- return (lang==='ko'?ko:en)[k]||k;
-}
-function stayGuideLine(k,dest){
- const ko={
-  hotel:`호텔 위주: ${dest} 주요 역·관광지 가까운 호텔을 우선하고, 조식 포함 여부와 체크인 시간, 엘리베이터·프런트 24시간 운영을 확인하세요.`,
-  resort:`리조트 위주: ${dest} 해변·전망 좋은 리조트에서 수영장·조식·셔틀을 즐기는 일정으로, 시설 이용 시간과 해변까지 거리를 확인하세요.`,
-  poolVilla:`풀빌라 위주: ${dest} 프라이빗 풀빌라에서 수영과 휴식을 중심으로 잡고, 진짜 전용 풀인지·조식/플로팅 조식·픽업 포함 여부를 확인하세요.`,
-  ryokan:`온천 료칸 위주: ${dest} 온천 료칸에서 대욕장·객실 노천탕과 가이세키 석식을 즐기고, 석식 시간과 이용 규칙을 확인하세요.`,
-  guesthouse:`게스트하우스 위주: ${dest} 게스트하우스에서 가성비와 현지 분위기를 살리고, 공용 욕실 여부·소음·짐 보관과 체크인 방식을 확인하세요.`,
-  apartment:`아파트·레지던스 위주: ${dest} 주방·세탁기가 있는 레지던스로 장기·가족 여행에 맞추고, 청소 주기와 보증금·관리비 포함 여부를 확인하세요.`,
-  cruise:`크루즈 위주: ${dest} 크루즈 선실에서 숙박하며 석양·동굴·카약 일정을 즐기고, 승선 시간·선실 등급·식사 포함 범위를 확인하세요.`,
-  other:`기타 숙소 위주: ${dest} 한옥·민박·캠핑 등 이색 숙소를 비교하고, 화장실·난방/냉방과 이동 편의성을 확인하세요.`};
- const en={
-  hotel:`Hotel focus: prioritize hotels near ${dest} stations/sights; check breakfast, check-in time, elevator and 24-hour front desk.`,
-  resort:`Resort focus: enjoy pool, breakfast and shuttles at a scenic ${dest} resort; check facility hours and beach distance.`,
-  poolVilla:`Pool-villa focus: center the stay on private-pool swimming and rest in ${dest}; confirm the pool is truly private and whether breakfast/floating breakfast and pickup are included.`,
-  ryokan:`Onsen ryokan focus: enjoy communal/private open-air baths and kaiseki dinner in ${dest}; check dinner time and bathing rules.`,
-  guesthouse:`Guesthouse focus: value and local atmosphere in ${dest}; check shared bathrooms, noise, luggage storage and check-in method.`,
-  apartment:`Apartment/residence focus: kitchen and laundry for longer/family stays in ${dest}; check cleaning schedule, deposit and fees.`,
-  cruise:`Cruise focus: sleep in a cabin in ${dest} with sunset, caves and kayaking; check boarding time, cabin grade and included meals.`,
-  other:`Other stays focus: compare hanok, homestays or glamping in ${dest}; check bathroom, heating/cooling and transport convenience.`};
- return (lang==='ko'?ko:en)[k]||'';
-}
-function t(k){return (I18N[lang]&&I18N[lang][k])||I18N.en[k]||k}
-function cur(){return LANGS.find(l=>l.code===lang)||LANGS[1]}
-function money(krw){try{return new Intl.NumberFormat(lang,{style:'currency',currency:cur().cur,maximumFractionDigits:0}).format(krw*cur().rate)}catch(e){return Math.round(krw*cur().rate).toLocaleString()+' '+cur().cur}}
-function toast(msg){const el=$('#toast');el.textContent=msg;el.className='show';setTimeout(()=>el.className='',2600)}
-
-function krAirportOptions(sel){
- return KR_AIRPORTS.map(a=>`<option value="${a.code}" ${sel===a.code?'selected':''}>${lang==='ko'?a.ko:a.en} (${a.code})</option>`).join('')
-  +`<option value="CUSTOM" ${sel==='CUSTOM'?'selected':''}>${F('customAirport')}</option>`;
-}
-function destAirportOptionsHtml(cityName,sel){
- const opts=destAirportOptions(cityName);
- const cur=sel||opts[0][0];
- return opts.map(a=>`<option value="${a[0]}" ${cur===a[0]?'selected':''}>${lang==='ko'?a[1]:a[2]} (${a[0]})</option>`).join('')
-  +`<option value="CUSTOM" ${sel==='CUSTOM'?'selected':''}>${F('customAirport')}</option>`;
-}
-function flightOptionsHtml(dir){
- const opts=flightOptions(dir);
- const pickKey=dir==='out'?state.outFlightPick:state.inFlightPick;
- const rows=opts.map((o,i)=>{
-  const key=o.airline+'|'+o.dep;
-  return `<label class="flight-option"><input type="radio" name="${dir}FlightPick" class="flight-pick" data-dir="${dir}" value="${esc(key)}" ${pickKey===key?'checked':''}>
-   <span class="flight-option-body"><b>${esc(airlineName(o.airline))}</b>
-   <span class="flight-route">${esc(o.fromCode)} <b>${o.dep}</b> → ${esc(o.toCode)} <b>${o.arr}</b>${o.nextDay?' <small class="muted">('+F('nextDayMark')+')</small>':''}</span>
-   <small class="muted">${F('flightDur')} ${durLabel(o.dur)}</small></span></label>`;
- }).join('');
- return `<div class="field" style="margin-top:10px"><span>${F('timetable')}</span>
-  <div class="flight-options">${rows}</div>
-  <small class="muted">${F('chooseFlight')} ${F('timetableNote')}</small></div>`;
-}
-function render(){
- normalizeState();
- document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
- $('#brandSub').textContent=t('subtitle');$('#langLabel').textContent=t('lang');
- const sel=$('#langSelect');sel.innerHTML=LANGS.map(l=>`<option value="${l.code}" ${l.code===lang?'selected':''}>${l.name} (${l.cur})</option>`).join('');
- $('#footer').textContent='TravelLab · '+t('disclosure');
- $('#main').innerHTML=`
- <section class="hero"><h1>${t('heroTitle')}</h1><p>${t('heroText')}</p></section>
- <section class="card"><h2>${t('plan')}</h2>
-  <div class="grid">
-   <label class="field">${t('from')}<span class="combo"><input id="from" class="combo-input" data-options="cities" autocomplete="off" readonly value="${esc(state.from)}"></span></label>
-   <label class="field">${t('date')}<input id="date" type="date" value="${state.date}"></label>
-   <label class="field">${t('nights')}<input id="nights" type="number" min="1" max="30" value="${state.nights}"></label>
-   <label class="field">${t('people')}<input id="people" type="number" min="1" max="20" value="${state.people}"></label>
-   <div class="field purpose-field"><span>${t('purpose')} <small class="muted">(${F('purposeHint')})</small></span><div class="check-grid">${PURPOSES.map(p=>`<label class="check-chip"><input type="checkbox" class="purpose-check" value="${p}" ${state.purposes.includes(p)?'checked':''}><span>${purposeLabel(p)}</span></label>`).join('')}</div></div>
-   <div class="field purpose-field"><span>${lang==='ko'?'숙소 유형':'Accommodation type'} <small class="muted">(${lang==='ko'?'여러 개 선택 가능 · 선택한 유형 위주로 숙소 추천':'Select multiple · stays will focus on your picks'})</small></span><div class="check-grid">${STAY_TYPES.map(k=>`<label class="check-chip"><input type="checkbox" class="stay-check" value="${k}" ${state.stayTypes.includes(k)?'checked':''}><span>${stayLabel(k)}</span></label>`).join('')}</div></div>
-   <label class="field">${t('budget')} (${cur().cur})<input id="budget" type="number" min="0" value="${Math.round(state.budget*cur().rate)}"></label>
-  </div>
-  <h3>${t('destinations')}</h3>
-  <div id="dests">${state.dests.map((d,i)=>`<div class="dest-row"><span class="combo"><input class="dest combo-input" data-options="cities" autocomplete="off" readonly value="${esc(d)}" data-i="${i}"></span><button class="danger" data-remove="${i}">${t('remove')}</button></div>`).join('')}</div>
-  <button class="secondary" id="addDest">${t('addDest')}</button>
-  <div class="small muted" style="margin-top:10px">${t('recommended')}</div>
-  <div class="chips">${CITIES.slice(0,18).map(c=>`<button class="chip" data-city="${c}">${c}</button>`).join('')}</div>
-  <div class="grid" style="margin-top:14px">
-   <fieldset class="card" style="margin:0"><legend><b>${t('outbound')}</b></legend>
-    <label class="field">${F('fromAirport')}<select id="fromAirport" class="airport-select">${krAirportOptions(state.fromAirport)}</select></label>
-    ${state.fromAirport==='CUSTOM'?`<label class="field">${F('customAirport')}<input id="fromAirportCustom" placeholder="${F('customAirportPh')}" value="${esc(state.fromAirportCustom)}"></label>`:''}
-    <label class="field">${F('destAirport')}<select id="outDestAirport" class="airport-select">${destAirportOptionsHtml(state.dests[0]||'Tokyo',state.outDestAirport)}</select></label>
-    ${state.outDestAirport==='CUSTOM'?`<label class="field">${F('customAirport')}<input id="outDestAirportCustom" placeholder="${F('customAirportPh')}" value="${esc(state.outDestAirportCustom)}"></label>`:''}
-    ${flightOptionsHtml('out')}
-    <label class="field">${t('timeSlot')}<select id="outTime">${slots(state.outTime)}</select></label>
-    <div class="time-grid"><label class="field">${F('depTime')}<input id="outDepTime" class="flight-time" type="time" value="${esc(state.outDepTime)}"></label>
-    <label class="field">${F('arrTime')}<input id="outArrTime" class="flight-time" type="time" value="${esc(state.outArrTime)}"></label></div>
-    <label class="field">${t('airline')}<span class="combo"><input id="outAir" class="combo-input" data-options="airlines" autocomplete="off" readonly placeholder="${t('airlinePh')}" value="${esc(airlineName(state.outAir))}"></span></label></fieldset>
-   <fieldset class="card" style="margin:0"><legend><b>${t('inbound')}</b></legend>
-    <label class="field">${F('returnFromAirport')}<select id="inFromAirport" class="airport-select">${destAirportOptionsHtml(state.dests[state.dests.length-1]||'Tokyo',state.inFromAirport)}</select></label>
-    ${state.inFromAirport==='CUSTOM'?`<label class="field">${F('customAirport')}<input id="inFromAirportCustom" placeholder="${F('customAirportPh')}" value="${esc(state.inFromAirportCustom)}"></label>`:''}
-    <label class="field">${F('returnDestAirport')}<select id="inDestAirport" class="airport-select">${krAirportOptions(state.inDestAirport)}</select></label>
-    ${state.inDestAirport==='CUSTOM'?`<label class="field">${F('customAirport')}<input id="inDestAirportCustom" placeholder="${F('customAirportPh')}" value="${esc(state.inDestAirportCustom)}"></label>`:''}
-    ${flightOptionsHtml('in')}
-    <label class="field">${t('timeSlot')}<select id="inTime">${slots(state.inTime)}</select></label>
-    <div class="time-grid"><label class="field">${F('depTime')}<input id="inDepTime" class="flight-time" type="time" value="${esc(state.inDepTime)}"></label>
-    <label class="field">${F('arrTime')}<input id="inArrTime" class="flight-time" type="time" value="${esc(state.inArrTime)}"></label></div>
-    <label class="field">${t('airline')}<span class="combo"><input id="inAir" class="combo-input" data-options="airlines" autocomplete="off" readonly placeholder="${t('airlinePh')}" value="${esc(airlineName(state.inAir))}"></span></label></fieldset>
-  </div>
-  <label class="flight-confirm"><input type="checkbox" id="flightConfirmed" ${state.flightConfirmed?'checked':''}><span><b>${F('flightCheck')}</b><br><small>${F('flightCheckText')}</small></span></label>
-  <div class="notice" id="flightNotice" ${state.flightConfirmed?'hidden':''}>${F('confirmFirstText')}</div>
-  <div class="actions"><button class="primary" id="generate" ${state.flightConfirmed?'':'disabled'}>${t('generate')}</button>
-  <button class="secondary" id="save">${t('save')}</button>
-  <button class="secondary" id="share">${t('share')}</button></div>
- </section>
- <section id="result">${itineraryHtml()}</section>
- <section class="card"><h2>${t('saved')}</h2><div id="savedList">${savedHtml()}</div></section>`;
- bind();
-}
-function slots(v){return ['dawn','morning','afternoon','evening','night'].map(s=>`<option value="${s}" ${v===s?'selected':''}>${t(s)}</option>`).join('')}
-function readForm(){
- state.from=$('#from').value.trim()||'Seoul';
- state.dests=[...document.querySelectorAll('.dest')].map(x=>x.value.trim()).filter(Boolean);
- if(!state.dests.length)state.dests=['Tokyo'];
- state.date=$('#date').value||state.date;state.nights=Math.max(1,Number($('#nights').value)||3);
- state.people=Math.max(1,Number($('#people').value)||1);
- state.purposes=[...document.querySelectorAll('.purpose-check:checked')].map(x=>x.value);
- state.purpose=state.purposes[0]||'sightseeing';
- state.stayTypes=[...document.querySelectorAll('.stay-check:checked')].map(x=>x.value);
- state.budget=(Number($('#budget').value)||0)/cur().rate;
- state.outTime=$('#outTime').value;state.outAir=$('#outAir').value;state.outDepTime=$('#outDepTime').value||state.outDepTime;state.outArrTime=$('#outArrTime').value||state.outArrTime;
- state.inTime=$('#inTime').value;state.inAir=$('#inAir').value;state.inDepTime=$('#inDepTime').value||state.inDepTime;state.inArrTime=$('#inArrTime').value||state.inArrTime;
- const val=id=>{const el=$(id);return el?el.value:undefined};
- if(val('#fromAirport')!==undefined)state.fromAirport=val('#fromAirport');
- if(val('#fromAirportCustom')!==undefined)state.fromAirportCustom=val('#fromAirportCustom').trim();
- if(val('#outDestAirport')!==undefined)state.outDestAirport=val('#outDestAirport');
- if(val('#outDestAirportCustom')!==undefined)state.outDestAirportCustom=val('#outDestAirportCustom').trim();
- if(val('#inFromAirport')!==undefined)state.inFromAirport=val('#inFromAirport');
- if(val('#inFromAirportCustom')!==undefined)state.inFromAirportCustom=val('#inFromAirportCustom').trim();
- if(val('#inDestAirport')!==undefined)state.inDestAirport=val('#inDestAirport');
- if(val('#inDestAirportCustom')!==undefined)state.inDestAirportCustom=val('#inDestAirportCustom').trim();
- const outPick=document.querySelector('input[name="outFlightPick"]:checked');
- const inPick=document.querySelector('input[name="inFlightPick"]:checked');
- if(outPick)state.outFlightPick=outPick.value;
- if(inPick)state.inFlightPick=inPick.value;
- state.flightConfirmed=!!($('#flightConfirmed')&&$('#flightConfirmed').checked);
-}
-// Detailed destination data: [Korean, English] pairs. Korean mode shows Korean, other languages show English.
-const CITY_INFO={
-'Seoul':{ko:'서울',intro:['궁궐과 한옥마을, 현대적인 쇼핑·미식 거리가 한 도시에 모인 한국의 수도입니다. 지하철이 촘촘해 처음 방문해도 동선을 짜기 쉽습니다.','South Korea’s capital blends palaces and hanok villages with modern shopping and food streets, all linked by an excellent subway network.'],spots:[['경복궁·북촌한옥마을','Gyeongbokgung Palace & Bukchon Hanok Village'],['명동·남산서울타워','Myeongdong & N Seoul Tower'],['홍대·연남동 거리','Hongdae & Yeonnam-dong streets'],['광장시장·청계천','Gwangjang Market & Cheonggyecheon Stream'],['성수동 카페거리·서울숲','Seongsu cafe street & Seoul Forest'],['한강공원·여의도','Hangang Park & Yeouido']],foods:[['광장시장 빈대떡·육회·마약김밥','Gwangjang Market bindaetteok, yukhoe and mini gimbap'],['을지로 골목 노포와 힙한 식당','Euljiro alley eateries, old and new'],['홍대·연남동 카페와 세계 음식','Hongdae and Yeonnam cafes and global food'],['명동 칼국수·만두와 길거리 간식','Myeongdong kalguksu, dumplings and street snacks']],stay:['명동·을지로(관광·쇼핑 중심), 홍대(젊은 분위기·공항철도), 강남(비즈니스·쇼핑). 지하철역 도보 5분 이내 호텔을 고르면 이동이 편합니다.','Myeongdong/Euljiro for sightseeing, Hongdae for nightlife and the airport rail link, Gangnam for business and shopping. Pick a hotel within a 5-minute walk of a subway station.'],airport:['인천국제공항(ICN) 또는 김포국제공항(GMP)','Incheon (ICN) or Gimpo (GMP) Airport'],move:['공항철도·리무진버스·택시로 숙소 이동, 시내는 지하철+도보가 가장 빠릅니다.','Airport rail, limousine bus or taxi to your hotel; use subway plus walking in the city.']},
-'Busan':{ko:'부산',intro:['바다와 산, 항구 시장이 어우러진 한국 제2의 도시입니다. 해운대·광안리 해변과 감천문화마을, 자갈치시장이 대표 코스입니다.','Korea’s second city mixes beaches, mountains and harbor markets, from Haeundae and Gwangalli to Gamcheon Culture Village and Jagalchi Market.'],spots:[['해운대해수욕장·동백섬','Haeundae Beach & Dongbaek Island'],['광안리해변·광안대교 야경','Gwangalli Beach & bridge night view'],['감천문화마을','Gamcheon Culture Village'],['자갈치시장·BIFF광장','Jagalchi Market & BIFF Square'],['태종대·흰여울문화마을','Taejongdae & Huinnyeoul Culture Village'],['송도해상케이블카·용궁사','Songdo cable car & Haedong Yonggungsa Temple']],foods:[['자갈치시장 회와 해산물','Jagalchi Market sashimi and seafood'],['돼지국밥·밀면·씨앗호떡','Pork soup rice, milmyeon noodles and seed hotteok'],['광안리 해변 카페와 조개구이','Gwangalli beach cafes and grilled shellfish'],['해운대 시장 곰장어·떡볶이','Haeundae Market eel and tteokbokki']],stay:['해운대(해변 리조트), 광안리(야경·카페), 서면(교통 중심·가성비), 남포동(시장·관광). 바다 전망 객실은 성수기 요금이 크게 오르니 미리 예약하세요.','Haeundae for beach resorts, Gwangalli for night views, Seomyeon for transport and value, Nampo-dong for markets. Book sea-view rooms early in peak season.'],airport:['김해국제공항(PUS)','Gimhae Airport (PUS)'],move:['공항에서 경전철+지하철 또는 리무진버스, 해변 간 이동은 지하철·버스·택시를 섞어 쓰세요.','Light rail plus subway or limousine bus from the airport; mix subway, bus and taxi between beaches.']},
-'Jeju':{ko:'제주',intro:['화산섬 특유의 오름과 해안 절벽, 폭포와 숲길이 있는 한국의 대표 휴양지입니다. 동·서·남 권역을 나눠 하루씩 도는 동선이 효율적입니다.','A volcanic island of oreum hills, coastal cliffs, waterfalls and forest trails. Tour it by east, west and south zones, one per day.'],spots:[['성산일출봉·섭지코지','Seongsan Ilchulbong & Seopjikoji'],['우도','Udo Island'],['천지연·정방폭포와 서귀포','Cheonjiyeon & Jeongbang Falls, Seogwipo'],['한림공원·협재해변','Hallim Park & Hyeopjae Beach'],['사려니숲길·절물자연휴양림','Saryeoni Forest Trail'],['동문시장·용두암','Dongmun Market & Yongduam Rock']],foods:[['흑돼지 구이와 고기국수','Black pork barbecue and pork noodle soup'],['갈치조림·옥돔구이·전복죽','Braised cutlassfish, grilled tilefish and abalone porridge'],['동문시장 회·귤 디저트','Dongmun Market seafood and tangerine desserts'],['해녀의 집 해산물 모둠','Haenyeo diver seafood platters']],stay:['제주시 연동·노형(공항 가까움), 서귀포 중문(리조트), 애월·협재(카페·바다), 성산(일출). 렌터카를 쓸 계획이면 주차 무료 숙소를 고르세요.','Yeon-dong near the airport, Jungmun resorts in Seogwipo, Aewol/Hyeopjae for cafes and sea, Seongsan for sunrise. Choose free parking if renting a car.'],airport:['제주국제공항(CJU)','Jeju Airport (CJU)'],move:['렌터카가 가장 편하고, 버스 이용 시 권역별로 숙소를 옮기는 편이 좋습니다.','A rental car is easiest; by bus, change hotels by zone to save time.']},
-'Tokyo':{ko:'도쿄',intro:['전통 사찰과 최신 쇼핑·애니메이션 문화가 공존하는 일본의 수도입니다. 권역별로 나눠 다니면 전철 이동 시간을 크게 줄일 수 있습니다.','Japan’s capital pairs historic temples with cutting-edge shopping and pop culture. Sightsee by district to cut train time.'],spots:[['아사쿠사 센소지·나카미세 거리','Asakusa Senso-ji & Nakamise street'],['시부야 스크램블·하라주쿠','Shibuya Crossing & Harajuku'],['신주쿠·도쿄도청 전망대','Shinjuku & Tokyo Metropolitan Government observatory'],['츠키지 장외시장·긴자','Tsukiji Outer Market & Ginza'],['우에노 공원·아메요코 시장','Ueno Park & Ameyoko Market'],['오다이바·팀랩 플래닛','Odaiba & teamLab Planets']],foods:[['츠키지 장외시장 스시·해산물 덮밥','Tsukiji sushi and seafood bowls'],['아사쿠사 텐동·몬자야키','Asakusa tendon and monjayaki'],['신주쿠 라멘·이자카야 골목','Shinjuku ramen and izakaya alleys'],['긴자 카페·디저트와 백화점 식품관','Ginza cafes and department-store food halls']],stay:['신주쿠(교통 허브), 아사쿠사(전통 분위기·가성비), 긴자(쇼핑·고급), 우에노(공항 접근). 야마노테선 역 근처가 동선에 유리합니다.','Shinjuku as transport hub, Asakusa for tradition and value, Ginza for upscale shopping, Ueno for airport access. Stay near a Yamanote Line station.'],airport:['나리타국제공항(NRT) 또는 하네다공항(HND)','Narita (NRT) or Haneda (HND) Airport'],move:['나리타는 스카이라이너·넥스, 하네다는 모노레일·게이큐선. 시내는 전철+도보, 교통카드(스이카)를 준비하세요.','Skyliner/N’EX from Narita, monorail/Keikyu from Haneda. Use trains plus walking with a Suica card.']},
-'Osaka':{ko:'오사카',intro:['“먹다 지치는 도시”라는 별명처럼 길거리 음식과 활기찬 상점가가 매력입니다. 교토·나라 당일치기 거점으로도 좋습니다.','Famous for street food and lively shopping arcades, Osaka is also a great base for Kyoto and Nara day trips.'],spots:[['도톤보리·신사이바시','Dotonbori & Shinsaibashi'],['오사카성·니시노마루 정원','Osaka Castle & Nishinomaru Garden'],['구로몬시장','Kuromon Market'],['신세카이·쓰텐카쿠','Shinsekai & Tsutenkaku Tower'],['우메다 스카이빌딩 공중정원','Umeda Sky Building observatory'],['유니버설 스튜디오 재팬','Universal Studios Japan']],foods:[['도톤보리 타코야키·오코노미야키','Dotonbori takoyaki and okonomiyaki'],['구로몬시장 해산물·와규 꼬치','Kuromon seafood and wagyu skewers'],['신세카이 쿠시카츠','Shinsekai kushikatsu skewers'],['우메다 라멘·백화점 식품관','Umeda ramen and food halls']],stay:['난바·도톤보리(먹거리·쇼핑), 우메다(교통·백화점), 신사이바시(쇼핑 중심). 교토 이동이 많으면 우메다가 편합니다.','Namba/Dotonbori for food, Umeda for transport, Shinsaibashi for shopping. Umeda is best for frequent Kyoto trips.'],airport:['간사이국제공항(KIX) 또는 이타미공항(ITM)','Kansai (KIX) or Itami (ITM) Airport'],move:['간사이공항에서 난카이 라피트(난바) 또는 JR 하루카(우메다·교토). 시내는 지하철 1일권이 유리합니다.','Nankai Rapi:t to Namba or JR Haruka to Umeda/Kyoto; a subway day pass pays off in the city.']},
-'Fukuoka':{ko:'후쿠오카',intro:['공항에서 시내까지 10분 남짓, 짧은 일정에도 알찬 일본 규슈의 관문입니다. 포장마차 야타이와 돈코츠 라멘이 유명합니다.','Kyushu’s gateway is minutes from the airport and famous for yatai food stalls and tonkotsu ramen — ideal for short trips.'],spots:[['캐널시티·나카스 강변','Canal City & Nakasu riverside'],['오호리공원·후쿠오카성터','Ohori Park & Fukuoka Castle ruins'],['다자이후 텐만구','Dazaifu Tenmangu Shrine'],['모모치 해변·후쿠오카타워','Momochi Beach & Fukuoka Tower'],['구시다신사·하카타 구시가지','Kushida Shrine & old Hakata'],['야나가와 뱃놀이(근교)','Yanagawa canal boats (day trip)']],foods:[['하카타 돈코츠 라멘','Hakata tonkotsu ramen'],['나카스 야타이 포장마차','Nakasu yatai food stalls'],['모츠나베·미즈타키','Motsunabe and mizutaki hot pots'],['멘타이코(명란) 요리와 시장 먹거리','Mentaiko dishes and market snacks']],stay:['하카타역 주변(교통·쇼핑), 텐진(백화점·밤거리), 나카스(야타이). 공항이 가까워 마지막 날도 여유롭습니다.','Hakata Station for transport, Tenjin for shopping and nightlife, Nakasu for yatai stalls. The close airport makes departure day easy.'],airport:['후쿠오카공항(FUK)','Fukuoka Airport (FUK)'],move:['공항에서 지하철로 하카타 약 5분, 텐진 약 11분. 다자이후는 니시테츠 전철을 이용하세요.','Subway: about 5 min to Hakata, 11 min to Tenjin. Use Nishitetsu rail for Dazaifu.']},
-'Taipei':{ko:'타이베이',intro:['야시장 먹거리와 온천, 근교 산골 마을까지 즐길 수 있는 대만의 수도입니다. MRT가 잘 갖춰져 자유여행이 쉽습니다.','Taiwan’s capital offers night-market food, hot springs and mountain day trips, all easy by MRT.'],spots:[['타이베이101·신용지구','Taipei 101 & Xinyi district'],['중정기념당·용산사','Chiang Kai-shek Memorial Hall & Longshan Temple'],['시먼딩 거리','Ximending'],['스린 야시장','Shilin Night Market'],['베이터우 온천','Beitou hot springs'],['지우펀·스펀(근교)','Jiufen & Shifen (day trip)']],foods:[['딘타이펑 샤오롱바오','Din Tai Fung xiaolongbao'],['스린·라오허제 야시장 길거리 음식','Shilin and Raohe night-market street food'],['우육면·루러우판·버블티','Beef noodles, braised pork rice and bubble tea'],['융캉제 망고빙수·카페','Yongkang Street mango shaved ice and cafes']],stay:['시먼딩(쇼핑·야시장), 타이베이역 주변(교통 허브), 중산(카페·쇼핑), 신용지구(고급 호텔). MRT역 도보권을 고르세요.','Ximending for shopping, Taipei Main Station as hub, Zhongshan for cafes, Xinyi for upscale hotels. Stay near an MRT station.'],airport:['타오위안국제공항(TPE) 또는 쑹산공항(TSA)','Taoyuan (TPE) or Songshan (TSA) Airport'],move:['타오위안에서 공항 MRT로 타이베이역 약 35분. 시내는 MRT+버스, 이지카드가 편리합니다.','Airport MRT to Taipei Main Station in about 35 min; use MRT/bus with an EasyCard.']},
-'Hong Kong':{ko:'홍콩',intro:['마천루 야경과 딤섬, 섬·산 트레킹까지 압축된 도시입니다. 홍콩섬과 구룡반도를 나눠 다니는 동선이 기본입니다.','Skyscraper skylines, dim sum and island hikes in one compact city. Split days between Hong Kong Island and Kowloon.'],spots:[['빅토리아 피크·피크트램','Victoria Peak & Peak Tram'],['침사추이 해변산책로·스타의 거리','Tsim Sha Tsui promenade & Avenue of Stars'],['몽콕 레이디스마켓·템플스트리트','Mong Kok markets & Temple Street'],['센트럴·미드레벨 에스컬레이터','Central & Mid-Levels Escalator'],['란타우섬 빅부다·타이오 어촌','Lantau Big Buddha & Tai O fishing village'],['스타페리·홍콩섬 야경','Star Ferry & island skyline']],foods:[['딤섬·하가우·차슈바오','Dim sum, har gow and char siu bao'],['완탕면·로스트구스','Wonton noodles and roast goose'],['차찬텡 밀크티·파인애플번','Cha chaan teng milk tea and pineapple buns'],['템플스트리트 해산물·클레이팟 라이스','Temple Street seafood and claypot rice']],stay:['침사추이(야경·쇼핑), 몽콕(가성비·시장), 센트럴·완차이(비즈니스), 코즈웨이베이(쇼핑). 객실이 좁은 편이라 침대 크기를 확인하세요.','Tsim Sha Tsui for views, Mong Kok for value, Central/Wan Chai for business, Causeway Bay for shopping. Rooms run small — check bed size.'],airport:['홍콩국제공항(HKG)','Hong Kong Airport (HKG)'],move:['공항고속철도(AEL)로 홍콩역 약 24분, 공항버스도 촘촘합니다. 옥토퍼스카드 하나로 MTR·버스·페리를 타세요.','Airport Express to Hong Kong Station in about 24 min; one Octopus card covers MTR, bus and ferry.']},
-'Shanghai':{ko:'상하이',intro:['와이탄의 유럽풍 건축과 푸둥 마천루가 강을 사이에 두고 마주 보는 중국 최대 도시입니다. 옛 골목과 현대 쇼핑을 함께 즐길 수 있습니다.','China’s largest city faces the Bund’s colonial facades against Pudong’s skyscrapers, mixing old lanes with modern shopping.'],spots:[['와이탄·황푸강 야경','The Bund & Huangpu River night view'],['예원·청황묘 상가','Yu Garden & City God Temple bazaar'],['난징루 보행가·인민광장','Nanjing Road & People’s Square'],['신천지·프랑스 조계지','Xintiandi & the former French Concession'],['동방명주·상하이타워 전망대','Oriental Pearl Tower & Shanghai Tower'],['주자자오 수향마을(근교)','Zhujiajiao water town (day trip)']],foods:[['샤오롱바오·성젠바오','Xiaolongbao and shengjianbao'],['예원 남상만두와 상하이 본방요리','Yu Garden dumplings and Shanghainese dishes'],['훠궈·마라탕','Hot pot and malatang'],['프랑스 조계지 카페·베이커리','French Concession cafes and bakeries']],stay:['와이탄·난징루(관광 중심), 인민광장(교통 허브), 신천지(분위기·카페), 푸둥 루자쭈이(야경·고급). 지하철 환승역 근처가 편합니다.','The Bund/Nanjing Road for sightseeing, People’s Square as hub, Xintiandi for atmosphere, Lujiazui for skyline hotels. Stay near a metro interchange.'],airport:['푸둥국제공항(PVG) 또는 훙차오공항(SHA)','Pudong (PVG) or Hongqiao (SHA) Airport'],move:['푸둥에서 자기부상열차+지하철 또는 공항버스, 훙차오는 지하철 직결. 결제는 알리페이·위챗페이 준비가 중요합니다.','Maglev plus metro or airport bus from Pudong; Hongqiao connects by metro. Set up Alipay/WeChat Pay before arrival.']},
-'Beijing':{ko:'베이징',intro:['자금성과 만리장성 등 세계유산이 밀집한 중국의 수도입니다. 명소 간 거리가 멀어 하루 1~2곳씩 여유 있게 잡는 것이 좋습니다.','China’s capital concentrates World Heritage sites from the Forbidden City to the Great Wall. Distances are large — plan 1–2 major sights a day.'],spots:[['자금성·천안문광장','Forbidden City & Tiananmen Square'],['만리장성 무톈위 구간','Mutianyu Great Wall'],['천단공원','Temple of Heaven'],['이화원','Summer Palace'],['후퉁 골목·스차하이','Hutong alleys & Shichahai lakes'],['왕푸징 거리·798 예술구','Wangfujing & 798 Art District']],foods:[['베이징덕(카오야)','Peking duck'],['후퉁 골목 자장면·두부요리','Hutong zhajiang noodles and tofu dishes'],['양고기 훠궈(솬양러우)','Lamb hot pot (shuan yangrou)'],['왕푸징 길거리 간식','Wangfujing street snacks']],stay:['왕푸징·둥청(자금성 가까움), 첸먼(전통 분위기), 싼리툰(밤거리·쇼핑), 궈마오(비즈니스). 자금성·박물관은 사전 예약이 필수입니다.','Wangfujing/Dongcheng near the Forbidden City, Qianmen for tradition, Sanlitun for nightlife, Guomao for business. Reserve Forbidden City tickets in advance.'],airport:['수도국제공항(PEK) 또는 다싱국제공항(PKX)','Capital (PEK) or Daxing (PKX) Airport'],move:['공항철도·공항버스로 시내 이동, 만리장성은 전용차량·투어·버스 중 체력에 맞게 고르세요.','Airport rail or bus into the city; choose private car, tour or bus for the Great Wall by stamina.']},
-'Bangkok':{ko:'방콕',intro:['왕궁과 사원, 야시장과 루프탑바가 어우러진 태국의 수도입니다. 짜오프라야강 보트와 BTS를 조합하면 교통체증을 피할 수 있습니다.','Thailand’s capital blends the Grand Palace and temples with night markets and rooftop bars. Combine river boats and BTS to dodge traffic.'],spots:[['왕궁·왓포·왓아룬','Grand Palace, Wat Pho & Wat Arun'],['짜뚜짝 주말시장','Chatuchak Weekend Market'],['카오산로드','Khao San Road'],['아이콘시암·강변 야경','ICONSIAM & riverside night view'],['아유타야(근교 당일치기)','Ayutthaya day trip'],['담넌사두억 수상시장·메끌롱 기찻길시장','Damnoen Saduak floating market & Maeklong Railway Market']],foods:[['팟타이·똠얌꿍·솜땀','Pad thai, tom yum goong and som tam'],['야오와랏 차이나타운 길거리 음식','Yaowarat Chinatown street food'],['망고 스티키라이스·코코넛 아이스크림','Mango sticky rice and coconut ice cream'],['짜뚜짝 시장 먹거리 골목','Chatuchak market food lanes']],stay:['수쿰윗·아속(교통·쇼핑), 실롬·사톤(강변·비즈니스), 카오산(배낭여행), 강변 리조트(휴양). BTS/MRT역 근처가 체증 회피에 유리합니다.','Sukhumvit/Asok for transport, Silom/Sathorn riverside, Khao San for backpackers, river resorts for relaxation. Stay near BTS/MRT to beat traffic.'],airport:['수완나품공항(BKK) 또는 돈므앙공항(DMK)','Suvarnabhumi (BKK) or Don Mueang (DMK) Airport'],move:['수완나품은 공항철도(ARL)+BTS, 돈므앙은 버스·택시. 그랩 앱과 강 보트를 함께 쓰세요.','Airport Rail Link plus BTS from Suvarnabhumi; bus/taxi from Don Mueang. Use Grab and river boats too.']},
-'Da Nang':{ko:'다낭',intro:['미케 해변과 한강 야경, 호이안·후에 근교까지 묶기 좋은 베트남 중부의 휴양 도시입니다. 바나힐 골든브릿지가 대표 명소입니다.','Central Vietnam’s resort city pairs My Khe Beach and Han River nights with Hoi An and Hue day trips; Ba Na Hills’ Golden Bridge is the icon.'],spots:[['미케 해변·린응사','My Khe Beach & Linh Ung Pagoda'],['바나힐 골든브릿지','Ba Na Hills Golden Bridge'],['호이안 올드타운·등불 야경','Hoi An Old Town lantern nights'],['한시장·용다리 야경','Han Market & Dragon Bridge'],['마블마운틴·미선 유적','Marble Mountains & My Son Sanctuary'],['후에 황궁(근교)','Hue Imperial City (day trip)']],foods:[['미꽝·까오러우·반미','Mi quang, cao lau and banh mi'],['해산물 바비큐와 코코넛 커피','Seafood barbecue and coconut coffee'],['호이안 화이트로즈·완탕','Hoi An white rose dumplings and wontons'],['한시장 길거리 간식','Han Market street snacks']],stay:['미케 해변(리조트·바다), 한강변 시내(야경·시장), 호이안 올드타운(분위기·등불). 해변과 시내를 나눠 묵는 것도 좋습니다.','My Khe Beach resorts, Han River city hotels, or Hoi An Old Town for lantern atmosphere. Splitting beach and city stays works well.'],airport:['다낭국제공항(DAD)','Da Nang Airport (DAD)'],move:['공항에서 시내·해변까지 택시·그랩 10~20분. 호이안은 차량 40분, 바나힐은 셔틀·투어를 이용하세요.','Taxi/Grab 10–20 min to city or beach; Hoi An is 40 min by car, Ba Na Hills by shuttle or tour.']},
-'Hanoi':{ko:'하노이',intro:['천년 고도의 구시가지와 호안끼엠 호수, 기찻길 카페가 있는 베트남의 수도입니다. 하롱베이·닌빈 근교 여행의 거점입니다.','Vietnam’s thousand-year capital centers on the Old Quarter, Hoan Kiem Lake and Train Street cafes, and bases Ha Long Bay and Ninh Binh trips.'],spots:[['호안끼엠 호수·응옥선 사당','Hoan Kiem Lake & Ngoc Son Temple'],['하노이 구시가지 36거리','Old Quarter 36 streets'],['기찻길 카페 거리','Train Street cafes'],['문묘·호치민 묘소','Temple of Literature & Ho Chi Minh Mausoleum'],['하롱베이 크루즈(근교)','Ha Long Bay cruise (day/overnight)'],['닌빈 짱안·항무아(근교)','Ninh Binh Trang An & Hang Mua (day trip)']],foods:[['퍼(쌀국수)·분짜','Pho and bun cha'],['반미·에그커피','Banh mi and egg coffee'],['구시가지 길거리 음식 투어','Old Quarter street-food tour'],['짜까 라봉 생선요리','Cha ca grilled fish']],stay:['호안끼엠·구시가지(관광 중심), 서호(조용한 호숫가·카페), 바딘(관공서·조용함). 구시가지는 밤 소음이 있을 수 있어 후기를 확인하세요.','Hoan Kiem/Old Quarter for sightseeing, West Lake for quiet cafes, Ba Dinh for calm. Check reviews for Old Quarter night noise.'],airport:['노이바이국제공항(HAN)','Noi Bai Airport (HAN)'],move:['공항버스 86번 또는 그랩·택시로 구시가지 약 45분. 하롱베이·닌빈은 투어 차량이 편합니다.','Bus 86 or Grab/taxi about 45 min to the Old Quarter; use tour transfers for Ha Long Bay and Ninh Binh.']},
-'Ninh Binh':{ko:'닌빈',intro:['석회암 봉우리와 강, 논이 어우러져 “육지의 하롱베이”로 불리는 베트남 북부의 자연 여행지입니다. 짱안 보트투어와 항무아 전망, 땀꼭·빅동 사원이 핵심이며 하노이에서 차량으로 약 1시간 30분~2시간 걸립니다.','Limestone peaks, rivers and rice fields make Ninh Binh the “Ha Long Bay on land.” Trang An boat rides, Hang Mua viewpoint, Tam Coc and Bich Dong are the highlights, about 1.5–2 hours by road from Hanoi.'],spots:[['짱안 보트투어(동굴·사원 경유)','Trang An boat tour through caves and temples'],['항무아 전망대·연꽃 연못','Hang Mua viewpoint & lotus pond'],['땀꼭 보트·논 풍경','Tam Coc boat ride & rice-field scenery'],['빅동 사원','Bich Dong Pagoda'],['호아루 고대 수도','Hoa Lu ancient capital'],['바이딘 사원','Bai Dinh Pagoda']],foods:[['염소고기 요리·꼼짜이(누룽지밥)','Goat meat dishes & com chay crispy rice'],['닌빈 쌀국수·분보','Ninh Binh pho & bun bo'],['땀꼭 카페·코코넛 커피','Tam Coc cafes & coconut coffee'],['현지 시장 간식','Local market snacks']],stay:['땀꼭·짱안 인근 리조트와 부티크 호텔이 보트투어와 일출·일몰 일정에 편합니다. 닌빈 시내는 교통은 편하지만 풍경 숙소는 적습니다. 수영장, 자전거 대여, 조식 포함 여부와 하롱베이행 픽업 가능 여부를 확인하세요.','Resorts and boutique hotels near Tam Coc/Trang An suit boat tours and sunrise/sunset plans. Ninh Binh city is convenient for transport but has fewer scenic stays. Check pool, bicycles, breakfast and Ha Long transfer pickup.'],airport:['하노이 노이바이국제공항(HAN) 경유','Via Hanoi Noi Bai Airport (HAN)'],move:['하노이 구시가지에서 리무진 버스·전용 차량으로 약 90km, 1시간 30분~2시간. 짱안·땀꼭 숙소까지 문전 픽업 차량이 가장 편합니다.','About 90 km from Hanoi Old Quarter by limousine bus/private car, 1.5–2 hours. Door-to-door pickup to Tam Coc/Trang An stays is easiest.']},
-'Ha Long Bay':{ko:'하롱베이',intro:['수천 개의 석회암 섬과 에메랄드빛 바다가 펼쳐지는 유네스코 세계유산입니다. 당일 투어보다 크루즈 1박을 하면 석양, 동굴, 카약, 일출을 여유 있게 즐길 수 있으며, 한적한 란하베이 노선도 인기입니다.','A UNESCO seascape of thousands of limestone islands and emerald water. An overnight cruise adds sunset, caves, kayaking and sunrise; quieter Lan Ha Bay routes are also popular.'],spots:[['하롱베이 크루즈 1박·선상 석양','Ha Long Bay overnight cruise & sunset on deck'],['승솟 동굴','Sung Sot (Surprise) Cave'],['티톱섬 전망대·해변','Ti Top Island viewpoint & beach'],['루온 동굴 카약·뱀부 보트','Luon Cave kayaking / bamboo boat'],['란하베이·깟바섬 인근 항해','Lan Ha Bay & Cat Ba area cruising'],['선상 타이치·오징어 낚시 체험','Onboard tai chi & squid fishing']],foods:[['크루즈 해산물 코스·조식 뷔페','Cruise seafood courses & breakfast buffet'],['하롱 해산물 시장·게·조개 요리','Ha Long seafood market, crab & shellfish'],['짜오 하우(굴죽)·반꾸온 짜오무억','Oyster congee & banh cuon cha muc'],['선상 쿠킹 클래스·과일 디저트','Onboard cooking class & fruit desserts']],stay:['하롱베이에서는 호텔보다 크루즈 선실 1박이 핵심입니다. 출발 항구(투안차우·하롱 국제항), 항로(하롱베이/란하베이), 발코니 선실, 식사·카약·입장료 포함 여부와 취소 규정을 확인하세요. 육상 숙소는 바이짜이 지역이 편합니다.','The key stay is an overnight cruise cabin rather than a hotel. Check departure port (Tuan Chau/Ha Long International), route (Ha Long/Lan Ha), balcony cabin, included meals/kayaking/fees and cancellation terms. Bai Chay is the convenient land base.'],airport:['하노이 노이바이국제공항(HAN) 경유','Via Hanoi Noi Bai Airport (HAN)'],move:['하노이 구시가지에서 고속도로 리무진으로 약 2시간 30분~3시간, 투안차우 항구 크루즈 체크인은 보통 11:30~12:00입니다. 닌빈에서는 약 3시간 30분~4시간 30분 걸려 아침 일찍 출발해야 합니다.','About 2.5–3 hours by expressway limousine from Hanoi Old Quarter; Tuan Chau cruise check-in is usually 11:30–12:00. From Ninh Binh allow 3.5–4.5 hours and leave early.']},
-'Ho Chi Minh':{ko:'호찌민',intro:['베트남 최대 상업 도시로, 프랑스 식민 건축과 활기찬 시장·루프탑이 매력입니다. 메콩델타·꾸찌터널 근교 여행 거점입니다.','Vietnam’s commercial hub mixes French colonial buildings, busy markets and rooftops, and bases Mekong Delta and Cu Chi trips.'],spots:[['노트르담 대성당·중앙우체국','Notre-Dame Cathedral & Central Post Office'],['전쟁증적박물관·통일궁','War Remnants Museum & Reunification Palace'],['벤탄시장·부이비엔 거리','Ben Thanh Market & Bui Vien Street'],['메콩델타(근교)','Mekong Delta (day trip)'],['꾸찌터널(근교)','Cu Chi Tunnels (day trip)'],['랜드마크81 전망대·사이공강 야경','Landmark 81 & Saigon River night view']],foods:[['퍼·후띠에우·껌땀','Pho, hu tieu and com tam'],['반미·고이꾸온·짜조','Banh mi, goi cuon and cha gio'],['벤탄시장 길거리 음식','Ben Thanh Market street food'],['루프탑바와 스페셜티 커피','Rooftop bars and specialty coffee']],stay:['1군 벤탄·동코이(관광 중심), 3군(조용한 카페 거리), 투득·랜드마크(신도시). 오토바이 교통이 많으니 횡단 시 천천히 일정하게 걸으세요.','District 1 Ben Thanh/Dong Khoi for sightseeing, District 3 for quiet cafes, Thu Duc/Landmark for new-city stays. Cross streets slowly and steadily amid motorbikes.'],airport:['떤선녓국제공항(SGN)','Tan Son Nhat Airport (SGN)'],move:['공항에서 1군까지 택시·그랩 20~40분(체증 변수). 시내는 그랩 오토바이·자동차가 편리합니다.','Taxi/Grab 20–40 min to District 1 depending on traffic; Grab bikes/cars work well in the city.']},
-'Manila':{ko:'마닐라',intro:['스페인 식민 요새 인트라무로스와 현대 쇼핑몰이 공존하는 필리핀의 수도입니다. 교통체증이 심해 권역을 나눠 다니는 것이 중요합니다.','The Philippine capital pairs Spanish-era Intramuros with modern malls. Traffic is heavy, so plan by district.'],spots:[['인트라무로스·산티아고 요새','Intramuros & Fort Santiago'],['리잘공원·마닐라 대성당','Rizal Park & Manila Cathedral'],['마카티 그린벨트·아얄라 박물관','Makati Greenbelt & Ayala Museum'],['BGC 보니파시오 하이스트리트','BGC Bonifacio High Street'],['따가이따이·따알화산(근교)','Tagaytay & Taal Volcano (day trip)'],['마닐라베이 석양·몰 오브 아시아','Manila Bay sunset & Mall of Asia']],foods:[['아도보·시니강·레촌','Adobo, sinigang and lechon'],['비논도 차이나타운 먹거리','Binondo Chinatown food crawl'],['할로할로·망고 디저트','Halo-halo and mango desserts'],['마카티·BGC 레스토랑 거리','Makati and BGC restaurant rows']],stay:['마카티(비즈니스·쇼핑), BGC(신도시·안전·카페), 말라테·에르미타(베이 전망), 파사이(공항 가까움). 이동 시간을 넉넉히 잡으세요.','Makati for business, BGC for a modern safe district, Malate/Ermita for bay views, Pasay near the airport. Allow generous transfer time.'],airport:['니노이아키노국제공항(MNL)','Ninoy Aquino Airport (MNL)'],move:['공항에서 그랩·공식 택시 이용, 출퇴근 시간 체증을 피한 일정이 좋습니다.','Use Grab or official airport taxis and avoid rush-hour transfers.']},
-'Cebu':{ko:'세부',intro:['막탄섬 리조트와 오슬롭 고래상어, 모알보알 거북이 스노클링으로 유명한 필리핀 중부의 휴양지입니다.','Central Philippines resort hub known for Mactan resorts, Oslob whale sharks and Moalboal turtle snorkeling.'],spots:[['막탄섬 해변·아일랜드 호핑','Mactan beaches & island hopping'],['오슬롭 고래상어·투말록 폭포','Oslob whale sharks & Tumalog Falls'],['모알보알 정어리떼·거북이','Moalboal sardine run & turtles'],['카와산 폭포 캐녀닝','Kawasan Falls canyoneering'],['산토니뇨 성당·마젤란 십자가','Basilica del Santo Niño & Magellan’s Cross'],['시라오 가든·탑스 전망대','Sirao Garden & Tops Lookout']],foods:[['레촌(통돼지구이)·수투킬 해산물','Lechon and sutukil seafood'],['망고·망고 쉐이크','Mangoes and mango shakes'],['라르시안 바비큐 거리','Larsian barbecue stalls'],['막탄 해산물 시장 요리','Mactan seafood market cooking']],stay:['막탄섬 리조트(바다·공항 가까움), 세부시티(쇼핑·관광), 모알보알(스노클링 거점). 오슬롭·모알보알은 새벽 출발이 많아 전날 위치를 정하세요.','Mactan resorts by the sea and airport, Cebu City for shopping, Moalboal as snorkeling base. Oslob/Moalboal trips start early — sleep nearby the night before.'],airport:['막탄세부국제공항(CEB)','Mactan-Cebu Airport (CEB)'],move:['공항에서 막탄 리조트 15~30분, 세부시티 45분 이상. 남부 투어는 전용차량·조인투어가 편합니다.','15–30 min to Mactan resorts, 45+ min to Cebu City. Use private car or join tours for the south.']},
-'Kuala Lumpur':{ko:'쿠알라룸푸르',intro:['페트로나스 트윈타워와 다문화 먹거리, 바투동굴이 있는 말레이시아의 수도입니다. 그랩 이동이 저렴해 동선이 편합니다.','Malaysia’s capital offers the Petronas Towers, multicultural food and Batu Caves, with cheap Grab rides easing logistics.'],spots:[['페트로나스 트윈타워·KLCC 공원','Petronas Towers & KLCC Park'],['바투동굴','Batu Caves'],['부킷빈탕·잘란알로 야시장','Bukit Bintang & Jalan Alor food street'],['메르데카 광장·술탄 압둘 사마드 빌딩','Merdeka Square & Sultan Abdul Samad Building'],['겐팅하이랜드(근교)','Genting Highlands (day trip)'],['말라카(근교 당일치기)','Malacca (day trip)']],foods:[['나시르막·사테·로티차나이','Nasi lemak, satay and roti canai'],['잘란알로 해산물·꼬치','Jalan Alor seafood and skewers'],['차이나타운 페탈링거리 먹거리','Petaling Street Chinatown food'],['바쿠테·판미 국수','Bak kut teh and pan mee noodles']],stay:['KLCC(타워 전망), 부킷빈탕(쇼핑·먹거리), KL센트럴(교통 허브). 인피니티풀 있는 레지던스형 숙소가 가성비 좋습니다.','KLCC for tower views, Bukit Bintang for shopping and food, KL Sentral as hub. Serviced residences with infinity pools are great value.'],airport:['쿠알라룸푸르국제공항(KUL)','Kuala Lumpur Airport (KUL)'],move:['공항에서 KLIA 익스프레스로 KL센트럴 약 28분, 또는 그랩. 시내는 그랩+MRT 조합이 편합니다.','KLIA Ekspres to KL Sentral in about 28 min, or Grab. Combine Grab and MRT in the city.']},
-'Singapore':{ko:'싱가포르',intro:['마리나베이 야경과 가든스바이더베이, 다문화 호커센터 먹거리가 압축된 도시국가입니다. 대중교통이 정확해 일정 짜기가 쉽습니다.','A compact city-state of Marina Bay views, Gardens by the Bay and multicultural hawker food, with precise public transport.'],spots:[['마리나베이샌즈·머라이언파크','Marina Bay Sands & Merlion Park'],['가든스바이더베이 슈퍼트리쇼','Gardens by the Bay Supertree show'],['센토사섬·유니버설 스튜디오','Sentosa & Universal Studios'],['차이나타운·리틀인디아·캄퐁글람','Chinatown, Little India & Kampong Glam'],['싱가포르 동물원·나이트사파리','Singapore Zoo & Night Safari'],['주얼 창이공항·레인보텍스','Jewel Changi & Rain Vortex']],foods:[['호커센터 치킨라이스·락사','Hawker chicken rice and laksa'],['칠리크랩·시리얼새우','Chilli crab and cereal prawns'],['카야토스트·코피','Kaya toast and kopi'],['사테·바쿠테','Satay and bak kut teh']],stay:['마리나베이(야경·고급), 오차드(쇼핑), 부기스·시티홀(교통 중심), 차이나타운(가성비). MRT역 근처면 어디든 30분 안입니다.','Marina Bay for views, Orchard for shopping, Bugis/City Hall central, Chinatown for value. Near an MRT station, everything is within 30 min.'],airport:['창이국제공항(SIN)','Changi Airport (SIN)'],move:['공항에서 MRT로 시내 약 45분, 택시·그랩 약 25분. EZ-Link 또는 컨택리스 카드로 탑승하세요.','MRT about 45 min or taxi/Grab about 25 min; tap with EZ-Link or contactless cards.']},
-'Jakarta':{ko:'자카르타',intro:['인도네시아의 수도로, 구시가지 코타투아와 현대 쇼핑몰, 다채로운 음식이 공존합니다. 교통체증을 고려한 권역별 일정이 필요합니다.','Indonesia’s capital mixes Old Town Kota Tua with modern malls and diverse food. Plan by district around traffic.'],spots:[['코타투아·파타힐라 광장','Kota Tua & Fatahillah Square'],['모나스 국립기념탑','Monas National Monument'],['이스티클랄 모스크·자카르타 대성당','Istiqlal Mosque & Jakarta Cathedral'],['그랜드인도네시아·플라자인도네시아','Grand Indonesia & Plaza Indonesia'],['안쫄 해변·따만미니','Ancol beach & Taman Mini'],['천섬 제도 아일랜드 투어','Thousand Islands boat tour']],foods:[['나시고렝·미고렝·사테','Nasi goreng, mie goreng and satay'],['소토 아얌·바소 국수','Soto ayam and bakso'],['코타투아 카페 바타비아','Cafe Batavia in Old Town'],['야시장 길거리 간식','Night-market street snacks']],stay:['수디르만·탐린(비즈니스·쇼핑), 멘텡(조용한 고급), 켐앙(카페·외국인 거리), 공항 근처(경유). 체증 때문에 목적지 권역에 묵으세요.','Sudirman/Thamrin for business, Menteng quiet upscale, Kemang cafes, airport hotels for transit. Stay in the district you will visit most.'],airport:['수카르노하타국제공항(CGK)','Soekarno-Hatta Airport (CGK)'],move:['공항철도·버스·그랩 이용, 출퇴근 시간에는 이동 시간을 두 배로 잡으세요.','Airport train, bus or Grab; double transfer times at rush hour.']},
-'Bali':{ko:'발리',intro:['사원과 계단식 논, 서핑 해변과 요가·카페 문화가 어우러진 인도네시아의 대표 휴양지입니다. 지역마다 분위기가 달라 숙소를 나눠 묵기 좋습니다.','Indonesia’s iconic island blends temples, rice terraces, surf beaches and yoga-cafe culture. Each area feels different — split your stay.'],spots:[['우붓 왕궁·원숭이숲·뜨갈랄랑 논','Ubud Palace, Monkey Forest & Tegalalang terraces'],['울루와뚜 사원·케짝 댄스','Uluwatu Temple & Kecak dance'],['따나롯 해상사원','Tanah Lot sea temple'],['스미냑·짱구 해변과 비치클럽','Seminyak & Canggu beaches and beach clubs'],['누사페니다 섬 투어','Nusa Penida island tour'],['사누르 해변 산책로','Sanur beach promenade']],foods:[['바비굴링·나시짬뿌르','Babi guling and nasi campur'],['짱구·스미냑 카페 브런치','Canggu and Seminyak cafe brunch'],['짐바란 해변 해산물 바비큐','Jimbaran beach seafood barbecue'],['우붓 로컬 와룽과 스무디볼','Ubud warungs and smoothie bowls']],stay:['스미냑·짱구(카페·서핑), 우붓(숲·요가), 누사두아(리조트), 사누르(조용한 해변), 울루와뚜(절벽 전망). 지역 이동이 길어 2곳 이상 나눠 묵으세요.','Seminyak/Canggu cafes and surf, Ubud jungle and yoga, Nusa Dua resorts, Sanur quiet beach, Uluwatu cliffs. Split stays across 2+ areas.'],airport:['응우라라이국제공항(DPS)','Ngurah Rai Airport (DPS)'],move:['공항에서 스미냑 약 40분, 우붓 약 1시간 30분. 그랩·고젝 또는 기사 포함 차량 대절이 편합니다.','About 40 min to Seminyak, 1.5 hours to Ubud. Use Grab/Gojek or a car with driver.']},
-'Manado':{ko:'마나도',intro:['인도네시아 북술라웨시의 해양 도시로, 부나켄 해양국립공원의 산호초와 거북이 스노클링으로 유명합니다. 발리보다 한적한 휴양을 즐길 수 있습니다.','North Sulawesi’s marine city, famous for Bunaken National Park coral reefs and turtle snorkeling — quieter than Bali.'],spots:[['부나켄 해양국립공원 스노클링·다이빙','Bunaken Marine Park snorkeling & diving'],['실라덴섬 거북이 스노클링','Siladen Island turtle snorkeling'],['마나도 해변 산책로·예수상','Manado boulevard & Christ Blessing statue'],['토모혼 고원 마을·리노우 호수','Tomohon highlands & Lake Linow'],['탕코코 자연보호구역 안경원숭이','Tangkoko Nature Reserve tarsiers'],['리쿠팡 해변·섬 투어','Likupang beaches & island tours']],foods:[['마나도식 매운 생선요리·리카리카','Manadonese spicy fish and rica-rica'],['티누투안(마나도 죽)·피상고렝','Tinutuan porridge and pisang goreng'],['해산물 바비큐와 삼발 소스','Seafood barbecue with sambal'],['토모혼 시장 로컬 음식','Tomohon market local food']],stay:['마나도 시내 해변가(식당·투어 출발), 부나켄·실라덴섬 리조트(다이빙 중심), 리쿠팡(신흥 리조트). 섬 숙소는 보트 일정과 식사 포함 여부를 확인하세요.','Manado boulevard for restaurants and tours, Bunaken/Siladen island resorts for diving, Likupang new resorts. Check boat schedules and meal inclusion for island stays.'],airport:['샘라툴랑이국제공항(MDC)','Sam Ratulangi Airport (MDC)'],move:['공항에서 시내 약 30분 차량 이동. 부나켄은 보트로 약 45분, 토모혼은 차량 약 1시간입니다.','About 30 min by car to the city; Bunaken by boat about 45 min, Tomohon by car about 1 hour.']},
-'Labuan Bajo':{ko:'라부안 바조',intro:['인도네시아 플로레스섬 서쪽 항구도시로, 코모도 국립공원 보트투어의 출발지입니다. 코모도왕도마뱀, 핑크비치, 파다르섬 전망이 핵심입니다.','Flores’ western port town and gateway to Komodo National Park: Komodo dragons, Pink Beach and Padar Island views.'],spots:[['코모도섬 왕도마뱀 트레킹','Komodo Island dragon trekking'],['핑크비치 스노클링','Pink Beach snorkeling'],['파다르섬 전망대','Padar Island viewpoint'],['타카마카사르 모래섬·만타포인트','Taka Makassar sandbar & Manta Point'],['켈로르섬·마자라이트 해변','Kelor Island & nearby beaches'],['라부안 바조 항구 석양·해산물 거리','Harbor sunset & seafood street']],foods:[['항구 해산물 바비큐·생선구이','Harbor seafood barbecue and grilled fish'],['나시짬뿌르·미고렝 로컬 식당','Nasi campur and mie goreng warungs'],['카페 거리 브런치·커피','Cafe-street brunch and coffee'],['야시장 꼬치·옥수수구이','Night-market skewers and grilled corn']],stay:['항구·시내 호텔(투어 픽업 편리), 언덕 전망 리조트(석양), 리브어보드 보트 숙박(코모도 집중). 보트투어는 체력과 해상 날씨, 취소 규정을 꼭 확인하세요.','Harbor town hotels for tour pickup, hill resorts for sunset, liveaboard boats for Komodo focus. Check stamina, sea conditions and cancellation terms for boat tours.'],airport:['코모도공항(LBJ)','Komodo Airport (LBJ)'],move:['공항에서 시내 차량 약 10분. 코모도 투어는 새벽 보트 출발이 많아 전날 일찍 쉬세요.','About 10 min by car to town. Komodo boats leave early — rest well the night before.']},
-'Kota Kinabalu':{ko:'코타키나발루',intro:['말레이시아 사바주의 주도 로, 석양과 반딧불, 섬 호핑과 키나발루산이 어우러진 휴양 도시입니다. 가족 여행지로 인기가 높습니다.','Sabah’s capital in Malaysian Borneo, loved for sunsets, fireflies, island hopping and Mount Kinabalu. Great for families.'],spots:[['툰구압둘라만 해양공원 섬 호핑','Tunku Abdul Rahman Park island hopping'],['탄중아루 해변 석양','Tanjung Aru Beach sunset'],['반딧불·맹그로브 투어','Firefly & mangrove tour'],['키나발루산 국립공원','Kinabalu Park'],['블루모스크·시립모스크','City Mosque (floating mosque)'],['가야스트리트 선데이마켓·필리피노마켓','Gaya Street Sunday Market & Filipino Market']],foods:[['필리피노마켓 해산물·닭날개구이','Filipino Market seafood and grilled chicken wings'],['바쿠테·락사·꼴로미','Bak kut teh, laksa and kolo mee'],['망고·두리안 등 열대과일','Tropical fruits like mango and durian'],['해변 카페와 석양 디너','Beach cafes and sunset dinners']],stay:['시내 워터프론트(시장·투어 출발), 탄중아루 리조트(석양·해변), 수트라하버(리조트 단지). 섬 투어 선착장과의 거리를 확인하세요.','City waterfront for markets and tours, Tanjung Aru resorts for sunsets, Sutera Harbour resort complex. Check distance to the island-tour jetty.'],airport:['코타키나발루국제공항(BKI)','Kota Kinabalu Airport (BKI)'],move:['공항에서 시내 차량 약 15분, 그랩 이용 편리. 키나발루산은 차량 약 2시간입니다.','About 15 min by car/Grab to the city; Kinabalu Park is about 2 hours by road.']},
-'Koh Samui':{ko:'코사무이',intro:['태국만 섬으로 프라이빗 풀빌라와 해변 리조트 휴양에 특화된 여행지입니다. 차웡·라마이·보풋 지역마다 분위기가 다릅니다.','A Gulf of Thailand island specialized in private pool villas and beach resorts, with distinct Chaweng, Lamai and Bophut vibes.'],spots:[['차웡 해변','Chaweng Beach'],['라마이 해변·힌타힌야이 바위','Lamai Beach & Hin Ta Hin Yai rocks'],['보풋 피셔맨스빌리지 야시장','Bophut Fisherman’s Village night market'],['빅부다 사원·왓플라이램','Big Buddha Temple & Wat Plai Laem'],['나무앙 폭포','Na Muang Waterfall'],['앙통 해양국립공원 보트투어','Ang Thong Marine Park boat tour']],foods:[['태국 남부 커리·해산물','Southern Thai curry and seafood'],['피셔맨스빌리지 해변 레스토랑','Fisherman’s Village beach restaurants'],['코코넛 아이스크림·망고 디저트','Coconut ice cream and mango desserts'],['차웡 야시장 길거리 음식','Chaweng night-market street food']],stay:['차웡(번화·쇼핑), 보풋(조용한 고급 리조트), 라마이(가성비·한적), 언덕 풀빌라(전망·프라이빗). “풀빌라”가 단독 풀인지 공용 풀인지 꼭 확인하세요.','Chaweng lively, Bophut quiet upscale, Lamai value and calm, hill pool villas for views and privacy. Verify whether the pool is truly private or shared.'],airport:['사무이공항(USM)','Samui Airport (USM)'],move:['공항에서 차웡 약 15분, 보풋 약 20분. 섬 내 이동은 송태우·택시·렌탈 오토바이/자동차를 이용하세요.','About 15 min to Chaweng, 20 min to Bophut. Use songthaews, taxis or rentals around the island.']},
-'Khao Lak':{ko:'카오락',intro:['태국 푸켓 북쪽의 조용한 해변 휴양지로, 시밀란·수린 제도 다이빙·스노클링 투어의 출발지입니다. 40~60대 부부 휴양에 잘 맞습니다.','A quiet beach resort area north of Phuket and gateway to Similan and Surin island diving and snorkeling. Ideal for relaxed couples’ stays.'],spots:[['낭통·방니앙 해변','Nang Thong & Bang Niang beaches'],['시밀란 제도 스노클링 투어','Similan Islands snorkeling tour'],['수린 제도·모켄족 마을','Surin Islands & Moken village'],['카오락-람루 국립공원 폭포','Khao Lak-Lam Ru National Park waterfalls'],['방니앙 야시장','Bang Niang night market'],['쓰나미 기념관·경찰 순찰선','Tsunami Memorial & police boat']],foods:[['태국 남부 해산물·커리','Southern Thai seafood and curry'],['방니앙 야시장 길거리 음식','Bang Niang night-market food'],['해변 레스토랑 석양 디너','Beach-restaurant sunset dinners'],['로컬 카페·과일 쉐이크','Local cafes and fruit shakes']],stay:['방니앙(야시장·식당 가까움), 낭통(시내 접근), 팍위프·쿠카칵(조용한 리조트). 시밀란 투어는 건기 시즌(대체로 10월 중순~5월 중순)에만 운영됩니다.','Bang Niang near market and restaurants, Nang Thong central, Pak Weep/Khuk Khak quiet resorts. Similan tours run only in dry season, roughly mid-Oct to mid-May.'],airport:['푸켓국제공항(HKT)에서 차량 이동','Via Phuket Airport (HKT) by road'],move:['푸켓공항에서 카오락까지 차량 약 1시간 15분. 공항 픽업 차량을 미리 예약하면 편합니다.','About 1h15 by car from Phuket Airport. Pre-book an airport pickup.']},
-'Delhi':{ko:'델리',intro:['무굴제국 유적과 활기찬 구시가지, 현대적인 뉴델리가 공존하는 인도의 수도입니다. 아그라 타지마할 당일치기 거점입니다.','India’s capital pairs Mughal monuments and Old Delhi bazaars with modern New Delhi, and bases Taj Mahal day trips to Agra.'],spots:[['레드포트·자마마스지드','Red Fort & Jama Masjid'],['후마윤 묘·로디가든','Humayun’s Tomb & Lodi Gardens'],['쿠틉미나르','Qutub Minar'],['인디아게이트·대통령궁','India Gate & Rashtrapati Bhavan'],['찬드니초크 시장·릭샤 투어','Chandni Chowk market & rickshaw ride'],['아그라 타지마할(근교)','Agra Taj Mahal (day trip)']],foods:[['버터치킨·난·탄두리','Butter chicken, naan and tandoori'],['찬드니초크 파라타·자이푸리 간식','Chandni Chowk parathas and snacks'],['차트·사모사 길거리 음식','Chaat and samosa street food'],['카페·베이커리와 마살라 차이','Cafes and masala chai']],stay:['콘노트플레이스(중심·쇼핑), 파하르간지(가성비·역 가까움), 남델리(조용한 고급). 공기질과 소음을 고려해 후기를 확인하세요.','Connaught Place central, Paharganj value near the station, South Delhi quiet upscale. Check reviews for air quality and noise.'],airport:['인디라간디국제공항(DEL)','Indira Gandhi Airport (DEL)'],move:['공항 메트로 익스프레스로 뉴델리역 약 20분, 또는 택시·우버. 아그라는 기차·전용차량을 이용하세요.','Airport Metro Express to New Delhi station in about 20 min, or taxi/Uber. Train or private car to Agra.']},
-'Dubai':{ko:'두바이',intro:['세계 최고층 부르즈할리파와 인공섬, 사막 사파리와 수크 시장이 있는 UAE의 미래 도시입니다. 여름 고온을 고려한 일정이 중요합니다.','Home to Burj Khalifa, artificial islands, desert safaris and souks. Plan around extreme summer heat.'],spots:[['부르즈할리파·두바이몰·분수쇼','Burj Khalifa, Dubai Mall & fountain show'],['팜주메이라·아틀란티스','Palm Jumeirah & Atlantis'],['두바이 마리나·JBR 해변','Dubai Marina & JBR Beach'],['알파히디 역사 지구·수크 시장','Al Fahidi historic district & souks'],['사막 사파리·듄베이싱','Desert safari & dune bashing'],['미래박물관·두바이 프레임','Museum of the Future & Dubai Frame']],foods:[['샤와르마·후무스·메제','Shawarma, hummus and mezze'],['수크 주변 중동·인도 음식','Middle Eastern and Indian food near the souks'],['마리나 해변 레스토랑','Marina waterfront restaurants'],['아랍 커피·대추야자 디저트','Arabic coffee and date desserts']],stay:['다운타운(부르즈할리파 전망), 마리나·JBR(해변), 데이라·버두바이(가성비·구시가지), 팜주메이라(리조트). 메트로역과의 거리를 확인하세요.','Downtown for Burj views, Marina/JBR beach, Deira/Bur Dubai value and old town, Palm Jumeirah resorts. Check metro distance.'],airport:['두바이국제공항(DXB)','Dubai Airport (DXB)'],move:['공항에서 메트로·택시로 시내 이동. 여름에는 실내 명소와 저녁 일정을 중심으로 짜세요.','Metro or taxi from the airport. In summer, center days on indoor sights and evenings.']},
-'Istanbul':{ko:'이스탄불',intro:['유럽과 아시아를 잇는 보스포루스 해협 도시로, 아야소피아·블루모스크 등 오스만 유산이 밀집해 있습니다.','Straddling Europe and Asia on the Bosphorus, Istanbul concentrates Ottoman heritage like Hagia Sophia and the Blue Mosque.'],spots:[['아야소피아·블루모스크','Hagia Sophia & Blue Mosque'],['톱카프 궁전·지하궁전','Topkapi Palace & Basilica Cistern'],['그랜드바자르·이집션바자르','Grand Bazaar & Spice Bazaar'],['갈라타탑·이스티클랄 거리','Galata Tower & Istiklal Street'],['보스포루스 크루즈','Bosphorus cruise'],['돌마바흐체 궁전·오르타쾨이','Dolmabahce Palace & Ortakoy']],foods:[['케밥·피데·라흐마준','Kebab, pide and lahmacun'],['발륵 에크멕(고등어 샌드위치)','Balik ekmek fish sandwich'],['터키식 아침식사·차이','Turkish breakfast and tea'],['바클라바·터키쉬딜라이트','Baklava and Turkish delight']],stay:['술탄아흐멧(유적 중심), 베이오울루·탁심(밤거리·쇼핑), 카디쾨이(아시아 쪽 로컬 분위기). 트램 노선 근처가 편합니다.','Sultanahmet for sights, Beyoglu/Taksim nightlife and shopping, Kadikoy local Asian side. Stay near a tram line.'],airport:['이스탄불공항(IST) 또는 사비하괵첸공항(SAW)','Istanbul (IST) or Sabiha Gokcen (SAW) Airport'],move:['공항버스·메트로로 시내 이동, 시내는 트램+페리 조합이 효율적입니다. 이스탄불카드를 준비하세요.','Airport bus/metro into the city; tram plus ferry works best, with an Istanbulkart.']},
-'Paris':{ko:'파리',intro:['에펠탑과 루브르, 센강변 산책과 카페 문화의 도시입니다. 박물관·궁전은 사전 예약이 일정을 좌우합니다.','The city of the Eiffel Tower, the Louvre, Seine walks and cafe culture. Museum and palace reservations make or break the schedule.'],spots:[['에펠탑·트로카데로','Eiffel Tower & Trocadero'],['루브르 박물관·튈르리 정원','Louvre Museum & Tuileries Garden'],['몽마르트·사크레쾨르 대성당','Montmartre & Sacre-Coeur'],['노트르담·시테섬·생트샤펠','Notre-Dame, Ile de la Cite & Sainte-Chapelle'],['오르세 미술관·생제르맹','Musee d’Orsay & Saint-Germain'],['베르사유 궁전(근교)','Versailles Palace (day trip)']],foods:[['크로와상·바게트 베이커리 아침','Croissant and baguette bakery breakfasts'],['비스트로 스테이크프리트·오리콩피','Bistro steak-frites and duck confit'],['마레 지구 카페·파티세리','Le Marais cafes and patisseries'],['시장 치즈·와인과 피크닉','Market cheese, wine and picnics']],stay:['마레(분위기·관광), 생제르맹(카페·고급), 오페라·루브르 주변(교통), 몽마르트(전망·가성비). 엘리베이터 유무와 객실 크기를 확인하세요.','Le Marais atmosphere, Saint-Germain cafes, Opera/Louvre transport, Montmartre views and value. Check elevator and room size.'],airport:['샤를드골공항(CDG) 또는 오를리공항(ORY)','Charles de Gaulle (CDG) or Orly (ORY) Airport'],move:['CDG에서 RER B선으로 시내 약 35분, 오를리는 메트로·버스. 시내는 메트로+도보가 기본입니다.','RER B from CDG about 35 min; metro/bus from Orly. Metro plus walking in the city.']},
-'London':{ko:'런던',intro:['왕실 유적과 무료 박물관, 뮤지컬과 마켓이 가득한 영국의 수도입니다. 날씨 변화에 대비한 실내·실외 혼합 일정이 좋습니다.','Britain’s capital offers royal landmarks, free museums, musicals and markets. Mix indoor and outdoor plans for changeable weather.'],spots:[['빅벤·웨스트민스터·런던아이','Big Ben, Westminster & London Eye'],['버킹엄궁전 근위병 교대식','Buckingham Palace Changing of the Guard'],['대영박물관·내셔널갤러리','British Museum & National Gallery'],['타워브리지·런던탑','Tower Bridge & Tower of London'],['노팅힐·포토벨로 마켓','Notting Hill & Portobello Market'],['캠든마켓·리젠트운하','Camden Market & Regent’s Canal']],foods:[['피시앤칩스·선데이로스트','Fish and chips and Sunday roast'],['버러마켓 길거리 음식','Borough Market street food'],['애프터눈티','Afternoon tea'],['인도 커리·브릭레인 베이글','Indian curry and Brick Lane bagels']],stay:['웨스트민스터·사우스뱅크(관광 중심), 코벤트가든·소호(공연·밤거리), 켄싱턴(박물관·조용함), 킹스크로스(교통 허브). 지하철역 도보권을 고르세요.','Westminster/South Bank sightseeing, Covent Garden/Soho theatre, Kensington museums, King’s Cross hub. Stay near a Tube station.'],airport:['히드로공항(LHR) 등 런던 공항','Heathrow (LHR) and other London airports'],move:['히드로에서 엘리자베스선·피카딜리선·히드로익스프레스. 컨택리스 카드로 지하철·버스를 타세요.','Elizabeth line, Piccadilly line or Heathrow Express from Heathrow; tap contactless on Tube and bus.']},
-'Rome':{ko:'로마',intro:['콜로세움과 포로로마노 등 고대 로마 유적 위에 중세·르네상스 도시가 겹쳐 있는 이탈리아의 수도입니다. 주요 유적은 사전 예약이 필수입니다.','Italy’s capital layers medieval and Renaissance streets over ancient ruins like the Colosseum. Book major sites in advance.'],spots:[['콜로세움·포로로마노·팔라티노 언덕','Colosseum, Roman Forum & Palatine Hill'],['바티칸 박물관·시스티나 성당·성베드로 대성당','Vatican Museums, Sistine Chapel & St Peter’s'],['트레비분수·판테온·나보나광장','Trevi Fountain, Pantheon & Piazza Navona'],['트라스테베레 골목','Trastevere lanes'],['보르게세 미술관·공원','Borghese Gallery & gardens'],['아피아가도·카타콤베','Appian Way & catacombs']],foods:[['카르보나라·아마트리치아나 파스타','Carbonara and amatriciana pasta'],['로마식 피자·수플리','Roman pizza and suppli'],['젤라토·티라미수','Gelato and tiramisu'],['트라스테베레 트라토리아','Trastevere trattorias']],stay:['첸트로 스토리코(관광 중심), 트라스테베레(분위기·맛집), 테르미니역 주변(교통·가성비), 프라티(바티칸 가까움). 돌길이 많아 캐리어 이동을 고려하세요.','Centro Storico sightseeing, Trastevere atmosphere and food, Termini transport and value, Prati near the Vatican. Cobblestones make rolling luggage slow.'],airport:['피우미치노공항(FCO) 또는 참피노공항(CIA)','Fiumicino (FCO) or Ciampino (CIA) Airport'],move:['FCO에서 레오나르도 익스프레스로 테르미니 약 32분. 시내는 도보+버스·메트로 조합이 좋습니다.','Leonardo Express to Termini in about 32 min; walk plus bus/metro in the city.']},
-'Barcelona':{ko:'바르셀로나',intro:['가우디 건축과 지중해 해변, 고딕지구 골목이 어우러진 카탈루냐의 수도입니다. 사그라다파밀리아 등 인기 명소는 예약이 필수입니다.','Catalonia’s capital blends Gaudi architecture, Mediterranean beaches and Gothic lanes. Book Sagrada Familia and other icons ahead.'],spots:[['사그라다파밀리아','Sagrada Familia'],['구엘공원','Park Guell'],['카사바트요·카사밀라(그라시아 거리)','Casa Batllo & Casa Mila on Passeig de Gracia'],['고딕지구·바르셀로나 대성당','Gothic Quarter & Barcelona Cathedral'],['람블라스 거리·보케리아 시장','La Rambla & La Boqueria Market'],['바르셀로네타 해변·몬주익','Barceloneta Beach & Montjuic']],foods:[['타파스·파에야','Tapas and paella'],['보케리아 시장 해산물·하몬','La Boqueria seafood and jamon'],['추로스·핫초콜릿','Churros with hot chocolate'],['엘보른 지구 카페·베르무트 바','El Born cafes and vermouth bars']],stay:['에이샴플레(가우디·쇼핑), 고딕지구·엘보른(골목 분위기), 그라시아(로컬 카페), 바르셀로네타(해변). 소매치기 주의와 함께 숙소 보안 후기를 확인하세요.','Eixample for Gaudi and shopping, Gothic/El Born lanes, Gracia local cafes, Barceloneta beach. Check security reviews and watch for pickpockets.'],airport:['엘프라트공항(BCN)','El Prat Airport (BCN)'],move:['공항버스·메트로·기차로 시내 이동. 시내는 메트로+도보, T-모빌리타트 교통권이 경제적입니다.','Aerobus, metro or train into the city; metro plus walking with a T-mobilitat pass.']},
-'New York':{ko:'뉴욕',intro:['맨해튼 마천루와 브로드웨이, 세계적 박물관과 다문화 음식이 압축된 미국 최대 도시입니다. 권역별로 나눠 다니는 것이 핵심입니다.','America’s largest city packs Manhattan skylines, Broadway, world museums and global food. Plan district by district.'],spots:[['타임스스퀘어·브로드웨이','Times Square & Broadway'],['센트럴파크·메트로폴리탄 미술관','Central Park & the Met'],['자유의 여신상·엘리스섬 페리','Statue of Liberty & Ellis Island ferry'],['브루클린브리지·덤보','Brooklyn Bridge & DUMBO'],['엠파이어스테이트·서밋 전망대','Empire State & SUMMIT observatories'],['첼시마켓·하이라인','Chelsea Market & the High Line']],foods:[['뉴욕 베이글·피자 슬라이스','New York bagels and pizza slices'],['첼시마켓·타임아웃마켓 푸드홀','Chelsea Market and Time Out Market food halls'],['스테이크하우스·델리 파스트라미','Steakhouses and deli pastrami'],['차이나타운·리틀인디아 먹거리','Chinatown and Little India eats']],stay:['미드타운(관광·공연), 어퍼웨스트(센트럴파크·조용함), 로어맨해튼(금융·전망), 브루클린 윌리엄스버그(분위기·가성비). 세금·리조트피 포함 총액을 확인하세요.','Midtown sightseeing and theatre, Upper West Side parks, Lower Manhattan views, Williamsburg Brooklyn value. Check totals including taxes and resort fees.'],airport:['JFK·라과디아(LGA)·뉴어크(EWR) 공항','JFK, LaGuardia (LGA) or Newark (EWR) Airport'],move:['JFK는 에어트레인+지하철 또는 택시 정액, LGA는 버스+지하철. OMNY 컨택리스로 지하철을 타세요.','AirTrain plus subway or flat-fare taxi from JFK; bus plus subway from LGA. Tap OMNY contactless on the subway.']},
-'Los Angeles':{ko:'로스앤젤레스',intro:['할리우드와 해변 도시들, 미술관과 다문화 음식이 넓게 퍼진 미국 서부의 대도시입니다. 이동 거리가 길어 렌터카·권역 숙소가 중요합니다.','Hollywood, beach cities, museums and global food spread across a vast metro. A car and well-chosen base matter.'],spots:[['할리우드 명예의 거리·그리피스 천문대','Hollywood Walk of Fame & Griffith Observatory'],['산타모니카 피어·베니스 해변','Santa Monica Pier & Venice Beach'],['게티센터·LACMA','Getty Center & LACMA'],['다운타운·그랜드센트럴마켓','Downtown & Grand Central Market'],['유니버설 스튜디오 할리우드','Universal Studios Hollywood'],['말리부 해안 드라이브','Malibu coastal drive']],foods:[['타코 트럭·멕시칸 음식','Taco trucks and Mexican food'],['그랜드센트럴마켓 푸드홀','Grand Central Market food hall'],['코리아타운 바비큐·카페','Koreatown barbecue and cafes'],['인앤아웃 버거·브런치 카페','In-N-Out burgers and brunch cafes']],stay:['산타모니카·웨스트LA(해변·쾌적), 할리우드(관광), 다운타운(교통·경기장), 애너하임(디즈니랜드). 주차비와 이동 시간을 꼭 확인하세요.','Santa Monica/West LA beaches, Hollywood sightseeing, Downtown transport, Anaheim for Disneyland. Check parking fees and drive times.'],airport:['로스앤젤레스국제공항(LAX)','Los Angeles Airport (LAX)'],move:['렌터카가 기본이며, 공항에서 우버·리프트·셔틀 이용 시 지정 승차 구역을 확인하세요.','A rental car is standard; check designated pickup zones for Uber/Lyft and shuttles.']},
-'Sydney':{ko:'시드니',intro:['오페라하우스와 하버브리지, 본다이 해변과 페리 여행이 매력인 호주 최대 도시입니다. 항구를 중심으로 동선을 짜면 효율적입니다.','Australia’s largest city centers on the Opera House, Harbour Bridge, Bondi Beach and ferry rides. Plan around the harbour.'],spots:[['시드니 오페라하우스·서큘러키','Sydney Opera House & Circular Quay'],['하버브리지·더록스','Harbour Bridge & The Rocks'],['본다이 해변·해안 산책로','Bondi Beach & coastal walk'],['맨리 페리·맨리 해변','Manly ferry & beach'],['타롱가 동물원','Taronga Zoo'],['블루마운틴(근교)','Blue Mountains (day trip)']],foods:[['시드니 피시마켓 해산물','Sydney Fish Market seafood'],['플랫화이트 커피·브런치 카페','Flat white coffee and brunch cafes'],['서큘러키·더록스 펍 음식','Circular Quay and Rocks pub food'],['차이나타운·헤이마켓 아시아 음식','Chinatown and Haymarket Asian food']],stay:['서큘러키·CBD(관광 중심), 더록스(역사·전망), 서리힐스(카페·로컬), 본다이(해변). 페리·기차역 도보권이면 이동이 편합니다.','Circular Quay/CBD sightseeing, The Rocks history, Surry Hills cafes, Bondi beach. Stay near ferry or train stations.'],airport:['시드니공항(SYD)','Sydney Airport (SYD)'],move:['공항에서 기차로 서큘러키 약 20분, 또는 택시·우버. 오팔카드·컨택리스로 대중교통을 타세요.','Train to Circular Quay in about 20 min, or taxi/Uber. Tap Opal or contactless on transit.']}
-};
-const CITY_ALIASES={'서울':'Seoul','부산':'Busan','제주':'Jeju','제주도':'Jeju','도쿄':'Tokyo','오사카':'Osaka','후쿠오카':'Fukuoka','타이베이':'Taipei','대만':'Taipei','홍콩':'Hong Kong','상하이':'Shanghai','베이징':'Beijing','방콕':'Bangkok','다낭':'Da Nang','하노이':'Hanoi','닌빈':'Ninh Binh','하롱베이':'Ha Long Bay','하롱':'Ha Long Bay','호찌민':'Ho Chi Minh','호치민':'Ho Chi Minh','마닐라':'Manila','세부':'Cebu','쿠알라룸푸르':'Kuala Lumpur','싱가포르':'Singapore','자카르타':'Jakarta','발리':'Bali','마나도':'Manado','라부안 바조':'Labuan Bajo','라부안바조':'Labuan Bajo','코타키나발루':'Kota Kinabalu','코사무이':'Koh Samui','카오락':'Khao Lak','델리':'Delhi','두바이':'Dubai','이스탄불':'Istanbul','파리':'Paris','런던':'London','로마':'Rome','바르셀로나':'Barcelona','뉴욕':'New York','로스앤젤레스':'Los Angeles','엘에이':'Los Angeles','시드니':'Sydney'};
-function cityInfo(name){
- const raw=String(name||'').trim();
- const key=CITY_ALIASES[raw]||Object.keys(CITY_INFO).find(k=>k.toLowerCase()===raw.toLowerCase())||Object.keys(CITY_INFO).find(k=>k.toLowerCase().replace(/[^a-z]/g,'')===raw.toLowerCase().replace(/[^a-z]/g,''));
- if(key)return Object.assign({name:key},CITY_INFO[key]);
- const ko=lang==='ko';
- return {name:raw,ko:raw,
-  intro:[`${raw}은(는) 대표 명소와 현지 음식, 숙소 권역을 중심으로 동선을 짜면 알차게 둘러볼 수 있는 여행지입니다. 도착 전에 대표 명소의 운영시간과 예약 필요 여부를 확인하세요.`,`${raw} rewards a plan built around its landmark sights, local food and a well-chosen hotel district. Check opening hours and reservation needs before you arrive.`],
-  spots:[[`${raw} 대표 명소`,`${raw} landmark sights`],[`${raw} 구시가지·중심 거리`,`${raw} old town & main streets`],[`${raw} 전망 명소`,`${raw} viewpoints`],[`${raw} 시장·쇼핑 거리`,`${raw} markets & shopping streets`],[`${raw} 공원·강변·해변`,`${raw} parks, riverside or beach`],[`${raw} 근교 당일치기 명소`,`${raw} nearby day-trip sights`]],
-  foods:[[`${raw} 대표 현지 음식`,`${raw} signature local dishes`],[`${raw} 시장 길거리 음식`,`${raw} market street food`],[`${raw} 인기 카페·디저트`,`${raw} popular cafes & desserts`],[`${raw} 야시장·밤 먹거리`,`${raw} night-market eats`]],
-  stay:[`${raw} 중심가·대중교통 거점 근처 숙소가 이동에 유리합니다. 후기에서 소음, 청결, 체크인 방식, 주차 여부를 확인하고 고르세요.`,`Stay near ${raw}’s center and transit hub. Check reviews for noise, cleanliness, check-in method and parking before booking.`],
-  airport:[`${raw} 공항 또는 인근 관문 공항`,`${raw} airport or nearest gateway airport`],
-  move:[`공항에서 숙소까지는 공식 택시·공항버스·철도 중 도착 시간과 짐 양에 맞는 수단을 고르세요.`,`Choose official taxi, airport bus or rail to your hotel based on arrival time and luggage.`]};
-}
-function L(k){
- const D={
- ko:{intro:'여행지 소개',route:'이동경로',food:'맛집 소개',stay:'숙박시설 소개',morning:'오전',afternoon:'오후',evening:'저녁',spots:'오늘의 핵심 명소',lunch:'점심 추천',dinner:'저녁 추천',stayArea:'추천 숙박 지역·숙소 유형',stayTip:'고르는 팁',checkin:'숙소 체크인 후 가볍게 주변 산책',checkout:'숙소 체크아웃·짐 보관',airportGo:'공항으로 이동',home:'귀국·집으로 이동',rest:'숙소 휴식·자유시간',moveCity:'도시 간 이동',depart:'출발',arrive:'도착',hotel:'숙소',tip:'여행 팁',lastNight:'마지막 밤 — 다음 날 출발 시간을 확인하고 짐을 미리 정리하세요.',noStay:'오늘은 귀국일이라 숙박이 없습니다. 체크아웃 후 짐 보관 서비스를 이용하세요.',overview:'여행 개요',routeAll:'전체 이동경로'},
- en:{intro:'Destination guide',route:'Route',food:'Food guide',stay:'Where to stay',morning:'Morning',afternoon:'Afternoon',evening:'Evening',spots:'Today’s highlights',lunch:'Lunch pick',dinner:'Dinner pick',stayArea:'Recommended areas & hotel types',stayTip:'Choosing tips',checkin:'Check in, then a light neighborhood walk',checkout:'Check out / store luggage',airportGo:'Head to the airport',home:'Fly home',rest:'Rest at the hotel / free time',moveCity:'Intercity transfer',depart:'Depart',arrive:'Arrive',hotel:'Hotel',tip:'Travel tip',lastNight:'Last night — confirm tomorrow’s departure time and pack ahead.',noStay:'Departure day: no overnight stay. Use luggage storage after checkout.',overview:'Trip overview',routeAll:'Full route'}};
- return (D[lang]||D.en)[k]||D.en[k]||k;
-}
-function pick(pair){return pair[lang==='ko'?0:1]||pair[0]}
-function rotate(arr,start,count){const out=[];for(let j=0;j<Math.min(count,arr.length);j++)out.push(arr[(start+j)%arr.length]);return out}
-function timeMin(v,fallback){const m=String(v||'').match(/^(\d{1,2}):(\d{2})$/);return m?Number(m[1])*60+Number(m[2]):fallback}
-function fmtTime(min){min=((Math.round(min)%1440)+1440)%1440;return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0')}
-function airportTransferMins(inf){
- const n=(inf&&inf.name)||'';
- if(n==='Hanoi')return 60;
- if(n==='Ninh Binh')return 150;
- if(n==='Ha Long Bay')return 210;
- return 75;
-}
-function transferInfo(prevInf,nextInf){
- const a=prevInf&&prevInf.name,b=nextInf&&nextInf.name,ko=lang==='ko';
- const key=a+'>'+b;
- const known={
-  'Hanoi>Ninh Binh':ko?{time:'08:00 출발 → 09:45~10:00 도착',text:'하노이 구시가지 숙소에서 리무진 버스 또는 전용 차량으로 약 90km 이동합니다. 소요시간은 약 1시간 30분~2시간이며, 짱안·땀꼭 숙소 문전까지 가는 차량을 예약하면 짐 이동이 편합니다. 도착 후 짐을 맡기고 짱안 보트투어부터 시작하세요.'}:{time:'Depart 08:00 → arrive 09:45–10:00',text:'Limousine bus or private car about 90 km from Hanoi Old Quarter, 1.5–2 hours. Book door-to-door to your Trang An/Tam Coc stay, drop bags, then start the Trang An boat tour.'},
-  'Ninh Binh>Ha Long Bay':ko?{time:'07:30 출발 → 11:30~12:00 투안차우 항구 도착',text:'닌빈에서 하이퐁 고속도로를 이용해 하롱베이 투안차우 항구까지 약 3시간 30분~4시간 30분 이동합니다. 크루즈 체크인이 보통 11:30~12:00라 아침 일찍 출발하고, 조식 도시락과 휴게소 정차를 미리 확인하세요.'}:{time:'Depart 07:30 → arrive Tuan Chau Port 11:30–12:00',text:'About 3.5–4.5 hours via the Hai Phong expressway to Tuan Chau Port. Cruise check-in is usually 11:30–12:00, so leave early and confirm breakfast box and rest stops.'},
-  'Ha Long Bay>Hanoi':ko?{time:'10:30~11:30 하선 → 14:30~15:30 하노이 구시가지 도착',text:'크루즈 브런치 후 하선해 리무진 버스로 고속도로를 달려 하노이로 돌아옵니다. 소요시간은 약 2시간 30분~3시간입니다. 하노이 숙소 체크인 후 마사지와 가벼운 미식 일정으로 회복하세요.'}:{time:'Disembark 10:30–11:30 → arrive Hanoi Old Quarter 14:30–15:30',text:'After cruise brunch, return by expressway limousine in about 2.5–3 hours. Check in in Hanoi, then recover with a massage and light food plans.'},
-  'Hanoi>Ha Long Bay':ko?{time:'08:00 출발 → 11:30~12:00 투안차우 항구 도착',text:'하노이 구시가지에서 고속도로 리무진으로 약 2시간 30분~3시간 이동합니다. 크루즈 체크인 시간에 맞춰 08:00 전후 출발이 적당합니다.'}:{time:'Depart 08:00 → arrive Tuan Chau Port 11:30–12:00',text:'Expressway limousine from Hanoi Old Quarter takes about 2.5–3 hours. Leave around 08:00 for cruise check-in.'},
-  'Ha Long Bay>Ninh Binh':ko?{time:'10:30~11:30 하선 → 15:00~16:00 닌빈 도착',text:'크루즈 하선 후 전용 차량으로 닌빈까지 약 3시간 30분~4시간 30분 이동합니다. 도착일에는 무리한 명소 일정보다 숙소 휴식과 저녁 식사를 권합니다.'}:{time:'Disembark 10:30–11:30 → arrive Ninh Binh 15:00–16:00',text:'Private transfer after disembarking takes about 3.5–4.5 hours. Keep arrival day light with rest and dinner.'}
- };
- if(known[key])return known[key];
- return ko?{time:'09:00 출발 → 늦은 오전~점심 도착',text:`${prevInf.ko||a} 숙소에서 체크아웃 후 기차·버스·전용 차량·국내선 중 거리와 짐 양에 맞는 수단으로 ${nextInf.ko||b} 숙소까지 이동합니다. 출발 전날 픽업 장소와 소요시간을 확인하세요.`}
- :{time:'Depart 09:00 → arrive late morning/lunch',text:`Check out in ${a} and transfer to ${b} by train, bus, private car or domestic flight depending on distance and luggage. Confirm pickup point and duration the day before.`};
-}
-function purposeGuideLines(inf,foods,spots,ctx){
- const ko=lang==='ko',out=[];
- if(hasPurpose('healing'))out.push(ko?'힐링: 오전 일정을 늦게 시작하고 오후에 숙소·카페 휴식 또는 마사지 시간을 비워 두었습니다.':'Healing: later starts, with afternoon hotel/cafe rest or massage time protected.');
- if(hasPurpose('relaxation'))out.push(ko?'휴양: 명소를 몰아넣지 않고 숙소 시설과 전망 좋은 카페에서 쉬는 시간을 확보했습니다.':'Relaxation: fewer packed sights, more time for hotel facilities and scenic cafes.');
- if(hasPurpose('food'))out.push(ko?`미식: 아침 현지식, 점심 ${foods[0]}, 오후 카페·간식, 저녁 ${foods[1]||foods[0]}까지 맛집 비중을 높였습니다.`:`Food: local breakfast, lunch (${foods[0]}), cafe/snack break and dinner (${foods[1]||foods[0]}) are weighted heavily.`);
- if(hasPurpose('activity'))out.push(ko?`액티비티: ${spots[0]} 중심 체험·투어를 넣고, 날씨와 예약 마감 시간을 전날 확인하도록 했습니다.`:`Activities: an experience/tour around ${spots[0]} is included; check weather and booking cutoffs the day before.`);
- if(hasPurpose('sightseeing'))out.push(ko?`관광: 핵심 명소 ${spots.join(' · ')}를 권역별로 묶어 이동을 줄였습니다.`:`Sightseeing: highlights ${spots.join(' · ')} are grouped by area to reduce transfers.`);
- if(hasPurpose('shopping'))out.push(ko?'쇼핑: 시장·쇼핑 거리와 기념품 구매 시간을 저녁 전에 배치했습니다.':'Shopping: markets, shopping streets and souvenir time are placed before evening.');
- if(hasPurpose('nature'))out.push(ko?'자연·풍경: 일출·일몰 전망과 공원·강변·해변 산책 시간을 우선했습니다.':'Nature: sunrise/sunset viewpoints and park, riverside or beach walks are prioritized.');
- if(hasPurpose('parents'))out.push(ko?'효도: 계단과 긴 도보를 줄이고, 엘리베이터 숙소·차량 이동·이른 저녁을 기준으로 잡았습니다.':'Parents: fewer stairs and long walks, elevator hotels, car transfers and earlier dinners.');
- if(hasPurpose('family'))out.push(ko?'가족: 아이·어른 모두 쉬기 쉬운 숙소 권역과 중간 휴식, 이른 저녁을 반영했습니다.':'Family: a convenient hotel area, mid-day breaks and earlier dinners for all ages.');
- if(hasPurpose('business'))out.push(ko?'비즈니스: 공항·업무 지구 접근성, 빠른 Wi-Fi, 조용한 객실과 늦은 체크아웃 가능 여부를 우선 확인하세요.':'Business: prioritize airport/business-district access, fast Wi-Fi, quiet rooms and late checkout.');
- if(ctx&&ctx.special)out.push(ctx.special);
- if(!out.length)out.push(ko?'기본 관광 중심으로 핵심 명소와 현지 음식을 균형 있게 배치했습니다.':'A balanced standard plan of highlights and local food.');
- return out;
-}
-function itineraryHtml(){
- normalizeState();
- if(!state.flightConfirmed){
-  const outFromLbl=airportLabel(state.fromAirport,state.fromAirportCustom);
-  const outToLbl=airportLabel(effectiveCode(state.outDestAirport,state.outDestAirportCustom,destAirportOptions(state.dests[0]||'Tokyo')[0][0]),state.outDestAirportCustom);
-  const inFromLbl=airportLabel(effectiveCode(state.inFromAirport,state.inFromAirportCustom,destAirportOptions(state.dests[state.dests.length-1]||'Tokyo')[0][0]),state.inFromAirportCustom);
-  const inToLbl=airportLabel(state.inDestAirport,state.inDestAirportCustom);
-  return `<div class="card"><h2>${F('confirmFirst')}</h2><div class="notice">${F('confirmFirstText')}</div><p class="muted">${F('outboundFlight')} ${esc(outFromLbl)} ${esc(state.outDepTime)} → ${esc(outToLbl)} ${esc(state.outArrTime)} (${esc(airlineName(state.outAir))}) · ${F('inboundFlight')} ${esc(inFromLbl)} ${esc(state.inDepTime)} → ${esc(inToLbl)} ${esc(state.inArrTime)} (${esc(airlineName(state.inAir))})</p></div>`;
- }
- const days=state.nights+1;
- const dests=state.dests.length?state.dests:['Tokyo'];
- const infos=dests.map(cityInfo);
- const disp=infos.map((inf,i)=>lang==='ko'?inf.ko:dests[i]);
- const names=infos.map(inf=>inf.name);
- const isVietnamRoute=names.join('>')==='Hanoi>Ninh Binh>Ha Long Bay';
- let dayDest=[];
- if(isVietnamRoute&&days>=4){
-  const seq=[0,1,2];while(seq.length<days)seq.push(0);
-  const counts={};seq.forEach(di=>counts[di]=(counts[di]||0)+1);
-  const seen={};dayDest=seq.map(di=>{const dayInCity=seen[di]||0;seen[di]=dayInCity+1;return{di,dayInCity,cityDays:counts[di]}});
- }else{
-  const seg=dests.map(()=>1);let extra=days-dests.length;
-  if(extra>0){let i=0;while(extra>0){seg[i%dests.length]++;extra--;i++}}
-  else if(extra<0){seg.fill(0);for(let i=0;i<days;i++)seg[i]=1}
-  seg.forEach((n,di)=>{for(let j=0;j<n;j++)dayDest.push({di,dayInCity:j,cityDays:n})});
- }
- const ko=lang==='ko';
- const outDep=timeMin(state.outDepTime,540),outArr=timeMin(state.outArrTime,750);
- const inDep=timeMin(state.inDepTime,1380),inArr=timeMin(state.inArrTime,330);
- const outFromLbl=airportLabel(state.fromAirport,state.fromAirportCustom);
- const outToLbl=airportLabel(effectiveCode(state.outDestAirport,state.outDestAirportCustom,destAirportOptions(dests[0])[0][0]),state.outDestAirportCustom);
- const inFromLbl=airportLabel(effectiveCode(state.inFromAirport,state.inFromAirportCustom,destAirportOptions(dests[dests.length-1])[0][0]),state.inFromAirportCustom);
- const inToLbl=airportLabel(state.inDestAirport,state.inDestAirportCustom);
- let html=`<div class="card"><h2>${t('itinerary')}</h2><p class="muted">${esc(outFromLbl)} → ${disp.map(esc).join(' → ')} · ${state.date} · ${state.nights} ${t('nights')} · ${state.people} ${t('people')} · ${esc(purposeLabels())}</p>`;
- html+=`<div class="overview"><h3>🗺 ${L('overview')}</h3><p class="route-line"><b>${L('routeAll')}:</b> ${esc(outFromLbl)} ✈ ${disp.map(esc).join(' → ')} ✈ ${esc(inToLbl)}</p>`;
- html+=`<p><b>✈ ${F('flightSummary')}:</b> ${F('outboundFlight')} ${fmtTime(outDep)} ${esc(outFromLbl)} → ${fmtTime(outArr)} ${esc(outToLbl)} (${esc(airlineName(state.outAir))}) · ${F('inboundFlight')} ${fmtTime(inDep)} ${esc(inFromLbl)} → ${fmtTime(inArr)} ${esc(inToLbl)} (${esc(airlineName(state.inAir))})${inArr<inDep?' · '+F('nextDay'):''}</p>`;
- html+=`<p><b>🎯 ${F('purposeReflect')}:</b> ${esc(purposeLabels())}</p>`;
-  if(state.stayTypes.length)html+=`<p><b>🏨 ${ko?'선택한 숙소 유형':'Selected accommodation'}:</b> ${esc(stayLabels())} — ${ko?'아래 숙박시설 소개와 예약 숙소 비교를 선택한 유형 위주로 구성했습니다.':'Stay guidance and booking comparisons below focus on these types.'}</p>`;
- if(isVietnamRoute)html+=`<p>${ko?'하노이 1박 → 닌빈 1박 → 하롱베이 크루즈 1박 → 하노이 1박 동선으로, 도시 간 차량 이동 시간과 크루즈 체크인·하선 시간을 기준으로 짰습니다. 닌빈에서 하롱베이까지는 이동이 길어 아침 일찍 출발하는 것이 핵심입니다.':'Route: 1 night Hanoi → 1 night Ninh Binh → 1 night Ha Long Bay cruise → 1 night Hanoi, timed around road transfers and cruise check-in/disembarkation. The Ninh Binh to Ha Long leg is long, so an early start is essential.'}</p>`;
- infos.forEach((inf,i)=>{html+=`<p><b>${esc(disp[i])}</b> — ${esc(pick(inf.intro))}</p>`});
- html+=`</div>`;
- for(let i=0;i<days;i++){
-   const {di,dayInCity,cityDays}=dayDest[i]||{di:dests.length-1,dayInCity:0,cityDays:1};
-   const inf=infos[di],dest=disp[di];
-   const d=new Date(state.date+'T12:00:00');d.setDate(d.getDate()+i);
-   const isFirst=i===0,isLast=i===days-1;
-   const prevDi=i>0?dayDest[i-1].di:di,nextDi=i<days-1?dayDest[i+1].di:di;
-   const isCityArrival=!isFirst&&prevDi!==di;
-   const isCityLast=!isLast&&nextDi!==di;
-   const spots=rotate(inf.spots,dayInCity*2,3).map(f=>esc(pick(f)));
-   const foods=rotate(inf.foods,dayInCity,2).map(f=>esc(pick(f)));
-   const transfer=isCityArrival?transferInfo(infos[prevDi],inf):null;
-   const nextTransfer=isCityLast?transferInfo(inf,infos[nextDi]):null;
-   let route=[],plan=[],special='';
-   if(isVietnamRoute){
-     if(i===1)special=ko?'닌빈에서는 짱안 보트투어 2~3시간, 항무아 전망대 일몰, 염소고기·꼼짜이 저녁을 핵심으로 잡았습니다.':'In Ninh Binh: 2–3 hour Trang An boat tour, Hang Mua sunset, and goat meat/com chay dinner.';
-     if(i===2)special=ko?'하롱베이 크루즈 1박: 점심 후 승솟 동굴·티톱섬 또는 카약, 선상 석양과 오징어 낚시, 다음 날 일출 타이치를 즐깁니다.':'Ha Long overnight cruise: lunch, Sung Sot Cave/Ti Top or kayaking, sunset on deck, squid fishing and sunrise tai chi.';
-     if(i===3)special=ko?'크루즈 하선 후 하노이로 돌아와 마사지, 에그커피, 구시가지 미식으로 회복하는 날입니다.':'After disembarking, return to Hanoi for massage, egg coffee and Old Quarter food recovery.';
-   }
-   if(isFirst){
-     const exit=outArr+60,hotelAt=exit+airportTransferMins(inf);
-     const checkNote=hotelAt<14*60?F('earlyCheckin'):(hotelAt>=21*60?F('lateCheckin'):(ko?'일반 체크인 시간대에 도착합니다.':'Arrival fits standard check-in hours.'));
-     route=[`${fmtTime(outDep)} ${esc(outFromLbl)} ${L('depart')} (${esc(airlineName(state.outAir))})`,
-       `${fmtTime(outArr)} ${esc(outToLbl)} ${L('arrive')}`,
-       `${fmtTime(exit)} ${F('airportExit')}`,
-       `${esc(pick(inf.move))}`,
-       `${fmtTime(hotelAt)} ${F('hotelArrive')} — ${checkNote}`,
-       hotelAt<=19*60?spots[0]:L('rest')];
-     plan=[[fmtTime(outDep),`${F('outboundFlight')}: ${esc(outFromLbl)} → ${esc(outToLbl)} · ${esc(airlineName(state.outAir))}`],
-       [fmtTime(outArr),`${esc(outToLbl)} ${L('arrive')} · ${F('airportExit')} ${fmtTime(exit)}`],
-       [fmtTime(hotelAt),`${F('hotelArrive')} · ${checkNote}`],
-       [L('evening'),hotelAt<=19*60?`${spots[0]} · ${L('dinner')}: ${foods[0]}`:`${L('dinner')}: ${foods[0]} · ${L('rest')}`]];
-   }else if(isLast){
-     const airportBy=inDep-180;
-     const leave=airportBy-airportTransferMins(inf)-30;
-     const sightUntil=leave-60;
-     route=[`${L('checkout')} · ${ko?'짐 보관 또는 프런트 맡기기':'store luggage at front desk'}`,
-       `${spots[0]} (${ko?'늦어도':'until'} ${fmtTime(sightUntil)})`,
-       `${fmtTime(leave)} ${F('leaveHotel')} — ${esc(pick(inf.move))}`,
-       `${fmtTime(airportBy)} ${F('airportBy')} · ${esc(inFromLbl)}`,
-       `${fmtTime(inDep)} ${F('inboundFlight')} ${esc(inFromLbl)} ${L('depart')} (${esc(airlineName(state.inAir))})`,
-       `${fmtTime(inArr)} ${esc(inToLbl)} ${L('arrive')}${inArr<inDep?' · '+F('nextDay'):''}`];
-     plan=[[L('morning'),`${L('checkout')} · ${spots[0]} · ${ko?'마지막 기념품·카페':'last souvenirs/cafe'}`],
-       [fmtTime(leave),`${F('leaveHotel')} (${ko?'항공 출발 3시간 전 공항 도착 기준 역산':'back-timed for airport arrival 3 hours before departure'})`],
-       [fmtTime(airportBy),`${F('airportBy')} · ${esc(inFromLbl)}`],
-       [fmtTime(inDep),`${F('inboundFlight')}: ${esc(inFromLbl)} → ${esc(inToLbl)} · ${esc(airlineName(state.inAir))} · ${fmtTime(inArr)} ${L('arrive')}`]];
-   }else if(isCityArrival){
-     route=[`${esc(disp[prevDi])} ${L('checkout')}`,
-       `${F('transfer')}: ${esc(disp[prevDi])} → ${esc(dest)} · ${esc(transfer.time)}`,
-       esc(transfer.text),
-       `${L('hotel')} ${L('checkin')}`,
-       spots[0],spots[1]||L('rest')];
-     plan=[[ko?'이동':'Transfer',`${esc(disp[prevDi])} → ${esc(dest)} · ${esc(transfer.time)}`],
-       [L('afternoon'),`${L('checkin')} · ${spots[0]}`],
-       [L('evening'),`${spots[1]||spots[0]} · ${L('dinner')}: ${foods[0]}`]];
-     if(inf.name==='Ha Long Bay')plan=[[ko?'이동':'Transfer',esc(transfer.time)],[ko?'점심':'Lunch',ko?'크루즈 승선·선실 체크인·해산물 점심':'Board cruise, cabin check-in, seafood lunch'],[L('afternoon'),spots[1]||spots[0]],[L('evening'),ko?'선상 석양·저녁·오징어 낚시':'Sunset on deck, dinner, squid fishing']];
-   }else{
-     route=[`${L('hotel')} (${L('stayArea').split('·')[0].trim()})`,spots[0],`${L('lunch')}: ${foods[0]}`,spots[1]||spots[0],spots[2]||L('rest'),`${L('dinner')}: ${foods[1]||foods[0]}`,L('hotel')];
-     plan=[[L('morning'),hasPurpose('healing')||hasPurpose('relaxation')?`${ko?'늦은 아침 식사 후':'Late breakfast, then'} ${spots[0]}`:spots[0]],
-       [L('afternoon'),`${spots[1]||spots[0]} · ${L('lunch')}: ${foods[0]}${hasPurpose('healing')||hasPurpose('relaxation')?' · '+L('rest'):''}`],
-       [L('evening'),`${spots[2]||L('rest')} · ${L('dinner')}: ${foods[1]||foods[0]}`]];
-   }
-   if(hasPurpose('food')&&!isFirst&&!isLast)plan.splice(1,0,[ko?'간식·카페':'Snack/cafe',rotate(inf.foods,dayInCity+2,1).map(f=>esc(pick(f)))[0]]);
-   if(hasPurpose('activity')&&!isFirst&&!isLast)plan.push([ko?'체험':'Experience',ko?`${spots[0]} 연계 투어·체험 예약 확인`:`Book/confirm an experience linked to ${spots[0]}`]);
-   const purposeLines=purposeGuideLines(inf,foods,spots,{special});
-   let stayText=isLast?L('noStay'):pick(inf.stay);
-   if(!isLast&&state.stayTypes.length)stayText=state.stayTypes.map(k=>stayGuideLine(k,dest)).join(' ')+' '+(ko?'추천 지역: ':'Recommended areas: ')+stayText;
-   if(inf.name==='Ha Long Bay'&&!isLast)stayText=(ko?'크루즈 선실 1박 — ':'Overnight cruise cabin — ')+stayText;
-   if(i===days-2&&!isLast)stayText+=' '+L('lastNight');
-   if(nextTransfer)stayText+=` ${ko?'다음 날 이동':'Next transfer'}: ${esc(nextTransfer.time)}. ${esc(nextTransfer.text)}`;
-   const foodExtra=hasPurpose('food')
-     ?`<p><b>${ko?'아침·간식':'Breakfast/snacks'}:</b> ${rotate(inf.foods,dayInCity+2,2).map(f=>esc(pick(f))).join(' · ')}</p><p class="muted small">${ko?'인기 맛집은 예약·대기 시간을 확인하고, 길거리 음식은 회전율이 높은 가게를 고르세요.':'Check reservations/queues for popular spots; choose busy street-food stalls with high turnover.'}</p>`
-     :`<p class="muted small">${rotate(inf.foods,dayInCity+2,2).map(f=>esc(pick(f))).join(' · ')}</p>`;
-   html+=`<article class="card day"><h3>${lang==='ko'?(i+1)+'일차':t('day')+' '+(i+1)} · ${d.toISOString().slice(0,10)} · ${esc(dest)}${cityDays>1?` <span class="muted small">(${dayInCity+1}/${cityDays})</span>`:''}</h3>
-   <div class="day-plan">${plan.map(([when,what])=>`<div class="plan-row"><span class="plan-when">${when}</span><span>${what}</span></div>`).join('')}</div>
-   <div class="day-grid">
-    <section class="day-box"><h4>📍 ${L('intro')} · ${esc(dest)}</h4><p>${esc(pick(inf.intro))}</p><p><b>${L('spots')}:</b> ${spots.join(' · ')}</p></section>
-    <section class="day-box"><h4>🧭 ${L('route')}</h4><ol class="route-list">${route.map(r=>`<li>${r}</li>`).join('')}</ol></section>
-    <section class="day-box"><h4>🍽 ${L('food')}</h4><p><b>${L('lunch')}:</b> ${foods[0]}</p><p><b>${L('dinner')}:</b> ${foods[1]||foods[0]}</p>${foodExtra}</section>
-    <section class="day-box"><h4>🏨 ${L('stay')}</h4><p><b>${L('stayArea')}:</b> ${esc(stayText)}</p></section>
-    <section class="day-box"><h4>🎯 ${F('purposeBox')}</h4><ul class="route-list">${purposeLines.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>
-   </div></article>`;
- }
- const est=state.budget||state.people*state.nights*180000;
- html+=`<p><b>${t('estimate')} ${t('total')}: ${money(est)}</b> · ${t('perPerson')}: ${money(est/state.people)}</p><div class="notice">${F('planFirst')}</div></div>`;
- html+=bookingHtml();return html;
-}
-function cat(k){
- const C={
- ko:{flight:'✈ 항공권',hotel:'🏨 숙소',tour:'🎫 투어·입장권',car:'🚗 렌트카·공항 이동',esim:'📱 eSIM·유심',food:'🍽 음식점·맛집',gear:'🧳 여행 준비물',lowest:'최저가 예상',book:'클릭해서 예약',priceNote:'표시 가격은 예상 비교가이며, 실제 가격은 예약 페이지에서 확인하세요.'},
- en:{flight:'✈ Flights',hotel:'🏨 Hotels',tour:'🎫 Tours & Tickets',car:'🚗 Rental car & Transfers',esim:'📱 eSIM',food:'🍽 Restaurants',gear:'🧳 Travel gear',lowest:'Lowest estimate',book:'Tap to book',priceNote:'Prices shown are estimates. Check the booking page for the actual price.'},
- ja:{flight:'✈ 航空券',hotel:'🏨 宿泊',tour:'🎫 ツアー・チケット',car:'🚗 レンタカー・送迎',esim:'📱 eSIM',food:'🍽 レストラン',gear:'🧳 旅行用品',lowest:'最安値予想',book:'タップして予約',priceNote:'表示価格は目安です。実際の価格は予約ページでご確認ください。'},
- 'zh-CN':{flight:'✈ 机票',hotel:'🏨 酒店',tour:'🎫 行程与门票',car:'🚗 租车与接送',esim:'📱 eSIM',food:'🍽 餐厅',gear:'🧳 旅行用品',lowest:'预计最低价',book:'点击预订',priceNote:'显示价格为估算，请在预订页面确认实际价格。'},
- 'zh-TW':{flight:'✈ 機票',hotel:'🏨 飯店',tour:'🎫 行程與門票',car:'🚗 租車與接送',esim:'📱 eSIM',food:'🍽 餐廳',gear:'🧳 旅遊用品',lowest:'預估最低價',book:'點選預訂',priceNote:'顯示價格為估算，請在預訂頁面確認實際價格。'}
- };
- return (C[lang]||C.en)[k]||C.en[k];
-}
-function bookingHtml(){
- const infos=state.dests.map(cityInfo);
- const destNames=infos.map(inf=>inf.name);
- const dest=destNames[0],q=encodeURIComponent(dest),date=state.date;
- const routeLabel=state.dests.join(' → ');
- const tripHost=lang==='ko'?'https://kr.trip.com':'https://www.trip.com';
- const tripQ=`Allianceid=11823883&SID=339054304&trip_sub3=D22593034`;
- const klookLang={ko:'ko',ja:'ja','zh-CN':'zh-CN','zh-TW':'zh-TW',th:'th',vi:'vi',id:'id',ms:'ms',fil:'en',es:'es',fr:'fr',de:'de',it:'it',pt:'pt',nl:'nl',ru:'ru',ar:'ar',hi:'en',tr:'tr',en:'en'}[lang]||'en';
- const klook=(query)=>`https://affiliate.klook.com/redirect?aid=149854&aff_adid=1702548&k_site=${encodeURIComponent(`https://www.klook.com/${klookLang}/search/result/?query=${encodeURIComponent(query)}`)}`;
- const mrt=(query)=>`https://www.myrealtrip.com/offers?query=${encodeURIComponent(query)}`;
- const base=(state.budget||state.people*state.nights*180000);
- const hotelCats=()=>{
-  normalizeState();
-  if(!state.stayTypes.length)return [[cat('hotel'),[
-   ['Trip.com',base*0.30,`${tripHost}/hotels/list?${tripQ}&cityName=${q}&checkin=${date}&adult=${state.people}`,true],
-   ['Agoda',base*0.28,'https://lpweb.kr/click.php?m=agoda&a=A100712856&l=0000',true],
-   ['Booking.com',base*0.32,`https://www.booking.com/searchresults.html?ss=${q}&checkin=${date}&group_adults=${state.people}`,false],
-   ...destNames.slice(1).map((d,i)=>['Trip.com · '+d,base*0.16/(i+1),`${tripHost}/hotels/list?${tripQ}&cityName=${encodeURIComponent(d)}&checkin=${date}&adult=${state.people}`,true])
-  ]]];
-  const factor={hotel:0.30,resort:0.36,poolVilla:0.42,ryokan:0.34,guesthouse:0.16,apartment:0.22,cruise:0.38,other:0.24};
-  return state.stayTypes.map(k=>{
-   const term=staySearchTerm(k),label=stayLabel(k),f=factor[k]||0.28;
-   const tripUrl=d=>`${tripHost}/hotels/list?${tripQ}&cityName=${encodeURIComponent(d)}&keyword=${encodeURIComponent(d+' '+term)}&checkin=${date}&adult=${state.people}`;
-   return [cat('hotel')+' · '+label,[
-    ['Trip.com · '+label,base*f,tripUrl(dest),true],
-    ['Agoda · '+label,base*f*0.93,'https://lpweb.kr/click.php?m=agoda&a=A100712856&l=0000',true],
-    ['Booking.com · '+label,base*f*1.07,`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(dest+' '+term)}&checkin=${date}&group_adults=${state.people}`,false],
-    ...destNames.slice(1).map((d,i)=>['Trip.com · '+d+' '+label,base*f*0.55/(i+1),tripUrl(d),true])
-   ]];
-  });
- };
- const cats=[
-  [cat('flight'),[
-   ['Trip.com',base*0.34,`${tripHost}/flights/?${tripQ}&dcity=${encodeURIComponent(effectiveCode(state.fromAirport,state.fromAirportCustom,'PUS'))}&acity=${encodeURIComponent(effectiveCode(state.outDestAirport,state.outDestAirportCustom,destAirportOptions(state.dests[0])[0][0]))}&ddate=${date}&adult=${state.people}`,true],
-   ['Skyscanner',base*0.36,`https://www.skyscanner.net/transport/flights/${encodeURIComponent(effectiveCode(state.fromAirport,state.fromAirportCustom,'PUS'))}/${encodeURIComponent(effectiveCode(state.outDestAirport,state.outDestAirportCustom,destAirportOptions(state.dests[0])[0][0]))}/${date.replaceAll('-','')}/?adults=${state.people}`,false],
-   ...(lang==='ko'?[['MyRealTrip',base*0.37,mrt(dest+' 항공권'),false]]:[])
-  ]],
-  ...hotelCats(),
-  [cat('tour'),[
-   ...destNames.map((d,i)=>['Klook · '+d,base*0.08/(i+1),klook(d+' tour tickets'),true]),
-   ...(lang==='ko'?destNames.map((d,i)=>['MyRealTrip · '+d,base*0.09/(i+1),mrt(d+' 투어'),false]):[])
-  ]],
-  [cat('car'),[
-   ['Klook · Airport transfer',base*0.04,klook(dest+' airport transfer'),true],
-   ...destNames.slice(0,-1).map((d,i)=>['Klook · '+d+' → '+destNames[i+1],base*0.05,klook(d+' to '+destNames[i+1]+' transfer'),true]),
-   ['Klook · Rental car',base*0.06,klook(dest+' rental car'),true]
-  ]],
-  [cat('esim'),[
-   ['USIMSA',25000*state.people,'https://lpweb.kr/click.php?m=usimsa&a=A100712856&l=0000',true],
-   ['Klook eSIM',27000*state.people,klook(dest+' eSIM'),true]
-  ]],
-  [cat('food'),[
-   ...destNames.map((d,i)=>['Klook · '+d,base*(hasPurpose('food')?0.07:0.05)/(i+1),klook(d+' food tour restaurant'),true]),
-   ...(lang==='ko'&&hasPurpose('food')?[['MyRealTrip · Food tour',base*0.08,mrt(dest+' 맛집 투어'),false]]:[])
-  ]]
- ];
- if(destNames.includes('Ha Long Bay')){
-   cats.splice(3,0,[lang==='ko'?'🚢 하롱베이 크루즈 1박':'🚢 Ha Long Bay overnight cruise',[
-     ['Klook · Ha Long Bay cruise',base*0.18,klook('Ha Long Bay overnight cruise'),true],
-     ...(lang==='ko'?[['MyRealTrip · 하롱베이 크루즈',base*0.20,mrt('하롱베이 크루즈 1박'),false]]:[]),
-     ['Trip.com · Ha Long Bay',base*0.19,`${tripHost}/hotels/list?${tripQ}&cityName=${encodeURIComponent('Ha Long Bay')}&checkin=${date}&adult=${state.people}`,true]
-   ]]);
- }
- if(destNames.includes('Ninh Binh')){
-   cats.splice(3,0,[lang==='ko'?'🛶 닌빈 짱안·항무아 투어':'🛶 Ninh Binh Trang An & Hang Mua tour',[
-     ['Klook · Ninh Binh tour',base*0.06,klook('Ninh Binh Trang An Hang Mua tour'),true],
-     ...(lang==='ko'?[['MyRealTrip · 닌빈 투어',base*0.07,mrt('닌빈 짱안 항무아 투어'),false]]:[])
-   ]]);
- }
- if(hasPurpose('activity'))cats.push([lang==='ko'?'🎢 액티비티·체험':'🎢 Activities & experiences',destNames.map((d,i)=>['Klook · '+d,base*0.07/(i+1),klook(d+' activity experience'),true])]);
- if(hasPurpose('healing')||hasPurpose('relaxation'))cats.push([lang==='ko'?'💆 힐링·마사지·스파':'💆 Healing, massage & spa',destNames.map((d,i)=>['Klook · '+d,base*0.04/(i+1),klook(d+' massage spa'),true])]);
- if(hasPurpose('shopping'))cats.push([lang==='ko'?'🛍 쇼핑·시장':'🛍 Shopping & markets',destNames.map((d,i)=>['Klook · '+d,base*0.04/(i+1),klook(d+' shopping market'),true])]);
- if(lang==='ko')cats.push([cat('gear'),[['Coupang',30000*state.people,`https://www.coupang.com/np/search?q=${encodeURIComponent(dest+' 여행준비물')}`,false]]]);
- const section=([title,rows])=>{
-  const sorted=[...rows].sort((a,b)=>a[1]-b[1]);
-  return `<section style="margin-top:18px"><h3>${title}</h3><div class="book-grid">${sorted.map(([name,price,url,aff],i)=>`<a class="book ${i===0?'featured':''}" href="${url}" target="_blank" rel="noopener noreferrer"><span class="tag ${aff?'':'general'}">${i===0?cat('lowest')+' · ':''}${aff?t('affiliate'):t('general')}</span><br><b>${esc(name)}</b><div style="font-size:1.25rem;font-weight:800;margin:6px 0">${money(price)}</div><div class="small muted">${esc(routeLabel)} · ${date} · ${state.people} ${t('people')} · ${cat('book')}</div></a>`).join('')}</div></section>`;
- };
- return `<div class="card"><h2>${F('bookingForPlan')} · ${t('booking')}</h2><p class="muted">${esc(routeLabel)} · ${date} · ${state.nights} ${t('nights')} · ${state.people} ${t('people')} · ${esc(purposeLabels())}${state.stayTypes&&state.stayTypes.length?' · 🏨 '+esc(stayLabels()):''} · ✈ ${esc(airportLabel(state.fromAirport,state.fromAirportCustom))} ${esc(state.outDepTime)}→${esc(state.outArrTime)} / ${esc(state.inDepTime)}→${esc(airportLabel(state.inDestAirport,state.inDestAirportCustom))} ${esc(state.inArrTime)}</p><div class="notice">${t('disclosure')} ${cat('priceNote')}</div>${cats.map(section).join('')}</div>`;
-}
-function savedList(){try{return JSON.parse(localStorage.getItem('tl-trips')||'[]')}catch(e){return[]}}
-function savedHtml(){const list=savedList();if(!list.length)return '<p class="muted">-</p>';return list.map((s,i)=>`<div class="card"><b>${esc(s.fromAirport?airportLabel(s.fromAirport,s.fromAirportCustom):s.from)} → ${s.dests.map(esc).join(' → ')}</b><div class="small muted">${s.date} · ${s.nights} ${t('nights')} · ${s.people} ${t('people')} · ${(s.purposes||[]).map(purposeLabel).join(' · ')}${s.outDepTime?` · ✈ ${s.outDepTime}→${s.outArrTime} / ${s.inDepTime}→${s.inArrTime}`:''}</div><div class="actions"><button class="secondary" data-load="${i}">${t('load')}</button><button class="danger" data-del="${i}">${t('del')}</button></div></div>`).join('')}
-function bind(){
-document.querySelectorAll('.combo-input').forEach(inp=>{
- const wrap=inp.parentElement;
- const arrow=document.createElement('span');arrow.className='combo-arrow';arrow.textContent='▼';arrow.setAttribute('aria-hidden','true');wrap.appendChild(arrow);
- const list=document.createElement('div');list.className='combo-list';list.hidden=true;wrap.appendChild(list);
- inp.readOnly=true;
- const options=()=>inp.dataset.options==='airlines'
-   ? [...AIRLINES,'VietJet Air','AirAsia X','Cebu Pacific','Philippine Airlines','Malaysia Airlines','Garuda Indonesia','Eastar Jet','Aero K'].map(a=>airlineName(a))
-   : CITIES;
- const close=()=>{list.hidden=true};
- const finishManual=()=>{
-   if(inp.readOnly)return;
-   if(!inp.value.trim()&&inp.dataset.prev)inp.value=inp.dataset.prev;
-   inp.readOnly=true;close();
-   if(inp.value!==inp.dataset.prev)inp.dispatchEvent(new Event('change',{bubbles:true}));
- };
- const show=()=>{
-   const items=options();
-   const manualLabel=lang==='ko'?'✏ 직접 입력':'✏ Type manually';
-   list.innerHTML=items.map(o=>`<div class="combo-item" role="option">${esc(o)}</div>`).join('')+`<div class="combo-item combo-manual" role="option">${manualLabel}</div>`;
-   list.hidden=false;
-   list.querySelectorAll('.combo-item').forEach(item=>{
-     const pick=e=>{
-       e.preventDefault();e.stopPropagation();
-       if(item.classList.contains('combo-manual')){
-         inp.dataset.prev=inp.value;close();inp.readOnly=false;inp.focus();inp.select();
-         return;
-       }
-       inp.value=item.textContent;inp.dataset.prev=item.textContent;inp.readOnly=true;close();inp.blur();
-       inp.dispatchEvent(new Event('change',{bubbles:true}));
-     };
-     item.addEventListener('click',pick);
-   });
- };
- inp.addEventListener('click',e=>{
-   if(!inp.readOnly)return;
-   e.preventDefault();
-   if(list.hidden)show();else close();
- });
- inp.addEventListener('keydown',e=>{
-   if(inp.readOnly){
-     if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();show();}
-     if(e.key==='Escape')close();
-     return;
-   }
-   if(e.key==='Escape'){inp.value=inp.dataset.prev||inp.value;inp.readOnly=true;close();inp.blur();}
-   if(e.key==='Enter'){e.preventDefault();finishManual();inp.blur();}
- });
- inp.addEventListener('blur',()=>{setTimeout(()=>{finishManual();close();},150);});
- document.addEventListener('mousedown',e=>{if(!wrap.contains(e.target))close();});
- document.addEventListener('touchstart',e=>{if(!wrap.contains(e.target))close();},{passive:true});
-});
-
- $('#langSelect').onchange=e=>{readForm();lang=e.target.value;localStorage.setItem('tl-lang',lang);render()};
- $('#addDest').onclick=()=>{readForm();state.dests.push('');render()};
- document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{readForm();state.dests.splice(Number(b.dataset.remove),1);if(!state.dests.length)state.dests=[''];render()});
- document.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>{readForm();if(state.dests.length===1&&!state.dests[0])state.dests=[b.dataset.city];else state.dests.push(b.dataset.city);render()});
- const fc=$('#flightConfirmed'),gen=$('#generate'),notice=$('#flightNotice');
- if(fc)fc.onchange=()=>{state.flightConfirmed=fc.checked;if(gen)gen.disabled=!fc.checked;if(notice)notice.hidden=fc.checked};
- document.querySelectorAll('.flight-time').forEach(el=>el.oninput=()=>{state.flightConfirmed=false;if(fc)fc.checked=false;if(gen)gen.disabled=true;if(notice)notice.hidden=false});
- document.querySelectorAll('.airport-select').forEach(el=>el.onchange=()=>{readForm();state.flightConfirmed=false;state.outFlightPick='';state.inFlightPick='';render()});
- document.querySelectorAll('.flight-pick').forEach(el=>el.onchange=()=>{
-   readForm();
-   const dir=el.dataset.dir;
-   const opt=flightOptions(dir).find(o=>o.airline+'|'+o.dep===el.value);
-   if(opt){
-     if(dir==='out'){state.outFlightPick=el.value;state.outAir=opt.airline;state.outDepTime=opt.dep;state.outArrTime=opt.arr;state.outTime=slotOf(opt.dep)}
-     else{state.inFlightPick=el.value;state.inAir=opt.airline;state.inDepTime=opt.dep;state.inArrTime=opt.arr;state.inTime=slotOf(opt.dep)}
-   }
-   state.flightConfirmed=false;render();
- });
- document.querySelectorAll('.dest').forEach(el=>el.onchange=()=>{readForm();state.outDestAirport='';state.inFromAirport='';state.outFlightPick='';state.inFlightPick='';state.flightConfirmed=false;render()});
- const fromEl=$('#from');if(fromEl)fromEl.onchange=()=>{readForm();render()};
- if(gen)gen.onclick=()=>{readForm();if(!state.flightConfirmed){toast(F('confirmFirst'));return}render();document.querySelector('#result').scrollIntoView({behavior:'smooth'})};
- $('#save').onclick=()=>{readForm();const list=savedList();list.unshift(JSON.parse(JSON.stringify(state)));localStorage.setItem('tl-trips',JSON.stringify(list.slice(0,30)));render();toast(t('savedMsg'))};
- $('#share').onclick=async()=>{readForm();const hash=btoa(unescape(encodeURIComponent(JSON.stringify({lang,state}))));const url=location.origin+location.pathname+'#trip='+hash;history.replaceState(null,'','#trip='+hash);try{await navigator.clipboard.writeText(url)}catch(e){prompt(t('share'),url)}toast(t('copied'))};
- document.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{state=Object.assign(defaultState(),savedList()[Number(b.dataset.load)]);normalizeState();render()});
- document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const list=savedList();list.splice(Number(b.dataset.del),1);localStorage.setItem('tl-trips',JSON.stringify(list));render()});
-}
-function restoreHash(){if(location.hash.startsWith('#trip=')){try{const data=JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6)))));if(data.state){state=Object.assign(defaultState(),data.state);normalizeState()}if(data.lang&&LANGS.some(l=>l.code===data.lang))lang=data.lang}catch(e){}}}
-restoreHash();render();
+function result(){if(!activeTrip)return '<div class="card empty"><p>'+E(T('noResults'))+'</p><button class="primary" data-page="plan">'+E(T('plan'))+'</button></div>';let c=activeTrip.config,b=budget(c),n=total(b),left=c.budgetUSD-n;return '<section class="trip-head"><h2>'+E(c.cities.map(x=>cityName(x.name)).join(' · '))+'</h2><p class="muted">'+E(datefmt(c.start))+' – '+E(datefmt(c.end))+' · '+E(duration(c))+' · '+E(num(c.people)+' '+T('travelers'))+' · '+E(T(c.group))+' · '+E(T(c.interest))+'</p><div class="route">'+[cityName(c.origin),...c.cities.map(x=>cityName(x.name)),cityName(c.origin)].map((v,i)=>(i?'<b aria-hidden="true">›</b>':'')+'<span>'+E(v)+'</span>').join('')+'</div><div class="actions"><button class="primary" data-action="save">'+E(T('save'))+'</button><button class="secondary" data-action="share">'+E(T('share'))+'</button><button class="plain" data-page="plan">'+E(T('plan'))+'</button></div><div id="shareBox"></div></section><div class="metrics"><div class="metric"><small>'+E(T('total'))+'</small><strong>'+money(c.budgetUSD)+'</strong></div><div class="metric"><small>'+E(T('estimate'))+'</small><strong>'+money(n)+'</strong></div><div class="metric"><small>'+E(T('budgetPerPerson'))+'</small><strong>'+money(n/c.people)+'</strong></div></div><section class="card"><h2>'+E(T('budgetMode'))+'</h2>'+Object.entries(b).map(([k,v])=>'<div class="summary-row"><span>'+E(T(k))+'</span><b>'+money(v)+'</b></div>').join('')+'<div class="estimate '+(left<0?'over':'')+'"><b>'+E(T(left<0?'over':'remaining'))+'</b><div class="amount">'+money(Math.abs(left))+'</div></div><p class="hint">'+E(T('currencyNote'))+'</p></section>'+bookings(c)+'<h2 class="section-title">'+E(T('result'))+'</h2><p class="notice">'+E(T('disclaimer'))+'</p>'+itinerary(c)}
+function saved(){if(!stored.length)return '<div class="card empty"><p>'+E(T('empty'))+'</p><button class="primary" data-page="plan">'+E(T('plan'))+'</button></div>';return stored.map(p=>{let c=sanitize(p.config);if(!c)return '';return '<section class="card saved-row"><div><h3>'+E(c.cities.map(x=>cityName(x.name)).join(' · '))+'</h3><p class="muted">'+E(datefmt(c.start)+' · '+duration(c)+' · '+num(c.people)+' '+T('travelers'))+' · '+money(total(budget(c)))+'</p></div><div class="actions"><button class="primary" data-open="'+E(p.id)+'">'+E(T('open'))+'</button><button class="danger" data-delete="'+E(p.id)+'">'+E(T('delete'))+'</button></div></section>'}).join('')}
+function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.title='TravelLab — '+T('title');$('#currency').textContent=cur();$('#language').value=lang;$('#disclosure').textContent=T('disclosure');$('#disclaimer').textContent=T('disclaimer');$('#app').innerHTML='<section class="hero"><h1>'+E(T('title'))+'</h1><p>'+E(T('subtitle'))+'</p></section><nav class="tabs" aria-label="TravelLab">'+['plan','result','saved'].map(p=>'<button data-page="'+p+'" class="'+(page===p?'active':'')+'">'+E(T(p))+'</button>').join('')+'</nav>'+(page==='plan'?planner():page==='result'?result():saved());}
+function go(p){if(page==='plan')syncForm();if(p==='plan'&&activeTrip&&page==='result')cfg=JSON.parse(JSON.stringify(activeTrip.config));page=p;render();window.scrollTo({top:0,behavior:'smooth'})}
+$('#language').innerHTML=Object.entries(LOCALES).map(([k,v])=>'<option value="'+k+'">'+E(v[0])+' ('+v[1]+')</option>').join('');
+$('#language').addEventListener('change',e=>{if(page==='plan')syncForm();lang=e.target.value;write('travellab-lang-v1',lang);render()});
+document.addEventListener('input',e=>{if(e.target.closest('#planner'))syncForm()});
+document.addEventListener('change',e=>{if(e.target.closest('#planner'))syncForm()});
+document.addEventListener('submit',e=>{if(e.target.id!=='planner')return;e.preventDefault();syncForm();if(!check(cfg))return;activeTrip={id:uid(),config:JSON.parse(JSON.stringify(cfg))};page='result';render();window.scrollTo({top:0,behavior:'smooth'})});
+document.addEventListener('click',async e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.page){go(b.dataset.page);return}if(b.dataset.remove!==undefined){syncForm();if(cfg.cities.length>1)cfg.cities.splice(Number(b.dataset.remove),1);render();return}if(b.dataset.open){let p=stored.find(x=>x.id===b.dataset.open),x=sanitize(p?.config);if(x){activeTrip={...p,config:x};cfg=JSON.parse(JSON.stringify(x));page='result';render();window.scrollTo(0,0)}return}if(b.dataset.delete){stored=stored.filter(x=>x.id!==b.dataset.delete);write('travellab-trips-v1',stored);render();return}switch(b.dataset.action){case'add':syncForm();if(cfg.cities.length<12){cfg.cities.push({name:'',code:''});render();document.querySelector('[name=city'+(cfg.cities.length-1)+']')?.focus()}break;case'save':if(activeTrip){let p={...activeTrip,config:JSON.parse(JSON.stringify(activeTrip.config))};stored=stored.filter(x=>x.id!==p.id);stored.unshift(p);if(write('travellab-trips-v1',stored))toast(T('savedOK'))}break;case'share':if(activeTrip){let u=shareURL(activeTrip.config);try{await navigator.clipboard.writeText(u);toast(T('copied'))}catch{$('#shareBox').innerHTML='<label class="field">'+E(T('shareManual'))+'<input readonly value="'+E(u)+'"></label>';$('#shareBox input').select()}}break;}});
+window.addEventListener('hashchange',()=>{if(readShare())render()});
+render();

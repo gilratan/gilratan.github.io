@@ -342,8 +342,9 @@ function airlineSelect(id, value){
   const selVal = known ? value : (value ? '__custom' : '');
   const opts = '<option value="">' + esc(t('airlineAny')) + '</option>' + AIRLINES.map(a => '<option value="' + esc(a) + '" ' + (selVal === a ? 'selected' : '') + '>' + esc(a) + '</option>').join('') +
     '<option value="__custom" ' + (selVal === '__custom' ? 'selected' : '') + '>' + esc(t('airlineCustom')) + '</option>';
+  const cid = id.replace(/Sel$/, '') + 'Custom';
   return '<select id="' + id + '" aria-label="' + esc(t('airline')) + '">' + opts + '</select>' +
-    '<input id="' + id + 'Custom" type="text" maxlength="40" placeholder="' + esc(t('airlineCustomPh')) + '" value="' + esc(known ? '' : (value || '')) + '" aria-label="' + esc(t('airlineCustom')) + '" class="custom-input ' + (selVal === '__custom' ? '' : 'hidden') + '">';
+    '<input id="' + cid + '" type="text" maxlength="40" placeholder="' + esc(t('airlineCustomPh')) + '" value="' + esc(known ? '' : (value || '')) + '" aria-label="' + esc(t('airlineCustom')) + '" class="custom-input ' + (selVal === '__custom' ? '' : 'hidden') + '">';
 }
 
 function wizardPage(){

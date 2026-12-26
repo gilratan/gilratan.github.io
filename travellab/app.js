@@ -887,7 +887,7 @@ document.querySelectorAll('.combo-input').forEach(inp=>{
    if(e.key==='Escape'){inp.value=inp.dataset.prev||inp.value;inp.readOnly=true;close();inp.blur();}
    if(e.key==='Enter'){e.preventDefault();finishManual();inp.blur();}
  });
- inp.addEventListener('blur',()=>{setTimeout(()=>{finishManual();close();},150);});
+ inp.addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement===inp)return;finishManual();close();},150);});
  document.addEventListener('mousedown',e=>{if(!wrap.contains(e.target))close();});
  document.addEventListener('touchstart',e=>{if(!wrap.contains(e.target))close();},{passive:true});
 });

@@ -1,70 +1,67 @@
 'use strict';
 /* 50 건강코치 MVP
-   음식 데이터: 1인분 기준 추정값 (칼로리 kcal, 탄수화물/단백질/지방 g, 나트륨 mg) */
+   음식 데이터: 1인분 기준 추정값 (칼로리 kcal, 탄수화물/단백질/지방 g, 나트륨 mg, 당분 g) */
 const FOODS=[
- {name:'흰쌀밥 1공기',kcal:300,carb:65,protein:6,fat:1,sodium:5},
- {name:'잡곡밥 1공기',kcal:290,carb:60,protein:7,fat:2,sodium:5},
- {name:'국밥 1그릇',kcal:650,carb:70,protein:35,fat:24,sodium:1800},
- {name:'김치찌개 1인분',kcal:450,carb:25,protein:28,fat:26,sodium:1900},
- {name:'된장찌개 1인분',kcal:250,carb:22,protein:16,fat:10,sodium:1700},
- {name:'순두부찌개 1인분',kcal:320,carb:18,protein:20,fat:18,sodium:1600},
- {name:'삼겹살 1인분(150g)',kcal:500,carb:0,protein:25,fat:45,sodium:120},
- {name:'소고기 구이 1인분(150g)',kcal:380,carb:0,protein:38,fat:24,sodium:110},
- {name:'닭가슴살 1개(120g)',kcal:170,carb:0,protein:36,fat:3,sodium:90},
- {name:'생선구이 1토막',kcal:220,carb:0,protein:28,fat:11,sodium:350},
- {name:'회 1인분',kcal:300,carb:2,protein:42,fat:13,sodium:250},
- {name:'초밥 10개',kcal:480,carb:75,protein:20,fat:10,sodium:900},
- {name:'라면 1개',kcal:500,carb:78,protein:10,fat:16,sodium:1900},
- {name:'짜장면 1그릇',kcal:700,carb:105,protein:18,fat:22,sodium:1400},
- {name:'짬뽕 1그릇',kcal:650,carb:90,protein:25,fat:20,sodium:2200},
- {name:'칼국수 1그릇',kcal:550,carb:95,protein:18,fat:8,sodium:1600},
- {name:'냉면 1그릇',kcal:500,carb:95,protein:15,fat:5,sodium:1800},
- {name:'비빔밥 1그릇',kcal:600,carb:90,protein:18,fat:18,sodium:1100},
- {name:'김밥 1줄',kcal:450,carb:70,protein:12,fat:13,sodium:900},
- {name:'떡볶이 1인분',kcal:550,carb:95,protein:10,fat:12,sodium:1400},
- {name:'치킨 반 마리',kcal:800,carb:25,protein:55,fat:52,sodium:1200},
- {name:'피자 2조각',kcal:560,carb:64,protein:22,fat:24,sodium:1300},
- {name:'햄버거 1개',kcal:550,carb:48,protein:26,fat:27,sodium:1000},
- {name:'식빵 2장',kcal:260,carb:48,protein:8,fat:4,sodium:380},
- {name:'크루아상 1개',kcal:230,carb:26,protein:5,fat:12,sodium:260},
- {name:'계란프라이 2개',kcal:180,carb:1,protein:13,fat:14,sodium:180},
- {name:'두부 반 모',kcal:160,carb:4,protein:16,fat:9,sodium:30},
- {name:'나물 반찬 1접시',kcal:90,carb:10,protein:4,fat:4,sodium:450},
- {name:'김치 1접시',kcal:30,carb:5,protein:2,fat:0,sodium:800},
- {name:'샐러드 1접시',kcal:150,carb:12,protein:5,fat:9,sodium:300},
- {name:'과일 1개(사과·배)',kcal:110,carb:28,protein:1,fat:0,sodium:2},
- {name:'바나나 1개',kcal:105,carb:27,protein:1,fat:0,sodium:1},
- {name:'요거트 1개',kcal:120,carb:16,protein:6,fat:4,sodium:70},
- {name:'우유 1잔',kcal:130,carb:10,protein:7,fat:7,sodium:100},
- {name:'아메리카노 1잔',kcal:10,carb:2,protein:0,fat:0,sodium:5},
- {name:'믹스커피 1잔',kcal:55,carb:10,protein:1,fat:1,sodium:15},
- {name:'카페라떼 1잔',kcal:180,carb:16,protein:8,fat:9,sodium:110},
- {name:'콜라 1캔',kcal:140,carb:37,protein:0,fat:0,sodium:15},
- {name:'소주 반 병',kcal:200,carb:0,protein:0,fat:0,sodium:0},
- {name:'맥주 1캔(500ml)',kcal:215,carb:18,protein:2,fat:0,sodium:20},
- {name:'하이볼 1캔',kcal:180,carb:20,protein:0,fat:0,sodium:30},
- {name:'막걸리 1잔',kcal:110,carb:12,protein:2,fat:0,sodium:10},
- {name:'견과류 한 줌',kcal:170,carb:6,protein:6,fat:15,sodium:5},
- {name:'고구마 1개',kcal:160,carb:37,protein:2,fat:0,sodium:55}
+ {name:'흰쌀밥 1공기',kcal:300,carb:65,protein:6,fat:1,sodium:5,sugar:0},
+ {name:'잡곡밥 1공기',kcal:290,carb:60,protein:7,fat:2,sodium:5,sugar:1},
+ {name:'국밥 1그릇',kcal:650,carb:70,protein:35,fat:24,sodium:1800,sugar:3},
+ {name:'김치찌개 1인분',kcal:450,carb:25,protein:28,fat:26,sodium:1900,sugar:6},
+ {name:'된장찌개 1인분',kcal:250,carb:22,protein:16,fat:10,sodium:1700,sugar:5},
+ {name:'순두부찌개 1인분',kcal:320,carb:18,protein:20,fat:18,sodium:1600,sugar:4},
+ {name:'삼겹살 1인분(150g)',kcal:500,carb:0,protein:25,fat:45,sodium:120,sugar:0},
+ {name:'소고기 구이 1인분(150g)',kcal:380,carb:0,protein:38,fat:24,sodium:110,sugar:0},
+ {name:'닭가슴살 1개(120g)',kcal:170,carb:0,protein:36,fat:3,sodium:90,sugar:0},
+ {name:'생선구이 1토막',kcal:220,carb:0,protein:28,fat:11,sodium:350,sugar:1},
+ {name:'회 1인분',kcal:300,carb:2,protein:42,fat:13,sodium:250,sugar:0},
+ {name:'초밥 10개',kcal:480,carb:75,protein:20,fat:10,sodium:900,sugar:12},
+ {name:'라면 1개',kcal:500,carb:78,protein:10,fat:16,sodium:1900,sugar:3},
+ {name:'짜장면 1그릇',kcal:700,carb:105,protein:18,fat:22,sodium:1400,sugar:15},
+ {name:'짬뽕 1그릇',kcal:650,carb:90,protein:25,fat:20,sodium:2200,sugar:8},
+ {name:'칼국수 1그릇',kcal:550,carb:95,protein:18,fat:8,sodium:1600,sugar:4},
+ {name:'냉면 1그릇',kcal:500,carb:95,protein:15,fat:5,sodium:1800,sugar:12},
+ {name:'비빔밥 1그릇',kcal:600,carb:90,protein:18,fat:18,sodium:1100,sugar:12},
+ {name:'김밥 1줄',kcal:450,carb:70,protein:12,fat:13,sodium:900,sugar:6},
+ {name:'떡볶이 1인분',kcal:550,carb:95,protein:10,fat:12,sodium:1400,sugar:25},
+ {name:'치킨 반 마리',kcal:800,carb:25,protein:55,fat:52,sodium:1200,sugar:5},
+ {name:'피자 2조각',kcal:560,carb:64,protein:22,fat:24,sodium:1300,sugar:6},
+ {name:'햄버거 1개',kcal:550,carb:48,protein:26,fat:27,sodium:1000,sugar:8},
+ {name:'식빵 2장',kcal:260,carb:48,protein:8,fat:4,sodium:380,sugar:6},
+ {name:'크루아상 1개',kcal:230,carb:26,protein:5,fat:12,sodium:260,sugar:6},
+ {name:'계란프라이 2개',kcal:180,carb:1,protein:13,fat:14,sodium:180,sugar:1},
+ {name:'두부 반 모',kcal:160,carb:4,protein:16,fat:9,sodium:30,sugar:1},
+ {name:'나물 반찬 1접시',kcal:90,carb:10,protein:4,fat:4,sodium:450,sugar:3},
+ {name:'김치 1접시',kcal:30,carb:5,protein:2,fat:0,sodium:800,sugar:2},
+ {name:'샐러드 1접시',kcal:150,carb:12,protein:5,fat:9,sodium:300,sugar:6},
+ {name:'과일 1개(사과·배)',kcal:110,carb:28,protein:1,fat:0,sodium:2,sugar:20},
+ {name:'바나나 1개',kcal:105,carb:27,protein:1,fat:0,sodium:1,sugar:14},
+ {name:'요거트 1개',kcal:120,carb:16,protein:6,fat:4,sodium:70,sugar:12},
+ {name:'우유 1잔',kcal:130,carb:10,protein:7,fat:7,sodium:100,sugar:10},
+ {name:'아메리카노 1잔',kcal:10,carb:2,protein:0,fat:0,sodium:5,sugar:0},
+ {name:'믹스커피 1잔',kcal:55,carb:10,protein:1,fat:1,sodium:15,sugar:8},
+ {name:'카페라떼 1잔',kcal:180,carb:16,protein:8,fat:9,sodium:110,sugar:12},
+ {name:'콜라 1캔',kcal:140,carb:37,protein:0,fat:0,sodium:15,sugar:35},
+ {name:'소주 반 병',kcal:200,carb:0,protein:0,fat:0,sodium:0,sugar:0},
+ {name:'맥주 1캔(500ml)',kcal:215,carb:18,protein:2,fat:0,sodium:20,sugar:1},
+ {name:'하이볼 1캔',kcal:180,carb:20,protein:0,fat:0,sodium:30,sugar:15},
+ {name:'막걸리 1잔',kcal:110,carb:12,protein:2,fat:0,sodium:10,sugar:8},
+ {name:'견과류 한 줌',kcal:170,carb:6,protein:6,fat:15,sodium:5,sugar:1},
+ {name:'고구마 1개',kcal:160,carb:37,protein:2,fat:0,sodium:55,sugar:6}
 ];
-const GOAL={kcal:2000,protein:75,sodium:2000};
+const GOAL={kcal:2000,protein:75,sodium:2000,sugar:50};
 const $=s=>document.querySelector(s);
 const esc=x=>String(x??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 let photoData='';
 let recognizedFood=null; // 사진 인식 결과 (사진 전체 기준 추정값)
-let customFood=null;     // 목록에 없어 직접 입력한 음식 {name,kcal,carb,protein,fat,sodium,custom:true}
 let portion=1;      // 0.6 조금, 1 보통, 1.5 많이
 let people=1;       // 나누어 먹은 인원
+const ALWAYS_VISIBLE=new Set(['mealSection','logsSection','nutritionSection','exerciseSection','weekSection']);
+let openSections=new Set(ALWAYS_VISIBLE); // 바로 보이는 섹션 + 펼쳐 둔 토글 섹션
 
-// 한국 시간 기준 '오늘' 날짜(YYYY-MM-DD). UTC(toISOString)를 쓰면 새벽 0~9시에 전날로 저장된다.
-function todayKey(d=new Date()){
-  const p=n=>String(n).padStart(2,'0');
-  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
-}
+function todayKey(d=new Date()){return d.toISOString().slice(0,10)}
 function loadAll(){try{return JSON.parse(localStorage.getItem('health50-logs')||'{}')}catch(e){return{}}}
 function saveAll(all){try{localStorage.setItem('health50-logs',JSON.stringify(all))}catch(e){toast('저장 공간이 부족합니다. 오래된 기록을 지워 주세요.')}}
 function todayLogs(){const all=loadAll();return all[todayKey()]||[]}
-function totals(logs){return logs.reduce((a,l)=>({kcal:a.kcal+l.kcal,carb:a.carb+l.carb,protein:a.protein+l.protein,fat:a.fat+l.fat,sodium:a.sodium+l.sodium}),{kcal:0,carb:0,protein:0,fat:0,sodium:0})}
+function totals(logs){return logs.reduce((a,l)=>({kcal:a.kcal+l.kcal,carb:a.carb+l.carb,protein:a.protein+l.protein,fat:a.fat+l.fat,sodium:a.sodium+l.sodium,sugar:a.sugar+(l.sugar||0)}),{kcal:0,carb:0,protein:0,fat:0,sodium:0,sugar:0})}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 
 function tipsHtml(t){
@@ -73,6 +70,8 @@ function tipsHtml(t){
   if(t.kcal>0&&t.protein<GOAL.protein*0.6)tips.push('<div class="warn">💪 단백질이 부족해요. 50대 이후에는 근육을 지키려면 단백질이 중요합니다. 달걀, 두부, 생선, 닭가슴살을 챙겨 보세요.</div>');
   if(t.sodium>GOAL.sodium)tips.push('<div class="warn">🧂 오늘 짠 음식을 많이 드셨어요. 국물과 김치는 조금만, 물은 충분히 드세요.</div>');
   else if(t.sodium>GOAL.sodium*0.7)tips.push('<div class="tip">🧂 나트륨이 목표에 가까워졌어요. 다음 끼니는 싱겁게 드셔 보세요.</div>');
+  if(t.sugar>GOAL.sugar)tips.push('<div class="warn">🍬 오늘 당분이 목표를 넘었어요. 음료·믹스커피·간식의 단맛을 줄이고, 물이나 무가당 차로 바꿔 보세요.</div>');
+  else if(t.sugar>GOAL.sugar*0.7)tips.push('<div class="tip">🍬 당분이 목표에 가까워졌어요. 다음 간식은 단 음료보다 과일이나 견과류가 좋아요.</div>');
   if(t.kcal>GOAL.kcal)tips.push('<div class="warn">🔥 오늘 칼로리가 목표를 넘었어요. 저녁은 가볍게, 식후 산책을 해보세요.</div>');
   tips.push('<div class="tip">🚶 식후 10분만 걸어도 혈당이 천천히 오릅니다. 종아리 운동(발뒤꿈치 들기) 20번도 좋아요.</div>');
   return tips.join('');
@@ -83,9 +82,9 @@ function weekHtml(){
   for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const key=todayKey(d);const t=totals(all[key]||[]);days.push({key,label:'일월화수목금토'[d.getDay()],kcal:Math.round(t.kcal)})}
   const max=Math.max(GOAL.kcal,...days.map(d=>d.kcal));
   const avg=Math.round(days.reduce((a,d)=>a+d.kcal,0)/7);
-  return `<div class="card"><h2>📊 최근 7일 리포트</h2>
+  return `<section class="card${openSections.has('weekSection')?'':' section-hidden'}" id="weekSection"><h2>📊 최근 7일 리포트</h2>
     <p class="muted">하루 평균 <b>${avg.toLocaleString()} kcal</b> · 목표 ${GOAL.kcal.toLocaleString()} kcal</p>
-    <div class="week">${days.map(d=>`<div class="week-col"><div class="week-kcal">${d.kcal?d.kcal.toLocaleString():''}</div><div class="week-bar-wrap"><div class="week-bar ${d.kcal>GOAL.kcal?'over':''}" style="height:${Math.max(3,Math.round(d.kcal/max*100))}%"></div></div><div class="week-day">${d.label}</div></div>`).join('')}</div></div>`;
+    <div class="week">${days.map(d=>`<div class="week-col"><div class="week-kcal">${d.kcal?d.kcal.toLocaleString():''}</div><div class="week-bar-wrap"><div class="week-bar ${d.kcal>GOAL.kcal?'over':''}" style="height:${Math.max(3,Math.round(d.kcal/max*100))}%"></div></div><div class="week-day">${d.label}</div></div>`).join('')}</div></section>`;
 }
 
 
@@ -98,7 +97,7 @@ function exerciseHtml(t){
   const excess=Math.max(0,Math.round(t.kcal-GOAL.kcal));
   const recWalk=excess>0?Math.ceil(excess/4):20;
   const net=Math.round(t.kcal-burn);
-  return `<section class="card">
+  return `<section class="card${openSections.has('exerciseSection')?'':' section-hidden'}" id="exerciseSection">
     <h2>🚶 오늘 운동 체크</h2>
     <p>오늘 섭취 <b>${Math.round(t.kcal).toLocaleString()} kcal</b> · 운동 소모 <b>${burn} kcal</b> · 순칼로리 <b>${net.toLocaleString()} kcal</b></p>
     <div class="tip">권장 운동량: ${excess>0?`목표보다 ${excess} kcal 많이 드셨어요. 걷기 약 <b>${recWalk}분</b>이면 그만큼 소모됩니다.`:`식후 걷기 <b>20분</b>을 추천해요. 약 80 kcal가 소모됩니다.`}<br>종아리 운동(발뒤꿈치 들기) 20번 × 3세트, 가벼운 스트레칭 10분도 함께 해보세요.</div>
@@ -119,11 +118,18 @@ const MED_TYPES=['혈압약','당뇨약','고지혈증약','영양제','오메�
 const MED_SLOTS=[['morning','아침'],['lunch','점심'],['evening','저녁'],['bedtime','취침 전']];
 function loadMeds(){try{return JSON.parse(localStorage.getItem('health50-meds')||'{"types":[],"custom":"","slots":[],"time":"","alarm":false,"taken":{}}')}catch(e){return{types:[],custom:'',slots:[],time:'',alarm:false,taken:{}}}}
 function saveMeds(m){localStorage.setItem('health50-meds',JSON.stringify(m))}
+/* 복용약은 평소 숨겨 두고, 체크할 때만 펼친다 (주변 사람이 볼 수 있어) */
+let medsOpen=false;
 function medsHtml(){
+  if(!medsOpen)return `<section class="card${medsOpen?'':' section-hidden'}" id="medsSection">
+    <h2>💊 복용약</h2>
+    <p class="muted">평소에는 숨겨 둡니다. 체크할 때만 눌러서 열어 보세요.</p>
+    <button class="secondary big-btn" id="openMeds" aria-expanded="false" aria-controls="medsSection">복용약 체크하기</button>
+  </section>`;
   const m=loadMeds();const taken=m.taken[todayKey()]||{};
   const perm=('Notification' in window)?Notification.permission:'unsupported';
-  return `<section class="card">
-    <h2>💊 먹는 약과 알람</h2>
+  return `<section class="card${medsOpen?'':' section-hidden'}" id="medsSection">
+    <div class="meds-head"><h2>💊 먹는 약과 알람</h2><button class="secondary meds-close" id="closeMedsTop" aria-expanded="true" aria-controls="medsSection">닫기</button></div>
     <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">먹는 약을 골라 주세요
       <div class="check-list">
         ${MED_TYPES.map(x=>`<label class="check-row"><input type="checkbox" class="med-type" value="${x}" ${m.types.includes(x)?'checked':''}> ${x}</label>`).join('')}
@@ -147,7 +153,8 @@ function medsHtml(){
     <div class="check-list">
       ${MED_SLOTS.filter(([k])=>m.slots.includes(k)).map(([k,label])=>`<label class="check-row"><input type="checkbox" class="med-taken" value="${k}" ${taken[k]?'checked':''}> ${label} 약 먹었어요</label>`).join('')||'<p class="muted">위에서 약 먹는 시간을 먼저 골라 주세요.</p>'}
     </div>
-    <button class="secondary big-btn" id="saveMeds">약 설정 저장</button>
+    <button class="primary big-btn" id="saveMeds">체크 완료 · 저장하고 닫기</button>
+    <button class="secondary big-btn" id="closeMeds">닫기</button>
     <p class="small muted">약 복용 시간과 종류는 처방대로 따르세요. 이 알람은 보조 안내입니다.</p>
   </section>`;
 }
@@ -157,8 +164,8 @@ function checkMedAlarm(){
   const now=new Date();const hhmm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
   if(hhmm!==m.time||lastAlarmMinute===todayKey()+hhmm)return;
   lastAlarmMinute=todayKey()+hhmm;
-  const names=[...m.types,m.custom].filter(Boolean).join(', ')||'약';
-  const msg=`💊 약 드실 시간이에요: ${names}`;
+  /* 알람에도 약 이름은 표시하지 않는다 */
+  const msg='💊 약 드실 시간이에요. 복용약 체크하기를 눌러 확인하세요.';
   toast(msg);
   if(navigator.vibrate)navigator.vibrate([300,150,300]);
   if('Notification' in window&&Notification.permission==='granted'){try{new Notification('50 건강코치 약 알람',{body:msg})}catch(e){}}
@@ -171,13 +178,22 @@ function saveHealth(h){localStorage.setItem('health50-health',JSON.stringify(h))
 function fmtDT(ts){return new Date(ts).toLocaleString('ko-KR',{month:'long',day:'numeric',weekday:'short',hour:'numeric',minute:'2-digit'})}
 function avg(arr){return arr.length?Math.round(arr.reduce((a,b)=>a+b,0)/arr.length):0}
 
+/* 혈당·혈압·병원 일정도 평소 숨겨 두고, 체크할 때만 펼친다 */
+let glucoseOpen=false;
+let bpOpen=false;
+let visitsOpen=false;
 function glucoseHtml(){
+  if(!glucoseOpen)return `<section class="card${glucoseOpen?'':' section-hidden'}" id="glucoseSection">
+    <h2>🩸 혈당</h2>
+    <p class="muted">평소에는 숨겨 둡니다. 체크할 때만 눌러서 열어 보세요.</p>
+    <button class="secondary big-btn" id="openGlucose" aria-expanded="false" aria-controls="glucoseSection">혈당 체크하기</button>
+  </section>`;
   const h=loadHealth();const list=[...h.glucose].reverse();
   const last=list[0];
   const fastingAvg=avg(h.glucose.filter(g=>g.kind==='공복').map(g=>g.value));
   const postAvg=avg(h.glucose.filter(g=>g.kind==='식후').map(g=>g.value));
-  return `<section class="card">
-    <h2>🩸 혈당 체크</h2>
+  return `<section class="card${glucoseOpen?'':' section-hidden'}" id="glucoseSection">
+    <div class="meds-head"><h2>🩸 혈당 체크</h2><button class="secondary meds-close" id="closeGlucoseTop" aria-expanded="true" aria-controls="glucoseSection">닫기</button></div>
     ${last?`<p>최근 혈당: <b>${last.value} mg/dL</b> (${esc(last.kind)} · ${fmtDT(last.ts)})</p>
     <p class="muted">공복 평균 ${fastingAvg||'-'} mg/dL · 식후 평균 ${postAvg||'-'} mg/dL (전체 기록 기준)</p>`:'<p class="muted">아직 혈당 기록이 없습니다.</p>'}
     <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">언제 쟀어요?
@@ -192,14 +208,20 @@ function glucoseHtml(){
     <button class="secondary big-btn" id="addGlucose">혈당 기록 추가</button>
     <div class="tip">참고 범위(일반 정보): 공복 70~99 mg/dL, 식후 2시간 140 mg/dL 미만이 정상 범위로 알려져 있어요. 개인 목표 수치는 의사와 정하세요.</div>
     ${list.slice(0,10).map((g)=>{const idx=h.glucose.length-1-list.indexOf(g);return `<div class="log-item"><div class="log-main"><div class="log-name">${g.value} mg/dL · ${esc(g.kind)}</div><div class="log-meta">${fmtDT(g.ts)}</div></div><button class="danger" data-del-glucose="${idx}">삭제</button></div>`}).join('')}
+    <button class="primary big-btn" id="closeGlucose">체크 완료 · 닫기</button>
   </section>`;
 }
 
 function bpHtml(){
+  if(!bpOpen)return `<section class="card${bpOpen?'':' section-hidden'}" id="bpSection">
+    <h2>❤️ 혈압</h2>
+    <p class="muted">평소에는 숨겨 둡니다. 체크할 때만 눌러서 열어 보세요.</p>
+    <button class="secondary big-btn" id="openBp" aria-expanded="false" aria-controls="bpSection">혈압 체크하기</button>
+  </section>`;
   const h=loadHealth();const list=[...h.bp].reverse();
   const last=list[0];
-  return `<section class="card">
-    <h2>❤️ 혈압 체크</h2>
+  return `<section class="card${bpOpen?'':' section-hidden'}" id="bpSection">
+    <div class="meds-head"><h2>❤️ 혈압 체크</h2><button class="secondary meds-close" id="closeBpTop" aria-expanded="true" aria-controls="bpSection">닫기</button></div>
     ${last?`<p>최근 혈압: <b>${last.sys}/${last.dia} mmHg</b>${last.pulse?` · 맥박 ${last.pulse}`:''} (${fmtDT(last.ts)})</p>
     <p class="muted">평균 ${avg(h.bp.map(b=>b.sys))}/${avg(h.bp.map(b=>b.dia))} mmHg (전체 기록 기준)</p>`:'<p class="muted">아직 혈압 기록이 없습니다.</p>'}
     <label class="field">수축기 (위 숫자)
@@ -214,18 +236,24 @@ function bpHtml(){
     <button class="secondary big-btn" id="addBp">혈압 기록 추가</button>
     <div class="tip">참고 범위(일반 정보): 정상 혈압은 120/80 mmHg 미만으로 알려져 있어요. 재기 전 5분 앉아서 쉬고, 같은 시간에 재면 비교하기 좋습니다.</div>
     ${list.slice(0,10).map((b)=>{const idx=h.bp.length-1-list.indexOf(b);return `<div class="log-item"><div class="log-main"><div class="log-name">${b.sys}/${b.dia} mmHg${b.pulse?` · 맥박 ${b.pulse}`:''}</div><div class="log-meta">${fmtDT(b.ts)}</div></div><button class="danger" data-del-bp="${idx}">삭제</button></div>`}).join('')}
+    <button class="primary big-btn" id="closeBp">체크 완료 · 닫기</button>
   </section>`;
 }
 
 function visitsHtml(){
+  if(!visitsOpen)return `<section class="card${visitsOpen?'':' section-hidden'}" id="visitsSection">
+    <h2>🏥 병원 일정</h2>
+    <p class="muted">평소에는 숨겨 둡니다. 확인할 때만 눌러서 열어 보세요.</p>
+    <button class="secondary big-btn" id="openVisits" aria-expanded="false" aria-controls="visitsSection">병원 일정 확인하기</button>
+  </section>`;
   const h=loadHealth();const now=Date.now();
   const sorted=h.visits.map((v,i)=>({...v,idx:i})).sort((a,b)=>a.ts-b.ts);
   const upcoming=sorted.filter(v=>v.ts>=now-864e5);
   const past=sorted.filter(v=>v.ts<now-864e5);
   const row=v=>`<div class="log-item" ${v.ts<now?'style="opacity:.55"':''}><div class="log-main"><div class="log-name">🏥 ${esc(v.hospital)}${v.dept?' · '+esc(v.dept):''}</div><div class="log-meta">${fmtDT(v.ts)}${v.alarm?' · 알람 켜짐':''}${v.ts<now?' · 지난 일정':''}</div></div><button class="danger" data-del-visit="${v.idx}">삭제</button></div>`;
   const perm=('Notification' in window)?Notification.permission:'unsupported';
-  return `<section class="card">
-    <h2>🏥 병원 가는 날짜</h2>
+  return `<section class="card${visitsOpen?'':' section-hidden'}" id="visitsSection">
+    <div class="meds-head"><h2>🏥 병원 가는 날짜</h2><button class="secondary meds-close" id="closeVisitsTop" aria-expanded="true" aria-controls="visitsSection">닫기</button></div>
     <label class="field">병원 이름
       <input type="text" id="visitHospital" placeholder="예: 김해중앙병원">
     </label>
@@ -247,6 +275,7 @@ function visitsHtml(){
     <h3 style="font-size:21px;margin:16px 0 8px">다가오는 일정</h3>
     ${upcoming.length?upcoming.map(row).join(''):'<p class="muted">등록된 병원 일정이 없습니다.</p>'}
     ${past.length?`<h3 style="font-size:21px;margin:16px 0 8px">지난 일정</h3>${past.map(row).join('')}`:''}
+    <button class="primary big-btn" id="closeVisits">확인 완료 · 닫기</button>
   </section>`;
 }
 
@@ -262,7 +291,8 @@ function checkVisitAlarm(){
       const key=v.ts+label;
       if(now>=when&&now<new Date(when.getTime()+36e5)&&lastVisitAlarm!==key){
         lastVisitAlarm=key;
-        const msg=label==='전날'?`🏥 내일 병원 일정이 있어요: ${v.hospital}${v.dept?' '+v.dept:''} ${fmtDT(v.ts)}`:`🏥 오늘 병원 가는 날이에요: ${v.hospital}${v.dept?' '+v.dept:''} ${fmtDT(v.ts)}`;
+        /* 알람에도 병원 이름·진료과는 표시하지 않는다 */
+        const msg=label==='전날'?'🏥 내일 병원 일정이 있어요. 병원 일정 확인하기를 눌러 확인하세요.':'🏥 오늘 병원 가는 날이에요. 병원 일정 확인하기를 눌러 확인하세요.';
         toast(msg);
         if(navigator.vibrate)navigator.vibrate([300,150,300]);
         if('Notification' in window&&Notification.permission==='granted'){try{new Notification('50 건강코치 병원 알람',{body:msg})}catch(e){}}
@@ -278,17 +308,20 @@ setInterval(checkVisitAlarm,60000);
 function getApiKey(){try{return localStorage.getItem('health50-openai-key')||''}catch(e){return''}}
 function aiSettingsHtml(){
   const has=!!getApiKey();
-  return `<section class="card" id="aiSettings">
-    <h2>🤖 사진 음식 자동 인식 설정</h2>
+  /* 키가 없으면 맨 위에 크게 보여 등록하게 하고, 등록 후에는 맨 뒤 버튼으로 접어 둔다 */
+  return `<section class="card${has?'':' api-key-top'}${has&&!openSections.has('aiSettings')?' section-hidden':''}" id="aiSettings">
+    <h2>${has?'🤖 사진 음식 자동 인식 설정':'🤖 먼저 사진 음식 자동 인식 등록하기'}</h2>
+    ${has?'':'<p class="api-key-guide">음식 사진을 찍으면 음식 이름과 칼로리를 자동으로 알아봅니다. 쓰려면 <b>본인 OpenAI API 키를 한 번만 등록</b>해 주세요. 등록이 끝나면 이 설정은 맨 뒤 버튼으로 숨겨집니다.</p><p class="api-key-guide">키가 없어도 음식 종류를 직접 골라 기록할 수 있어요.</p>'}
     <p>사진을 찍고 <b>사진으로 음식 알아보기</b>를 누르면, 음식 이름과 칼로리를 자동으로 채워 드립니다.</p>
     <p class="small muted">이 기능은 OpenAI API 키가 필요합니다. 키는 이 기기의 브라우저(localStorage)에만 저장되고, 사진 분석을 누를 때 OpenAI API 인증에만 사용됩니다. 다른 서버로 보내지 않습니다. 분석할 때 음식 사진은 OpenAI로 전송됩니다. 사용 요금은 OpenAI 계정에 부과될 수 있습니다.</p>
     <label class="field">OpenAI API 키
       <input type="password" id="apiKeyInput" autocomplete="off" placeholder="${has?'저장된 키가 있어요. 바꾸려면 새 키를 입력하세요':'sk- 로 시작하는 키를 붙여넣으세요'}">
     </label>
     <p class="small muted" id="apiKeyStatus">${has?'✅ API 키가 저장되어 있어요. 사진 인식 버튼을 사용할 수 있습니다.':'아직 API 키가 없습니다. 키를 저장하면 사진 인식을 쓸 수 있어요.'}</p>
-    <button class="secondary big-btn" id="saveApiKey">API 키 저장</button>
+    <button class="${has?'secondary':'primary'} big-btn" id="saveApiKey">${has?'API 키 저장':'등록하고 시작하기'}</button>
     ${has?'<button class="danger big-btn" id="deleteApiKey">저장된 API 키 삭제</button>':''}
     <p class="small muted">키가 없으면 OpenAI 홈페이지(platform.openai.com)에서 API 키를 만들 수 있습니다. 인식 결과는 사진 기준 추정값이니, 실제 양과 다르면 양·인원 선택으로 조절해 주세요.</p>
+    ${has?'<button class="secondary big-btn close-section" data-close-section="aiSettings">닫기</button>':''}
   </section>`;
 }
 async function recognizePhoto(){
@@ -297,9 +330,9 @@ async function recognizePhoto(){
   if(!photoData){toast('먼저 사진을 찍거나 골라 주세요.');return}
   const key=getApiKey();
   if(!key){
-    setStatus('⚠️ 먼저 아래 <b>사진 음식 자동 인식 설정</b>에서 OpenAI API 키를 저장해 주세요. 키가 없으면 음식 종류를 직접 골라도 기록할 수 있어요.');
-    toast('API 키를 먼저 저장해 주세요.');
-    const sec=$('#aiSettings');if(sec)sec.scrollIntoView({behavior:'smooth'});
+    setStatus('⚠️ 먼저 맨 위 <b>사진 음식 자동 인식 등록하기</b>에서 OpenAI API 키를 등록해 주세요. 키가 없으면 음식 종류를 직접 골라도 기록할 수 있어요.');
+    toast('API 키를 먼저 등록해 주세요.');
+    const sec=$('#aiSettings');if(sec){sec.scrollIntoView({behavior:'smooth',block:'start'});const inp=$('#apiKeyInput');if(inp)setTimeout(()=>inp.focus(),400)}
     return;
   }
   btn.disabled=true;const oldText=btn.textContent;btn.textContent='🔍 사진 분석 중… 잠시만 기다려 주세요';
@@ -316,7 +349,7 @@ async function recognizePhoto(){
         messages:[
           {role:'system',content:'당신은 한국 음식 영양 추정 전문가입니다. 사진 속 음식을 보고 영양소를 추정해 JSON만 답합니다.'},
           {role:'user',content:[
-            {type:'text',text:'이 음식 사진을 분석해 주세요. 사진에 보이는 음식 전체 양을 기준으로 추정하고, 아래 JSON 형식으로만 답하세요. 음식이 아니면 {"error":"음식이 아닙니다"} 로 답하세요.\n{"name":"음식 이름(한국어, 여러 가지면 대표 음식 위주로 짧게)","kcal":숫자,"carb":숫자,"protein":숫자,"fat":숫자,"sodium":숫자}\nkcal은 전체 칼로리, carb/protein/fat은 g, sodium은 mg 단위 숫자만 쓰세요.'},
+            {type:'text',text:'이 음식 사진을 분석해 주세요. 사진에 보이는 음식 전체 양을 기준으로 추정하고, 아래 JSON 형식으로만 답하세요. 음식이 아니면 {"error":"음식이 아닙니다"} 로 답하세요.\n{"name":"음식 이름(한국어, 여러 가지면 대표 음식 위주로 짧게)","kcal":숫자,"carb":숫자,"protein":숫자,"fat":숫자,"sodium":숫자,"sugar":숫자}\nkcal은 전체 칼로리, carb/protein/fat/sugar(당분)는 g, sodium은 mg 단위 숫자만 쓰세요.'},
             {type:'image_url',image_url:{url:photoData,detail:'low'}}
           ]}
         ]
@@ -337,9 +370,9 @@ async function recognizePhoto(){
     recognizedFood={
       name:String(parsed.name).slice(0,40),
       kcal:num(parsed.kcal,5000),carb:num(parsed.carb,500),
-      protein:num(parsed.protein,300),fat:num(parsed.fat,300),sodium:num(parsed.sodium,10000)
+      protein:num(parsed.protein,300),fat:num(parsed.fat,300),sodium:num(parsed.sodium,10000),sugar:num(parsed.sugar,300)
     };
-    const inp=$('#foodName');inp.value=recognizedFood.name;inp.readOnly=true;customFood=null;const cn=$('#customNutri');if(cn)cn.hidden=true;
+    const inp=$('#foodName');inp.value=recognizedFood.name;inp.readOnly=true;
     estimate();
     setStatus(`✅ 사진 속 음식은 <b>${esc(recognizedFood.name)}</b> 같아요. 아래 예상 칼로리를 확인하고, 양이 다르면 양·인원 선택으로 조절해 주세요. (사진 기준 추정값입니다)`);
     toast('음식을 알아봤어요!');
@@ -355,8 +388,12 @@ async function recognizePhoto(){
 function render(){
   const logs=todayLogs();const t=totals(logs);
   $('#todayLabel').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
+  const menuBtn=(id,label)=>`<button type="button" class="menu-btn" data-open-section="${id}" aria-expanded="${openSections.has(id)}" aria-controls="${id}">${label} <span class="menu-arrow">${openSections.has(id)?'▲':'▼'}</span></button>`;
+  const hasApiKey=!!getApiKey();
   $('#app').innerHTML=`
-  <section class="card">
+  ${hasApiKey?'':aiSettingsHtml()}
+
+  <section class="card${openSections.has('mealSection')?'':' section-hidden'}" id="mealSection">
     <h2>➕ 식사 기록하기</h2>
     <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">1. 먹기 전에 사진 찍기 (선택)
       <div class="choice-grid">
@@ -373,20 +410,6 @@ function render(){
     <label class="field">2. 음식 종류
       <span class="combo"><input id="foodName" class="combo-input" autocomplete="off" readonly placeholder="눌러서 음식을 고르세요"></span>
     </label>
-    <div id="customNutri" class="notice" hidden>✏ 목록에 없는 음식의 영양 정보를 아는 만큼 적어 주세요. 모르면 비워 두어도 되고, 그때는 0으로 기록됩니다.
-      <label class="field" style="margin-top:12px">칼로리 (kcal)
-        <input type="number" id="cKcal" min="0" max="5000" inputmode="numeric" placeholder="예: 350">
-      </label>
-      <label class="field">단백질 (g)
-        <input type="number" id="cProtein" min="0" max="300" inputmode="numeric" placeholder="예: 20">
-      </label>
-      <label class="field">탄수화물 (g)
-        <input type="number" id="cCarb" min="0" max="500" inputmode="numeric" placeholder="예: 40">
-      </label>
-      <label class="field" style="margin-bottom:0">나트륨 (mg)
-        <input type="number" id="cSodium" min="0" max="10000" inputmode="numeric" placeholder="예: 600">
-      </label>
-    </div>
     <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">3. 얼마나 드셨어요?
       <div class="choice-grid" id="portionGrid">
         <button type="button" class="choice" data-portion="0.6">조금</button>
@@ -406,12 +429,12 @@ function render(){
     <button class="primary" id="addBtn">기록 추가하기</button>
   </section>
 
-  <section class="card">
+  <section class="card${openSections.has('logsSection')?'':' section-hidden'}" id="logsSection">
     <h2>🍽 오늘 기록 (${logs.length}개)</h2>
-    ${logs.length?logs.map((l,i)=>`<div class="log-item">${l.photo?`<img src="${l.photo}" alt="">`:''}<div class="log-main"><div class="log-name">${esc(l.name)}</div><div class="log-meta">${Math.round(l.kcal)} kcal · 단백질 ${Math.round(l.protein)}g · 나트륨 ${Math.round(l.sodium).toLocaleString()}mg · ${esc(l.time)}</div></div><button class="danger" data-del="${i}">삭제</button></div>`).join(''):'<p class="muted">아직 기록이 없습니다.</p>'}
+    ${logs.length?logs.map((l,i)=>`<div class="log-item">${l.photo?`<img src="${l.photo}" alt="">`:''}<div class="log-main"><div class="log-name">${esc(l.name)}</div><div class="log-meta">${Math.round(l.kcal)} kcal · 단백질 ${Math.round(l.protein)}g · 당분 ${Math.round(l.sugar||0)}g · 나트륨 ${Math.round(l.sodium).toLocaleString()}mg · ${esc(l.time)}</div></div><button class="danger" data-del="${i}">삭제</button></div>`).join(''):'<p class="muted">아직 기록이 없습니다.</p>'}
   </section>
 
-  <section class="card">
+  <section class="card${openSections.has('nutritionSection')?'':' section-hidden'}" id="nutritionSection">
     <h2>📊 오늘 영양 합계</h2>
     <div class="summary">
       <div class="stat"><div class="num">${Math.round(t.kcal).toLocaleString()}</div><div class="label">오늘 칼로리 (kcal)</div>
@@ -427,12 +450,29 @@ function render(){
       <div class="stat"><div class="num">${Math.round(t.sodium).toLocaleString()}mg</div><div class="label">나트륨</div>
         <div class="bar-track"><div class="bar-fill ${t.sodium>GOAL.sodium?'over':''}" style="width:${Math.min(100,t.sodium/GOAL.sodium*100)}%"></div></div>
         <div class="small muted">목표 ${GOAL.sodium.toLocaleString()}mg 이하</div></div>
+      <div class="stat"><div class="num">${Math.round(t.sugar)}g</div><div class="label">당분</div>
+        <div class="bar-track"><div class="bar-fill ${t.sugar>GOAL.sugar?'over':''}" style="width:${Math.min(100,t.sugar/GOAL.sugar*100)}%"></div></div>
+        <div class="small muted">목표 ${GOAL.sugar}g 이하 (하루 열량의 약 10%)</div></div>
     </div>
     ${tipsHtml(t)}
   </section>
 
 
   ${exerciseHtml(t)}
+
+  ${weekHtml()}
+
+  <section class="card" id="menuSection">
+    <h2>필요할 때만 열어 보세요</h2>
+    <p class="muted">복용약·혈당·혈압·병원 일정은 평소 숨겨 둡니다. 버튼을 누르면 그 내용만 펼쳐집니다.</p>
+    <div class="menu-grid">
+      ${menuBtn('medsSection','💊 복용약 체크하기')}
+      ${menuBtn('glucoseSection','🩸 혈당 체크하기')}
+      ${menuBtn('bpSection','❤️ 혈압 체크하기')}
+      ${menuBtn('visitsSection','🏥 병원 일정 확인하기')}
+      ${menuBtn('shopSection','🛒 건강 챙기기')}
+    </div>
+  </section>
 
   ${medsHtml()}
 
@@ -442,51 +482,71 @@ function render(){
 
   ${visitsHtml()}
 
-  ${weekHtml()}
-
-  ${aiSettingsHtml()}
-
-  <section class="card">
+  <section class="card${openSections.has('shopSection')?'':' section-hidden'}" id="shopSection">
     <h2>🛒 건강 챙기기</h2>
     <p class="muted">단백질 보충제, 혈압계, 걷기 운동용품 같은 건강 상품을 모아둘 자리입니다.</p>
     <a class="book" href="https://www.coupang.com/np/search?q=%EA%B1%B4%EA%B0%95%EC%8B%9D%ED%92%88" target="_blank" rel="noopener noreferrer">
       <span class="tag">제휴 연결 예정</span><br><b>쿠팡 건강식품 보러 가기</b>
       <div class="small muted">일반 링크입니다. 제휴 링크 연결 후 구매 시 수수료가 지급될 수 있습니다.</div>
     </a>
-  </section>`;
+    <button class="secondary big-btn close-section" data-close-section="shopSection">닫기</button>
+  </section>
+
+  ${hasApiKey?`<section class="card" id="aiSettingsMenu">
+    <h2>🤖 사진 음식 자동 인식</h2>
+    <p class="muted">✅ API 키가 등록되어 있어요. 설정은 평소 접어 둡니다. 키를 바꾸거나 지울 때만 눌러서 열어 보세요.</p>
+    <div class="menu-grid">
+      ${menuBtn('aiSettings','🤖 사진 음식 자동 인식 설정')}
+    </div>
+  </section>
+
+  ${aiSettingsHtml()}`:''}`;
   bind();
 }
 
-function customNutrition(){
-  const v=id=>{const el=document.getElementById(id);const n=el?Number(el.value):0;return isFinite(n)&&n>0?n:0};
-  return {kcal:v('cKcal'),carb:v('cCarb'),protein:v('cProtein'),fat:0,sodium:v('cSodium')};
-}
-function syncCustom(){
-  const inp=$('#foodName');const name=inp?inp.value.trim():'';
-  if(!name){customFood=null;return}
-  if(recognizedFood&&recognizedFood.name===name)return;
-  if(FOODS.some(f=>f.name===name))return;
-  customFood={name,...customNutrition(),custom:true};
-}
 function currentFood(){
   const name=$('#foodName').value.trim();
-  if(!name)return null;
   if(recognizedFood&&recognizedFood.name===name)return recognizedFood;
-  const known=FOODS.find(f=>f.name===name);
-  if(known)return known;
-  if(customFood&&customFood.name===name)return customFood;
-  return null;
+  return FOODS.find(f=>f.name===name)||null;
 }
 function estimate(){
   const f=currentFood();const box=$('#estimate');
   if(!f){box.textContent='음식을 고르거나, 사진으로 음식 알아보기를 눌러 주세요.';return null}
   const r=portion/people;
-  const e={name:f.name,kcal:f.kcal*r,carb:f.carb*r,protein:f.protein*r,fat:f.fat*r,sodium:f.sodium*r};
-  box.innerHTML=`<b>${esc(f.name)}</b>${f.custom?' <span class="small muted">(직접 입력)</span>':''} · 예상 <b>${Math.round(e.kcal)} kcal</b><br>탄수화물 ${Math.round(e.carb)}g · 단백질 ${Math.round(e.protein)}g · 지방 ${Math.round(e.fat)}g · 나트륨 ${Math.round(e.sodium).toLocaleString()}mg`+(f.custom?'<br><span class="small muted">직접 입력한 음식은 영양 정보 칸에 적은 값만 반영됩니다. 모든 값이 0이면 0 kcal로 기록되니, 아는 만큼 적어 주세요.</span>':'');
+  const e={name:f.name,kcal:f.kcal*r,carb:f.carb*r,protein:f.protein*r,fat:f.fat*r,sodium:f.sodium*r,sugar:(f.sugar||0)*r};
+  box.innerHTML=`<b>${esc(f.name)}</b> · 예상 <b>${Math.round(e.kcal)} kcal</b><br>탄수화물 ${Math.round(e.carb)}g · 단백질 ${Math.round(e.protein)}g · 지방 ${Math.round(e.fat)}g · 당분 ${Math.round(e.sugar)}g · 나트륨 ${Math.round(e.sodium).toLocaleString()}mg`;
   return e;
 }
 
 function bind(){
+  /* 첫 화면 큰 버튼 목록: 누른 섹션만 펼치고, 다시 누르면 접는다 */
+  const sensitiveOpenBtn={medsSection:'#openMeds',glucoseSection:'#openGlucose',bpSection:'#openBp',visitsSection:'#openVisits'};
+  const sensitiveCloseBtn={medsSection:'#closeMedsTop',glucoseSection:'#closeGlucoseTop',bpSection:'#closeBpTop',visitsSection:'#closeVisitsTop'};
+  const syncMenuBtn=(id)=>{
+    const b=document.querySelector(`[data-open-section="${id}"]`);if(!b)return;
+    const open=openSections.has(id);
+    b.setAttribute('aria-expanded',String(open));
+    const arrow=b.querySelector('.menu-arrow');if(arrow)arrow.textContent=open?'▲':'▼';
+  };
+  document.querySelectorAll('[data-open-section]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.openSection;const sec=document.getElementById(id);if(!sec)return;
+    if(openSections.has(id)){
+      const closeBtn=sensitiveCloseBtn[id]?$(sensitiveCloseBtn[id]):null;
+      if(closeBtn){closeBtn.click();return}
+      openSections.delete(id);sec.classList.add('section-hidden');syncMenuBtn(id);return;
+    }
+    openSections.add(id);
+    const openBtn=sensitiveOpenBtn[id]?$(sensitiveOpenBtn[id]):null;
+    if(openBtn){openBtn.click();return}
+    sec.classList.remove('section-hidden');syncMenuBtn(id);
+    sec.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.querySelectorAll('.close-section').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.closeSection;const sec=document.getElementById(id);
+    openSections.delete(id);if(sec)sec.classList.add('section-hidden');syncMenuBtn(id);
+    const menu=id==='aiSettings'?$('#aiSettingsMenu'):$('#menuSection');if(menu)menu.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+
   /* 음식 선택 드롭다운: 흰 배경 검정 글씨, 터치해도 키보드 안 올라옴 */
   const inp=$('#foodName');const wrap=inp.parentElement;
   const arrow=document.createElement('span');arrow.className='combo-arrow';arrow.textContent='▼';wrap.appendChild(arrow);
@@ -499,20 +559,14 @@ function bind(){
     list.querySelectorAll('.combo-item').forEach(item=>{
       item.addEventListener('click',e=>{
         e.preventDefault();e.stopPropagation();
-        if(item.classList.contains('combo-manual')){close();inp.readOnly=false;inp.value='';recognizedFood=null;customFood=null;const cn=$('#customNutri');if(cn)cn.hidden=false;inp.focus();estimate();return}
-        recognizedFood=null;customFood=null;const cn=$('#customNutri');if(cn)cn.hidden=true;
-        inp.value=item.textContent.replace(/\s*\d+ kcal\s*$/,'').trim();
+        if(item.classList.contains('combo-manual')){close();inp.readOnly=false;inp.value='';inp.focus();return}
+        recognizedFood=null;inp.value=item.textContent.replace(/\s*\d+ kcal\s*$/,'').trim();
         inp.readOnly=true;close();estimate();
       });
     });
   };
   inp.addEventListener('click',()=>{if(!inp.readOnly)return;if(list.hidden)show();else close()});
-  inp.addEventListener('blur',()=>setTimeout(()=>{
-    if(document.activeElement===inp)return; // '직접 입력'을 눌러 다시 포커스를 잡은 경우는 유지
-    if(!inp.readOnly){inp.readOnly=true;syncCustom();estimate()}close();
-  },200));
-  inp.addEventListener('input',()=>{if(!inp.readOnly){syncCustom();estimate()}});
-  ['cKcal','cProtein','cCarb','cSodium'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',()=>{syncCustom();estimate()})});
+  inp.addEventListener('blur',()=>setTimeout(()=>{if(!inp.readOnly){inp.readOnly=true;estimate()}close()},200));
   document.addEventListener('mousedown',e=>{if(!wrap.contains(e.target))close()});
   document.addEventListener('touchstart',e=>{if(!wrap.contains(e.target))close()},{passive:true});
 
@@ -543,14 +597,12 @@ function bind(){
   });
 
   $('#addBtn').onclick=()=>{
-    if(!$('#foodName').readOnly)syncCustom();
     const e=estimate();
     if(!e){toast('음식 종류를 먼저 골라 주세요.');return}
     const all=loadAll();const key=todayKey();
     all[key]=all[key]||[];
-    const {custom:isCustom,...nutri}=e;
-    all[key].push({...nutri,photo:photoData,time:new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})});
-    saveAll(all);photoData='';recognizedFood=null;customFood=null;portion=1;people=1;
+    all[key].push({...e,photo:photoData,time:new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})});
+    saveAll(all);photoData='';recognizedFood=null;portion=1;people=1;
     render();toast('기록했어요. 식후 10분 걷기 잊지 마세요!');
     window.scrollTo({top:0,behavior:'smooth'});
   };
@@ -577,8 +629,13 @@ function bind(){
     document.querySelectorAll('.med-taken').forEach(x=>{m.taken[todayKey()][x.value]=x.checked});
     return m;
   };
+  const openMedsBtn=$('#openMeds');
+  if(openMedsBtn)openMedsBtn.onclick=()=>{medsOpen=true;render();const s=$('#medsSection');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})};
+  const closeMeds=()=>{saveMeds(collectMeds());medsOpen=false;openSections.delete('medsSection');render();toast('복용약을 숨겼어요.')};
+  const closeMedsBtn=$('#closeMeds');if(closeMedsBtn)closeMedsBtn.onclick=closeMeds;
+  const closeMedsTop=$('#closeMedsTop');if(closeMedsTop)closeMedsTop.onclick=closeMeds;
   const saveMedsBtn=$('#saveMeds');
-  if(saveMedsBtn)saveMedsBtn.onclick=()=>{saveMeds(collectMeds());render();toast('약 설정을 저장했어요.');checkMedAlarm()};
+  if(saveMedsBtn)saveMedsBtn.onclick=()=>{saveMeds(collectMeds());medsOpen=false;openSections.delete('medsSection');render();toast('저장했어요. 복용약을 숨겼어요.');checkMedAlarm()};
   document.querySelectorAll('.med-taken').forEach(x=>x.onchange=()=>{saveMeds(collectMeds())});
   const notifyBtn=$('#notifyBtn');
   if(notifyBtn)notifyBtn.onclick=async()=>{
@@ -588,7 +645,15 @@ function bind(){
     toast(perm==='granted'?'알림 권한이 허용됐어요.':'알림 권한이 허용되지 않았어요.');
   };
 
-  /* 혈당·혈압·병원 일정 */
+  /* 혈당·혈압·병원 일정 토글 */
+  const bindToggle=(openId,closeIds,setOpen,sectionId,hideMsg)=>{
+    const openBtn=$(openId);
+    if(openBtn)openBtn.onclick=()=>{setOpen(true);render();const sec=$(sectionId);if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'})};
+    closeIds.forEach(id=>{const b=$(id);if(b)b.onclick=()=>{setOpen(false);openSections.delete(sectionId.slice(1));render();toast(hideMsg)}});
+  };
+  bindToggle('#openGlucose',['#closeGlucose','#closeGlucoseTop'],v=>{glucoseOpen=v},'#glucoseSection','혈당을 숨겼어요.');
+  bindToggle('#openBp',['#closeBp','#closeBpTop'],v=>{bpOpen=v},'#bpSection','혈압을 숨겼어요.');
+  bindToggle('#openVisits',['#closeVisits','#closeVisitsTop'],v=>{visitsOpen=v},'#visitsSection','병원 일정을 숨겼어요.');
   let glucoseKind='공복';
   document.querySelectorAll('#glucoseKindGrid .choice').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('#glucoseKindGrid .choice').forEach(x=>x.classList.remove('selected'));
@@ -643,13 +708,14 @@ function bind(){
     const v=$('#apiKeyInput').value.trim();
     if(!v){toast('API 키를 입력해 주세요.');return}
     try{localStorage.setItem('health50-openai-key',v)}catch(e){toast('저장에 실패했어요.');return}
-    render();toast('API 키를 저장했어요. 이제 사진 인식을 쓸 수 있어요.');
+    openSections.delete('aiSettings');render();toast('등록됐어요. 이제 사진 인식을 쓸 수 있어요. 설정은 맨 뒤 버튼으로 숨겼어요.');
     window.scrollTo({top:0,behavior:'smooth'});
   };
   const deleteKeyBtn=$('#deleteApiKey');
   if(deleteKeyBtn)deleteKeyBtn.onclick=()=>{
     localStorage.removeItem('health50-openai-key');
-    render();toast('저장된 API 키를 삭제했어요.');
+    openSections.delete('aiSettings');render();toast('저장된 API 키를 삭제했어요. 다시 쓰려면 맨 위에서 등록해 주세요.');
+    window.scrollTo({top:0,behavior:'smooth'});
   };
 
 }

@@ -68,3 +68,19 @@ footer{max-width:900px;margin:auto;padding:0 16px 40px;color:#4c5f5a;font-size:1
 .check-row{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #b9ccc6;border-radius:16px;padding:16px;font-size:20px;font-weight:700;cursor:pointer;color:#111}
 .check-row input{width:28px;height:28px;flex:0 0 auto;accent-color:#0f3d3a}
 .big-btn{width:100%;margin-top:12px}
+.meds-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.meds-head h2{margin:0}
+.meds-close{flex:0 0 auto;padding:14px 22px;font-size:20px}
+
+.section-hidden{display:none!important}
+.menu-grid{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.menu-btn{width:100%;text-align:left;padding:22px 20px;font-size:23px;background:#e7f0ed;color:#0f3d3a;border:2px solid #cfe0da;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.menu-btn[aria-expanded="true"]{background:#0f3d3a;color:#fff;border-color:#0f3d3a}
+.menu-arrow{flex:0 0 auto;font-size:20px}
+
+/* API 키 없을 때 맨 위 등록 카드 */
+.api-key-top{border:3px solid #f2c14e;background:#fffdf4}
+.api-key-top h2{font-size:28px}
+.api-key-guide{font-size:20px}
+.api-key-top input{font-size:22px;padding:20px 16px}
+.api-key-top .primary{font-size:24px;padding:22px 20px}

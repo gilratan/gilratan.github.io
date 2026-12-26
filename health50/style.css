@@ -110,3 +110,29 @@ footer{max-width:900px;margin:auto;padding:0 16px 40px;color:#4c5f5a;font-size:1
 .key-steps li{margin:7px 0;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .key-link{color:#0b5a86;font-weight:800;text-decoration:underline;overflow-wrap:anywhere}
 .key-btn{display:block;background:#0f3d3a;color:#fff;text-align:center;padding:14px 12px;border-radius:14px;font-size:18px;font-weight:800;text-decoration:none;line-height:1.35;word-break:keep-all}
+
+/* 식사 시간대 선택 칩과 기록 배지 */
+.mealtype-wrap{margin:0 0 18px}
+.mealtype-label{font-size:17px;font-weight:800;color:#4c5f5a;margin-bottom:8px;line-height:1.4;word-break:keep-all}
+.mealtype-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mealtype-chip{border:2px solid #b9ccc6;background:#fff;color:#111;border-radius:16px;padding:14px 8px;font-size:21px;font-weight:900;line-height:1.25;white-space:nowrap;text-align:center}
+.mealtype-chip.selected{background:#0f3d3a;color:#fff;border-color:#0f3d3a}
+.meal-badge{display:inline-block;background:#0f3d3a;color:#fff;font-size:15px;font-weight:800;padding:3px 10px;border-radius:999px;margin-right:6px;vertical-align:middle;white-space:nowrap;line-height:1.4}
+@media(max-width:360px){.mealtype-chip{font-size:19px;padding:12px 4px}}
+
+/* 홈 화면에 추가하기 안내 */
+.install-guide{background:#eef6f3;border:1px solid #cfe0da;border-radius:16px;padding:14px 16px;margin:10px 0}
+.install-title{display:block;font-size:19px;color:#0f3d3a;margin-bottom:4px;line-height:1.4}
+.install-steps{margin:0;padding-left:24px;font-size:18px}
+.install-steps li{margin:7px 0;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.install-tip{background:#fff7dd;border:2px solid #f2c14e;border-radius:16px;padding:14px 16px;margin:12px 0;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+
+/* 기록 저장·불러오기(백업) */
+.backup-box{background:#eef6f3;border:1px solid #cfe0da;border-radius:16px;padding:14px 16px;margin:10px 0 12px}
+.backup-title{display:block;font-size:19px;color:#0f3d3a;margin-bottom:4px;line-height:1.4}
+.backup-box .big-btn{margin-top:10px}
+.backup-label{display:block;width:100%;text-align:center;background:#e7f0ed;color:#0f3d3a;border:2px solid #cfe0da;padding:18px 16px;border-radius:16px;font-size:21px;font-weight:900;cursor:pointer;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.backup-label:active{background:#d6e5e0}
+.backup-status{min-height:0;margin:8px 0 0;font-weight:700;color:#0f3d3a;word-break:keep-all;overflow-wrap:anywhere}
+.backup-status:empty{display:none}
+.backup-note{background:#fff7dd;border:2px solid #f2c14e;border-radius:16px;padding:12px 16px;margin:12px 0 0;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}

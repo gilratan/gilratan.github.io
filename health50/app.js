@@ -55,6 +55,17 @@ let recognizedFood=null; // 사진 인식 결과 (사진 전체 기준 추정값
 let customFood=null;     // 목록에 없어 직접 입력한 음식 {name,kcal,carb,protein,fat,sodium,sugar,custom:true}
 let portion=1;      // 0.6 조금, 1 보통, 1.5 많이
 let people=1;       // 나누어 먹은 인원
+/* 식사 시간대: KST 시각으로 기본 선택, 사용자가 누르면 바뀜. render()에도 유지 */
+const MEAL_TYPES=[['아침','🌅 아침'],['점심','☀️ 점심'],['저녁','🌙 저녁'],['간식','🍪 간식']];
+const MEAL_BADGE={'아침':'🌅 아침','점심':'☀️ 점심','저녁':'🌙 저녁','간식':'🍪 간식'};
+function defaultMealType(d=new Date()){
+  const h=(d.getUTCHours()+9)%24; // 기기 시간대와 무관하게 KST 기준
+  if(h>=5&&h<=10)return '아침';
+  if(h>=11&&h<=15)return '점심';
+  if(h>=16&&h<=21)return '저녁';
+  return '간식';
+}
+let mealType=defaultMealType();
 const ALWAYS_VISIBLE=new Set(['mealSection','logsSection','nutritionSection','exerciseSection','weekSection']);
 let openSections=new Set(ALWAYS_VISIBLE); // 바로 보이는 섹션 + 펼쳐 둔 토글 섹션
 /* render()가 다시 실행돼도(메뉴 토글 등) 입력 중인 값이 날아가지 않도록 보관하는 상태 */
@@ -345,6 +356,126 @@ function shopHtml(){
   </section>`;
 }
 
+/* 홈 화면에 추가(앱처럼 쓰기) 안내 */
+function installHtml(){
+  return `<section class="card${openSections.has('installSection')?'':' section-hidden'}" id="installSection">
+    <h2>📱 홈 화면에 추가하기</h2>
+    <p class="muted">홈 화면에 🥗 아이콘을 만들어 두면 앱처럼 한 번에 열 수 있어요. 무료이고 따로 설치할 필요가 없어요.</p>
+    <div class="install-guide">
+      <b class="install-title">🤖 안드로이드 (삼성 인터넷 · 크롬)</b>
+      <ol class="install-steps">
+        <li>오른쪽 위 <b>⋮</b> (또는 <b>≡</b>) 버튼을 누르세요.</li>
+        <li><b>홈 화면에 추가</b>를 고르세요.</li>
+        <li><b>추가</b>를 누르면 끝! 홈 화면에 <b>50 건강코치</b> 아이콘이 생겨요.</li>
+      </ol>
+    </div>
+    <div class="install-guide">
+      <b class="install-title">🍎 아이폰 (Safari)</b>
+      <ol class="install-steps">
+        <li>아래 가운데 <b>공유(□↑)</b> 버튼을 누르세요.</li>
+        <li>아래로 내려 <b>홈 화면에 추가</b>를 고르세요.</li>
+        <li>오른쪽 위 <b>추가</b>를 누르면 끝!</li>
+      </ol>
+    </div>
+    <p class="install-tip small">💬 <b>카카오톡에서 열었을 때</b>는 먼저 오른쪽 위 <b>⋮</b> → <b>다른 브라우저로 열기</b>(크롬·삼성 인터넷·Safari)를 누른 다음, 위 방법대로 홈 화면에 추가해 주세요.</p>
+    <p class="small muted">기록은 지금 쓰는 브라우저에 저장돼요. 다른 브라우저나 다른 기기로 옮길 때는 <b>💾 기록 저장·불러오기</b>를 이용해 주세요.</p>
+    <button class="secondary big-btn close-section" data-close-section="installSection">닫기</button>
+  </section>`;
+}
+
+/* 기록 백업(내보내기)·복원(불러오기). OpenAI API 키는 백업에 넣지 않는다. */
+const BACKUP_KEYS=['health50-logs','health50-exercise','health50-meds','health50-health'];
+function buildBackup(){
+  const data={};
+  BACKUP_KEYS.forEach(k=>{
+    const raw=localStorage.getItem(k);
+    if(raw==null)return;
+    try{data[k]=JSON.parse(raw)}catch(e){/* 망가진 값은 건너뛴다 */}
+  });
+  return {app:'50 건강코치',format:'health50-backup',version:1,savedAt:new Date().toISOString(),data};
+}
+function validateBackup(obj){
+  if(!obj||typeof obj!=='object'||Array.isArray(obj))return null;
+  if(obj.format&&obj.format!=='health50-backup')return null;
+  let data=obj.data;
+  if(!data||typeof data!=='object'||Array.isArray(data)){
+    const flat={};BACKUP_KEYS.forEach(k=>{if(k in obj)flat[k]=obj[k]});
+    if(!Object.keys(flat).length)return null;
+    data=flat;
+  }
+  const out={};
+  BACKUP_KEYS.forEach(k=>{
+    const v=data[k];
+    if(v===undefined||v===null)return;
+    if(typeof v!=='object'||Array.isArray(v))throw new Error('bad:'+k);
+    if(k==='health50-logs'){
+      Object.keys(v).forEach(day=>{if(!Array.isArray(v[day]))throw new Error('bad:'+k)});
+    }
+    if(k==='health50-health'){
+      ['glucose','bp','visits'].forEach(p=>{if(v[p]!==undefined&&!Array.isArray(v[p]))throw new Error('bad:'+k)});
+    }
+    out[k]=v;
+  });
+  if(!Object.keys(out).length)return null;
+  return out;
+}
+function exportBackup(){
+  const backup=buildBackup();
+  const name='health50-backup-'+todayKey().replace(/-/g,'')+'.json';
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;a.download=name;a.style.display='none';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),3000);
+  const st=$('#backupStatus');
+  if(st)st.textContent='✅ '+name+' 파일을 내려받았어요. 새 브라우저나 다른 기기에서 「📁 저장한 기록 불러오기」로 열어 주세요.';
+  toast('기록 파일을 저장했어요.');
+  return backup;
+}
+function applyBackupData(data){
+  BACKUP_KEYS.forEach(k=>{if(data[k]!==undefined)localStorage.setItem(k,JSON.stringify(data[k]))});
+}
+function handleBackupFile(file){
+  if(!file)return;
+  const setSt=m=>{const el=$('#backupStatus');if(el)el.textContent=m};
+  if(file.size>5*1024*1024){toast('파일이 너무 커요. 50 건강코치 백업 파일을 골라 주세요.');return}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    let parsed;
+    try{parsed=JSON.parse(String(reader.result))}catch(e){setSt('❌ 파일을 읽지 못했어요. 50 건강코치에서 저장한 .json 파일을 골라 주세요.');toast('백업 파일이 아니에요.');return}
+    let data=null;
+    try{data=validateBackup(parsed)}catch(e){data=null}
+    if(!data){setSt('❌ 50 건강코치에서 저장한 백업 파일이 아니에요.');toast('50 건강코치 백업 파일이 아니에요.');return}
+    try{applyBackupData(data)}catch(e){toast('저장 공간이 부족해 불러오지 못했어요.');return}
+    render();
+    toast('저장된 기록을 불러왔어요!');
+    const el=$('#backupStatus');
+    if(el)el.textContent='✅ '+(file.name||'백업 파일')+'에서 기록을 불러왔어요.'+(parsed.savedAt?' (저장 시각: '+new Date(parsed.savedAt).toLocaleString('ko-KR')+')':'');
+  };
+  reader.onerror=()=>toast('파일을 읽지 못했어요.');
+  reader.readAsText(file,'utf-8');
+}
+function backupHtml(){
+  return `<section class="card${openSections.has('backupSection')?'':' section-hidden'}" id="backupSection">
+    <h2>💾 기록 저장·불러오기</h2>
+    <p class="muted">브라우저를 바꾸거나 폰과 노트북을 오가며 쓸 때, 기록을 파일 하나로 저장해 두고 그대로 옮길 수 있어요.</p>
+    <div class="backup-box">
+      <b class="backup-title">📤 다른 곳으로 옮기기 · 내보내기</b>
+      <p class="small muted">식단 · 운동 · 복용약 · 혈당/혈압/병원 일정을 <b>health50-backup-날짜.json</b> 파일 하나로 내려받아요.</p>
+      <button type="button" class="primary big-btn" id="exportBackup">💾 내 기록 파일로 저장</button>
+    </div>
+    <div class="backup-box">
+      <b class="backup-title">📥 이어서 쓰기 · 불러오기</b>
+      <p class="small muted">저장해 둔 백업 파일을 고르면 이 브라우저의 기록을 그 파일 내용으로 되돌려요.</p>
+      <label class="backup-label" for="importBackup">📂 저장한 기록 불러오기</label>
+      <input type="file" id="importBackup" accept=".json,application/json" class="hidden-file">
+    </div>
+    <p class="small backup-status" id="backupStatus" role="status"></p>
+    <p class="backup-note small">🔒 OpenAI API 키는 보안상 백업 파일에 넣지 않아요. 새 브라우저에서는 API 키만 1회 다시 입력해 주세요.</p>
+    <button class="secondary big-btn close-section" data-close-section="backupSection">닫기</button>
+  </section>`;
+}
+
 /* 사진 음식 자동 인식 (OpenAI 비전, 사용자 API 키 사용) */
 function getApiKey(){try{return localStorage.getItem('health50-openai-key')||''}catch(e){return''}}
 function apiKeyGuideHtml(){
@@ -476,6 +607,7 @@ function resetMealDraft(){
   mealDraft.foodName='';mealDraft.editable=false;mealDraft.customNutriOpen=false;
   mealDraft.customNutri={kcal:'',protein:'',carb:'',fat:'',sodium:'',sugar:''};
   mealDraft.recognizeStatus='';
+  mealType=defaultMealType();
 }
 
 function render(opts){
@@ -494,6 +626,12 @@ function render(opts){
 
   <section class="card${openSections.has('mealSection')?'':' section-hidden'}" id="mealSection">
     <h2>➕ 식사 기록하기</h2>
+    <div class="mealtype-wrap">
+      <div class="mealtype-label">언제 드셨어요? (시간대를 한 번 눌러 주세요)</div>
+      <div class="mealtype-grid" id="mealTypeGrid" role="group" aria-label="식사 시간대">
+        ${MEAL_TYPES.map(([v,l])=>`<button type="button" class="mealtype-chip${mealType===v?' selected':''}" data-mealtype="${v}" aria-pressed="${mealType===v}">${l}</button>`).join('')}
+      </div>
+    </div>
     <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">1. 먹기 전에 사진 찍기 (선택)
       <div class="choice-grid">
         <label class="choice photo-btn" for="photoCamera">📷 사진 찍기</label>
@@ -550,7 +688,7 @@ function render(opts){
 
   <section class="card${openSections.has('logsSection')?'':' section-hidden'}" id="logsSection">
     <h2>🍽 오늘 기록 (${logs.length}개)</h2>
-    ${logs.length?logs.map((l,i)=>`<div class="log-item">${l.photo?`<img src="${l.photo}" alt="">`:''}<div class="log-main"><div class="log-name">${esc(l.name)}</div><div class="log-meta">${Math.round(l.kcal)} kcal · 단백질 ${Math.round(l.protein)}g · 당분 ${Math.round(l.sugar||0)}g · 나트륨 ${Math.round(l.sodium).toLocaleString()}mg · ${esc(l.time)}</div></div><button class="danger" data-del="${i}">삭제</button></div>`).join(''):'<p class="muted">아직 기록이 없습니다.</p>'}
+    ${logs.length?logs.map((l,i)=>`<div class="log-item">${l.photo?`<img src="${l.photo}" alt="">`:''}<div class="log-main"><div class="log-name">${l.mealType?`<span class="meal-badge">${MEAL_BADGE[l.mealType]||esc(l.mealType)}</span> `:''}${esc(l.name)}</div><div class="log-meta">${Math.round(l.kcal)} kcal · 단백질 ${Math.round(l.protein)}g · 당분 ${Math.round(l.sugar||0)}g · 나트륨 ${Math.round(l.sodium).toLocaleString()}mg · ${esc(l.time)}</div></div><button class="danger" data-del="${i}">삭제</button></div>`).join(''):'<p class="muted">아직 기록이 없습니다.</p>'}
   </section>
 
   <section class="card${openSections.has('nutritionSection')?'':' section-hidden'}" id="nutritionSection">
@@ -590,6 +728,8 @@ function render(opts){
       ${menuBtn('bpSection','❤️ 혈압 체크하기')}
       ${menuBtn('visitsSection','🏥 병원 일정 확인하기')}
       ${menuBtn('shopSection','💊 건강 챙기기')}
+      ${menuBtn('installSection','📱 홈 화면에 추가하기 (앱처럼 쓰기)')}
+      ${menuBtn('backupSection','💾 기록 저장·불러오기')}
     </div>
   </section>
 
@@ -602,6 +742,10 @@ function render(opts){
   ${visitsHtml()}
 
   ${shopHtml()}
+
+  ${installHtml()}
+
+  ${backupHtml()}
 
   ${hasApiKey?`<section class="card" id="aiSettingsMenu">
     <h2>🤖 사진 음식 자동 인식</h2>
@@ -738,6 +882,10 @@ function bind(){
     document.querySelectorAll('#portionGrid .choice').forEach(x=>x.classList.remove('selected'));
     b.classList.add('selected');portion=Number(b.dataset.portion);estimate();
   });
+  document.querySelectorAll('#mealTypeGrid .mealtype-chip').forEach(b=>b.onclick=()=>{
+    mealType=b.dataset.mealtype;
+    document.querySelectorAll('#mealTypeGrid .mealtype-chip').forEach(x=>{const on=x.dataset.mealtype===mealType;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))});
+  });
   document.querySelectorAll('#peopleGrid .choice').forEach(b=>b.onclick=()=>{
     document.querySelectorAll('#peopleGrid .choice').forEach(x=>x.classList.remove('selected'));
     b.classList.add('selected');people=Number(b.dataset.people);estimate();
@@ -749,7 +897,7 @@ function bind(){
     if(!e){toast('음식 종류를 먼저 골라 주세요.');return}
     const all=loadAll();const key=todayKey();
     all[key]=all[key]||[];
-    all[key].push({...e,photo:photoData,time:new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})});
+    all[key].push({...e,mealType,photo:photoData,time:new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})});
     saveAll(all);photoData='';recognizedFood=null;customFood=null;portion=1;people=1;
     render({resetMeal:true});toast('기록했어요. 식후 10분 걷기 잊지 마세요!');
     window.scrollTo({top:0,behavior:'smooth'});
@@ -866,6 +1014,15 @@ function bind(){
     localStorage.removeItem('health50-openai-key');
     apiBannerOpen=false;openSections.delete('aiSettings');render();toast('저장된 API 키를 삭제했어요. 다시 쓰려면 맨 위에서 등록해 주세요.');
     window.scrollTo({top:0,behavior:'smooth'});
+  };
+
+  const exportBtn=$('#exportBackup');
+  if(exportBtn)exportBtn.onclick=exportBackup;
+  const importInput=$('#importBackup');
+  if(importInput)importInput.onchange=e=>{
+    const f=e.target.files&&e.target.files[0];
+    e.target.value='';
+    if(f)handleBackupFile(f);
   };
 
 }

@@ -1,0 +1,32 @@
+{
+  "name": "50 건강코치",
+  "short_name": "50 건강코치",
+  "description": "50대 이상을 위한 큰 글씨 식단·건강 코치. 음식 사진과 종류만 고르면 칼로리, 단백질, 당분, 나트륨을 기록합니다.",
+  "lang": "ko",
+  "start_url": "/health50/",
+  "scope": "/health50/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f3d3a",
+  "theme_color": "#0f3d3a",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -318,20 +318,61 @@ setInterval(checkVisitAlarm,60000);
 
 
 
+/* 건강 챙기기: 네이버 쇼핑 커넥트·쿠팡파트너스 제휴 링크 */
+const SHOP_ITEMS=[
+  {partner:'naver',name:'안국건강 아이원30 루테인 지아잔틴',use:'눈 건강',url:'https://naver.me/GDQgmjYt'},
+  {partner:'naver',name:'동국제약 마시는 마그네슘 스피드샷',use:'숙면·근육',url:'https://naver.me/xrzRpcvL'},
+  {partner:'coupang',name:'종근당건강 관절연골 콘드로이친 1200',use:'관절·연골',url:'https://link.coupang.com/a/jJEf0avi0W'},
+  {partner:'coupang',name:'모레아 USB 온열안대',use:'눈 피로·건조',url:'https://link.coupang.com/a/jzjFAgKxZk'},
+  {partner:'coupang',name:'셀렉스 프로틴 오리지널',use:'단백질 보충',url:'https://link.coupang.com/a/jNmvlQjLH2'},
+  {partner:'coupang',name:'가정용 자동 혈압계',use:'집에서 매일 혈압 재기 · 쿠팡 인기 제품 모아보기',url:'https://link.coupang.com/a/jNmvlSvo5c'}
+];
+function shopHtml(){
+  const items=SHOP_ITEMS.map(it=>{
+    const naver=it.partner==='naver';
+    return `<a class="shop-item" href="${it.url}" target="_blank" rel="noopener">
+      <span class="shop-top"><span class="shop-tag ${naver?'shop-tag-naver':'shop-tag-coupang'}">${naver?'네이버 쇼핑 커넥트':'쿠팡파트너스'}</span><span class="shop-go" aria-hidden="true">›</span></span>
+      <span class="shop-name">${it.name}</span>
+      <span class="shop-use">${it.use}</span>
+    </a>`;
+  }).join('');
+  return `<section class="card${openSections.has('shopSection')?'':' section-hidden'}" id="shopSection">
+    <h2>💊 건강 챙기기</h2>
+    <p class="muted">건강 필수템을 모아 두었어요. 카드를 누르면 구매 페이지로 이동합니다.</p>
+    <div class="shop-list">${items}</div>
+    <p class="shop-disclosure small muted">일부 링크를 통해 구매하시면 일정액의 수수료를 제공받습니다.</p>
+    <button class="secondary big-btn close-section" data-close-section="shopSection">닫기</button>
+  </section>`;
+}
+
 /* 사진 음식 자동 인식 (OpenAI 비전, 사용자 API 키 사용) */
 function getApiKey(){try{return localStorage.getItem('health50-openai-key')||''}catch(e){return''}}
+function apiKeyGuideHtml(){
+  const url='https://platform.openai.com/api-keys';
+  return `<div class="key-guide">
+    <b class="key-guide-title">🔑 OpenAI API 키 발급 방법 (1~4단계)</b>
+    <ol class="key-steps">
+      <li><a class="key-link" href="${url}" target="_blank" rel="noopener">OpenAI API 키 발급 페이지(platform.openai.com/api-keys)</a>를 열고 로그인하세요.</li>
+      <li><b>+ Create new secret key</b>를 누르고 이름을 적은 뒤 만드세요.</li>
+      <li>창을 닫기 전에 <b>Copy</b>를 눌러 복사한 키를 아래 칸에 붙여넣고 <b>API 키 저장</b>을 누르세요.</li>
+      <li>한도·결제 안내가 뜨면 <b>Settings → Billing</b>에서 카드를 등록하고 최소 <b>$5</b>를 충전하세요.</li>
+    </ol>
+    <a class="key-btn" href="${url}" target="_blank" rel="noopener">🔑 OpenAI API 키 발급 페이지 바로가기 ›</a>
+  </div>`;
+}
 function apiKeyBannerHtml(){
   /* 키가 없을 때: 첫 화면을 가리지 않도록 간결한 접힘 배너로 둔다 */
   return `<details class="card api-key-banner" id="aiSettings"${apiBannerOpen?' open':''}>
     <summary class="api-key-summary">📷 사진 자동 인식(선택) · API 키 등록하기 <span class="api-key-caret">▾</span></summary>
     <div class="api-key-body">
       <p class="small muted">음식 사진을 찍으면 이름과 칼로리를 자동으로 알아봅니다. 쓰려면 <b>본인 OpenAI API 키를 한 번만 등록</b>해 주세요. 키가 없어도 음식 종류를 직접 골라 기록할 수 있어요.</p>
+      ${apiKeyGuideHtml()}
       <label class="field">OpenAI API 키
         <input type="password" id="apiKeyInput" autocomplete="off" placeholder="sk- 로 시작하는 키를 붙여넣으세요">
       </label>
       <p class="small muted" id="apiKeyStatus">아직 API 키가 없습니다. 키를 저장하면 사진 인식을 쓸 수 있어요.</p>
-      <button class="primary big-btn" id="saveApiKey">등록하고 시작하기</button>
-      <p class="small muted">키는 이 기기의 브라우저(localStorage)에만 저장되고, 사진 분석을 누를 때 OpenAI API 인증에만 사용됩니다. 다른 서버로 보내지 않습니다. 분석할 때 음식 사진은 OpenAI로 전송됩니다. 사용 요금은 OpenAI 계정에 부과될 수 있습니다. 키가 없으면 OpenAI 홈페이지(platform.openai.com)에서 만들 수 있습니다.</p>
+      <button class="primary big-btn" id="saveApiKey">API 키 저장</button>
+      <p class="small muted">키는 이 기기의 브라우저(localStorage)에만 저장되고, 사진 분석을 누를 때 OpenAI API 인증에만 사용됩니다. 다른 서버로 보내지 않습니다. 분석할 때 음식 사진은 OpenAI로 전송됩니다. 사용 요금은 OpenAI 계정에 부과될 수 있습니다.</p>
     </div>
   </details>`;
 }
@@ -342,13 +383,14 @@ function aiSettingsHtml(){
     <h2>🤖 사진 음식 자동 인식 설정</h2>
     <p>사진을 찍고 <b>사진으로 음식 알아보기</b>를 누르면, 음식 이름과 칼로리를 자동으로 채워 드립니다.</p>
     <p class="small muted">이 기능은 OpenAI API 키가 필요합니다. 키는 이 기기의 브라우저(localStorage)에만 저장되고, 사진 분석을 누를 때 OpenAI API 인증에만 사용됩니다. 다른 서버로 보내지 않습니다. 분석할 때 음식 사진은 OpenAI로 전송됩니다. 사용 요금은 OpenAI 계정에 부과될 수 있습니다.</p>
+    ${apiKeyGuideHtml()}
     <label class="field">OpenAI API 키
       <input type="password" id="apiKeyInput" autocomplete="off" placeholder="${has?'저장된 키가 있어요. 바꾸려면 새 키를 입력하세요':'sk- 로 시작하는 키를 붙여넣으세요'}">
     </label>
     <p class="small muted" id="apiKeyStatus">${has?'✅ API 키가 저장되어 있어요. 사진 인식 버튼을 사용할 수 있습니다.':'아직 API 키가 없습니다. 키를 저장하면 사진 인식을 쓸 수 있어요.'}</p>
-    <button class="${has?'secondary':'primary'} big-btn" id="saveApiKey">${has?'API 키 저장':'등록하고 시작하기'}</button>
+    <button class="${has?'secondary':'primary'} big-btn" id="saveApiKey">API 키 저장</button>
     ${has?'<button class="danger big-btn" id="deleteApiKey">저장된 API 키 삭제</button>':''}
-    <p class="small muted">키가 없으면 OpenAI 홈페이지(platform.openai.com)에서 API 키를 만들 수 있습니다. 인식 결과는 사진 기준 추정값이니, 실제 양과 다르면 양·인원 선택으로 조절해 주세요.</p>
+    <p class="small muted">인식 결과는 사진 기준 추정값이니, 실제 양과 다르면 양·인원 선택으로 조절해 주세요.</p>
     ${has?'<button class="secondary big-btn close-section" data-close-section="aiSettings">닫기</button>':''}
   </section>`;
 }
@@ -547,7 +589,7 @@ function render(opts){
       ${menuBtn('glucoseSection','🩸 혈당 체크하기')}
       ${menuBtn('bpSection','❤️ 혈압 체크하기')}
       ${menuBtn('visitsSection','🏥 병원 일정 확인하기')}
-      ${menuBtn('shopSection','🛒 건강 챙기기')}
+      ${menuBtn('shopSection','💊 건강 챙기기')}
     </div>
   </section>
 
@@ -559,15 +601,7 @@ function render(opts){
 
   ${visitsHtml()}
 
-  <section class="card${openSections.has('shopSection')?'':' section-hidden'}" id="shopSection">
-    <h2>🛒 건강 챙기기</h2>
-    <p class="muted">단백질 보충제, 혈압계, 걷기 운동용품 같은 건강 상품을 쿠팡에서 찾아볼 수 있어요.</p>
-    <a class="book" href="https://www.coupang.com/np/search?q=%EA%B1%B4%EA%B0%95%EC%8B%9D%ED%92%88" target="_blank" rel="noopener noreferrer">
-      <b>쿠팡 건강식품 보러 가기</b>
-      <div class="small muted">쿠팡으로 이동하는 외부 링크입니다.</div>
-    </a>
-    <button class="secondary big-btn close-section" data-close-section="shopSection">닫기</button>
-  </section>
+  ${shopHtml()}
 
   ${hasApiKey?`<section class="card" id="aiSettingsMenu">
     <h2>🤖 사진 음식 자동 인식</h2>

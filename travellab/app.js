@@ -254,6 +254,8 @@ function normalizeState(){
  if(!Array.isArray(state.stayTypes))state.stayTypes=[];
  state.stayTypes=state.stayTypes.filter(x=>STAY_TYPES.includes(x));
  state.flightConfirmed=!!state.flightConfirmed;
+ state.outTime=state.outDepTime?slotOf(state.outDepTime):'';
+ state.inTime=state.inDepTime?slotOf(state.inDepTime):'';
  if(!state.fromAirport&&String(state.from||'').trim())state.fromAirport=originAirportFor(state.from);
  if(state.fromAirport&&state.fromAirport!=='CUSTOM'&&!krAirport(state.fromAirport))state.fromAirport='';
  if(state.fromAirport!=='CUSTOM')state.fromAirportCustom='';
@@ -379,7 +381,6 @@ function render(){
     <label class="field">${F('destAirport')}<select id="outDestAirport" class="airport-select">${destAirportOptionsHtml(firstD,state.outDestAirport)}</select></label>
     ${state.outDestAirport==='CUSTOM'?`<label class="field">${F('customAirport')}<input id="outDestAirportCustom" placeholder="${F('customAirportPh')}" value="${esc(state.outDestAirportCustom)}"></label>`:''}
     ${flightOptionsHtml('out')}
-    <label class="field">${t('timeSlot')}<select id="outTime">${slots(state.outTime)}</select></label>
     <div class="time-grid"><label class="field">${F('depTime')}<input id="outDepTime" class="flight-time" type="time" value="${esc(state.outDepTime)}"></label>
     <label class="field">${F('arrTime')}<input id="outArrTime" class="flight-time" type="time" value="${esc(state.outArrTime)}"></label></div>
     <label class="field">${t('airline')}<span class="combo"><input id="outAir" class="combo-input" data-options="airlines" autocomplete="off" readonly placeholder="${t('airlinePh')}" value="${esc(airlineName(state.outAir))}"></span></label></fieldset>
@@ -389,7 +390,6 @@ function render(){
     <label class="field">${F('returnDestAirport')}<select id="inDestAirport" class="airport-select">${krAirportOptions(state.inDestAirport)}</select></label>
     ${state.inDestAirport==='CUSTOM'?`<label class="field">${F('customAirport')}<input id="inDestAirportCustom" placeholder="${F('customAirportPh')}" value="${esc(state.inDestAirportCustom)}"></label>`:''}
     ${flightOptionsHtml('in')}
-    <label class="field">${t('timeSlot')}<select id="inTime">${slots(state.inTime)}</select></label>
     <div class="time-grid"><label class="field">${F('depTime')}<input id="inDepTime" class="flight-time" type="time" value="${esc(state.inDepTime)}"></label>
     <label class="field">${F('arrTime')}<input id="inArrTime" class="flight-time" type="time" value="${esc(state.inArrTime)}"></label></div>
     <label class="field">${t('airline')}<span class="combo"><input id="inAir" class="combo-input" data-options="airlines" autocomplete="off" readonly placeholder="${t('airlinePh')}" value="${esc(airlineName(state.inAir))}"></span></label></fieldset>
@@ -405,7 +405,6 @@ function render(){
  <section class="card"><h2>${t('saved')}</h2><div id="savedList">${savedHtml()}</div></section>`;
  bind();
 }
-function slots(v){return `<option value="" ${!v?'selected':''}>${F('phTimeSlot')}</option>`+['dawn','morning','afternoon','evening','night'].map(s=>`<option value="${s}" ${v===s?'selected':''}>${t(s)}</option>`).join('')}
 function readForm(){
  const fEl=$('#from'); state.from=canonicalCity(fEl?fEl.value:'');
  state.dests=[...document.querySelectorAll('.dest')].map(x=>canonicalCity(x.value));
@@ -417,8 +416,8 @@ function readForm(){
  state.purpose=state.purposes[0]||'sightseeing';
  state.stayTypes=[...document.querySelectorAll('.stay-check:checked')].map(x=>x.value);
  const bEl=$('#budget'); const bv=bEl?String(bEl.value).trim():''; state.budget=bv===''?'':(Number(bv)||0)/cur().rate;
- state.outTime=$('#outTime').value;state.outAir=$('#outAir').value;state.outDepTime=$('#outDepTime').value;state.outArrTime=$('#outArrTime').value;
- state.inTime=$('#inTime').value;state.inAir=$('#inAir').value;state.inDepTime=$('#inDepTime').value;state.inArrTime=$('#inArrTime').value;
+ state.outAir=$('#outAir').value;state.outDepTime=$('#outDepTime').value;state.outArrTime=$('#outArrTime').value;state.outTime=state.outDepTime?slotOf(state.outDepTime):'';
+ state.inAir=$('#inAir').value;state.inDepTime=$('#inDepTime').value;state.inArrTime=$('#inArrTime').value;state.inTime=state.inDepTime?slotOf(state.inDepTime):'';
  const val=id=>{const el=$(id);return el?el.value:undefined};
  if(val('#fromAirport')!==undefined)state.fromAirport=val('#fromAirport');
  if(val('#fromAirportCustom')!==undefined)state.fromAirportCustom=val('#fromAirportCustom').trim();
@@ -734,8 +733,8 @@ async function copyPlainText(text){
 function itineraryPlainText(){
  normalizeState();
  const ko=lang==='ko';
- const T=ko?{period:'기간',people:'인원',cost:'예상 경비',purpose:'여행 목적',flights:'항공 일정',outbound:'가는 편',inbound:'오는 편',nextDay:'다음 날 도착',days:'일자별 일정',highlights:'오늘의 핵심 명소',links:'상세 비교·예약 링크'}
-  :{period:'Dates',people:'Travelers',cost:'Estimated cost',purpose:'Purpose',flights:'Flights',outbound:'Outbound',inbound:'Return',nextDay:'arrives next day',days:'Day-by-day itinerary',highlights:'Today’s highlights',links:'Detailed comparison & booking links'};
+ const T=ko?{period:'기간',people:'인원',cost:'예상 경비',purpose:'여행 목적',flights:'항공 일정',outbound:'가는 편',inbound:'오는 편',nextDay:'다음 날 도착',days:'일자별 일정',highlights:'오늘의 핵심 명소'}
+  :{period:'Dates',people:'Travelers',cost:'Estimated cost',purpose:'Purpose',flights:'Flights',outbound:'Outbound',inbound:'Return',nextDay:'arrives next day',days:'Day-by-day itinerary',highlights:'Today’s highlights'};
  const A=allocateDays();
  const days=A.days,dests=A.dests,infos=A.infos,dayDest=A.dayDest,isVietnamRoute=A.isVietnamRoute;
  const disp=infos.map((inf,i)=>ko?displayCity(dests[i]):dests[i]);
@@ -810,8 +809,6 @@ function itineraryPlainText(){
   plan.forEach(([when,what])=>outLines.push(`- ${when}: ${what}`));
   outLines.push(`📍 ${T.highlights}: ${spots.join(' · ')}`);
  }
- outLines.push('');
- outLines.push(`${T.links}: ${buildShareUrl()}`);
  return outLines.join('\n');
 }
 function cat(k){

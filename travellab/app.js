@@ -361,7 +361,7 @@ function render(){
  <section class="hero"><h1>${t('heroTitle')}</h1><p>${t('heroText')}</p></section>
  <section class="card"><h2>${t('plan')}</h2>
   <div class="grid">
-   <label class="field">${t('from')}<span class="combo"><input id="from" class="combo-input" data-options="cities" autocomplete="off" readonly placeholder="${F('phFrom')}" value="${esc(displayCity(state.from))}"></span></label>
+   <label class="field">${t('from')}<span class="combo"><input id="from" class="combo-input" data-options="cities" autocomplete="off" inputmode="text" readonly placeholder="${F('phFrom')}" value="${esc(displayCity(state.from))}"></span></label>
    <label class="field">${t('date')}<input id="date" type="date" value="${state.date||''}"><small class="muted" id="returnHint">${F('returnDate')}: ${retDate||'-'}</small></label>
    <label class="field">${t('nights')}<input id="nights" type="number" min="1" max="30" placeholder="${F('phNights')}" value="${state.nights===''?'':state.nights}"></label>
    <label class="field">${t('people')}<input id="people" type="number" min="1" max="20" placeholder="${F('phPeople')}" value="${state.people===''?'':state.people}"></label>
@@ -370,7 +370,7 @@ function render(){
    <label class="field">${t('budget')} (${cur().cur})<input id="budget" type="number" min="0" placeholder="${F('phBudget')}" value="${state.budget===''?'':Math.round(state.budget*cur().rate)}"></label>
   </div>
   <h3>${t('destinations')}</h3>
-  <div id="dests">${destList.map((d,i)=>`<div class="dest-row"><span class="combo"><input class="dest combo-input" data-options="cities" autocomplete="off" readonly placeholder="${F('phDest')}" value="${esc(displayCity(d))}" data-i="${i}"></span><button class="danger" data-remove="${i}">${t('remove')}</button></div>`).join('')}</div>
+  <div id="dests">${destList.map((d,i)=>`<div class="dest-row"><span class="combo"><input class="dest combo-input" data-options="cities" autocomplete="off" inputmode="text" readonly placeholder="${F('phDest')}" value="${esc(displayCity(d))}" data-i="${i}"></span><button class="danger" data-remove="${i}">${t('remove')}</button></div>`).join('')}</div>
   <button class="secondary" id="addDest">${t('addDest')}</button>
   <div class="small muted" style="margin-top:10px">${t('recommended')}</div>
   <div class="chips">${CITIES.slice(0,18).map(c=>`<button class="chip" data-city="${c}">${esc(displayCity(c))}</button>`).join('')}</div>
@@ -383,7 +383,7 @@ function render(){
     ${flightOptionsHtml('out')}
     <div class="time-grid"><label class="field">${F('depTime')}<input id="outDepTime" class="flight-time" type="time" value="${esc(state.outDepTime)}"></label>
     <label class="field">${F('arrTime')}<input id="outArrTime" class="flight-time" type="time" value="${esc(state.outArrTime)}"></label></div>
-    <label class="field">${t('airline')}<span class="combo"><input id="outAir" class="combo-input" data-options="airlines" autocomplete="off" readonly placeholder="${t('airlinePh')}" value="${esc(airlineName(state.outAir))}"></span></label></fieldset>
+    <label class="field">${t('airline')}<span class="combo"><input id="outAir" class="combo-input" data-options="airlines" autocomplete="off" inputmode="text" readonly placeholder="${t('airlinePh')}" value="${esc(airlineName(state.outAir))}"></span></label></fieldset>
    <fieldset class="card" style="margin:0"><legend><b>${t('inbound')}</b></legend>
     <label class="field">${F('returnFromAirport')}<select id="inFromAirport" class="airport-select">${destAirportOptionsHtml(lastD,state.inFromAirport)}</select></label>
     ${state.inFromAirport==='CUSTOM'?`<label class="field">${F('customAirport')}<input id="inFromAirportCustom" placeholder="${F('customAirportPh')}" value="${esc(state.inFromAirportCustom)}"></label>`:''}
@@ -392,7 +392,7 @@ function render(){
     ${flightOptionsHtml('in')}
     <div class="time-grid"><label class="field">${F('depTime')}<input id="inDepTime" class="flight-time" type="time" value="${esc(state.inDepTime)}"></label>
     <label class="field">${F('arrTime')}<input id="inArrTime" class="flight-time" type="time" value="${esc(state.inArrTime)}"></label></div>
-    <label class="field">${t('airline')}<span class="combo"><input id="inAir" class="combo-input" data-options="airlines" autocomplete="off" readonly placeholder="${t('airlinePh')}" value="${esc(airlineName(state.inAir))}"></span></label></fieldset>
+    <label class="field">${t('airline')}<span class="combo"><input id="inAir" class="combo-input" data-options="airlines" autocomplete="off" inputmode="text" readonly placeholder="${t('airlinePh')}" value="${esc(airlineName(state.inAir))}"></span></label></fieldset>
   </div>
   <label class="flight-confirm"><input type="checkbox" id="flightConfirmed" ${state.flightConfirmed?'checked':''}><span><b>${F('flightCheck')}</b><br><small>${F('flightCheckText')}</small></span></label>
   <div class="notice" id="flightNotice" ${state.flightConfirmed?'hidden':''}>${miss.length?F('blankHint'):F('confirmFirstText')}</div>
@@ -944,16 +944,34 @@ document.querySelectorAll('.combo-input').forEach(inp=>{
  const wrap=inp.parentElement;
  const arrow=document.createElement('span');arrow.className='combo-arrow';arrow.textContent='▼';arrow.setAttribute('aria-hidden','true');wrap.appendChild(arrow);
  const list=document.createElement('div');list.className='combo-list';list.hidden=true;wrap.appendChild(list);
- inp.readOnly=true;
+ // Select mode (default): readonly input opens the list. Manual mode (dataset.custom='1'):
+ // editable input, readonly never turned back on, list stays closed so iOS keyboard opens.
+ const setSelectMode=()=>{inp.dataset.custom='';inp.readOnly=true;inp.setAttribute('readonly','');};
+ setSelectMode();
+ let manualTouchAt=0;
  const options=()=>inp.dataset.options==='airlines'
    ? [...AIRLINES,'VietJet Air','AirAsia X','Cebu Pacific','Philippine Airlines','Malaysia Airlines','Garuda Indonesia','Eastar Jet','Aero K'].map(a=>airlineName(a))
    : CITIES.map(c=>displayCity(c));
  const close=()=>{list.hidden=true};
  const finishManual=()=>{
-   if(inp.readOnly)return;
+   if(inp.dataset.custom!=='1')return;
    if(!inp.value.trim()&&inp.dataset.prev)inp.value=inp.dataset.prev;
-   inp.readOnly=true;close();
+   setSelectMode();close();
    if(inp.value!==inp.dataset.prev)inp.dispatchEvent(new Event('change',{bubbles:true}));
+ };
+ // iOS Safari only opens the keyboard when the input is made editable and focused
+ // synchronously inside the user gesture (touch/click handler). Never defer this.
+ const enterCustom=()=>{
+   inp.dataset.prev=inp.value;
+   inp.dataset.custom='1';
+   close();
+   inp.removeAttribute('readonly');
+   inp.readOnly=false;
+   inp.setAttribute('inputmode','text');
+   inp.value='';
+   if(document.activeElement===inp)inp.blur();
+   inp.focus();
+   try{inp.setSelectionRange(0,0)}catch(err){}
  };
  const show=()=>{
    const items=options();
@@ -961,30 +979,51 @@ document.querySelectorAll('.combo-input').forEach(inp=>{
    list.innerHTML=items.map(o=>`<div class="combo-item" role="option">${esc(o)}</div>`).join('')+`<div class="combo-item combo-manual" role="option">${manualLabel}</div>`;
    list.hidden=false;
    list.querySelectorAll('.combo-item').forEach(item=>{
+     const isManual=item.classList.contains('combo-manual');
      const pick=e=>{
        e.preventDefault();e.stopPropagation();
-       if(item.classList.contains('combo-manual')){
-         inp.dataset.prev=inp.value;close();inp.readOnly=false;inp.focus();inp.select();
+       if(isManual){
+         if(Date.now()-manualTouchAt<700)return;
+         manualTouchAt=Date.now();
+         enterCustom();
          return;
        }
-       inp.value=item.textContent;inp.dataset.prev=item.textContent;inp.readOnly=true;close();inp.blur();
+       inp.value=item.textContent;inp.dataset.prev=item.textContent;setSelectMode();close();inp.blur();
        inp.dispatchEvent(new Event('change',{bubbles:true}));
      };
      item.addEventListener('click',pick);
+     if(isManual){
+       let ts=null;
+       item.addEventListener('touchstart',e=>{const t=e.changedTouches&&e.changedTouches[0];ts=t?{x:t.clientX,y:t.clientY}:null;},{passive:true});
+       item.addEventListener('touchend',e=>{
+         const t=e.changedTouches&&e.changedTouches[0];
+         if(ts&&t&&(Math.abs(t.clientX-ts.x)>10||Math.abs(t.clientY-ts.y)>10))return;
+         e.preventDefault();e.stopPropagation();
+         manualTouchAt=Date.now();
+         enterCustom();
+       },{passive:false});
+     }
    });
  };
  inp.addEventListener('click',e=>{
+   if(inp.dataset.custom==='1')return;
    if(!inp.readOnly)return;
    e.preventDefault();
    if(list.hidden)show();else close();
  });
+ inp.addEventListener('focus',()=>{
+   if(inp.dataset.custom==='1'){
+     if(inp.readOnly||inp.hasAttribute('readonly')){inp.removeAttribute('readonly');inp.readOnly=false;}
+     close();
+   }
+ });
  inp.addEventListener('keydown',e=>{
-   if(inp.readOnly){
+   if(inp.dataset.custom!=='1'){
      if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();show();}
      if(e.key==='Escape')close();
      return;
    }
-   if(e.key==='Escape'){inp.value=inp.dataset.prev||inp.value;inp.readOnly=true;close();inp.blur();}
+   if(e.key==='Escape'){inp.value=inp.dataset.prev||inp.value;setSelectMode();close();inp.blur();}
    if(e.key==='Enter'){e.preventDefault();finishManual();inp.blur();}
  });
  inp.addEventListener('blur',()=>{setTimeout(()=>{if(document.activeElement===inp)return;finishManual();close();},150);});

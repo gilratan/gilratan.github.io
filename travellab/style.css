@@ -48,3 +48,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .combo-arrow{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:14px;color:#17302c;pointer-events:none;z-index:2}
 .combo-item{-webkit-tap-highlight-color:transparent;min-height:48px;display:flex;align-items:center}
 .combo-manual{font-weight:700;background:#f6f8f7;position:sticky;top:0;z-index:1;border-bottom:2px solid #cfe0da}
+.combo [hidden]{display:none!important}
+.combo.manual{display:flex;gap:6px;align-items:stretch}
+.combo.manual .combo-arrow{display:none}
+.combo-manual-input{flex:1 1 0;min-width:0;width:auto;font-size:max(16px,1rem);padding:11px;border:1px solid #177e70;border-radius:10px;background:#fff;color:#17302c;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
+.combo-manual-input:focus{outline:2px solid #177e70;outline-offset:1px}
+.combo-list-btn{flex:0 0 auto;background:#e7f0ed;color:#0f3d3a;padding:8px 14px;font-size:15px;font-weight:700;border-radius:10px;white-space:nowrap;min-height:48px;-webkit-tap-highlight-color:transparent}

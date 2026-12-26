@@ -346,6 +346,13 @@ function flightOptionsHtml(dir){
   <div class="flight-options">${rows}</div>
   <small class="muted">${F('chooseFlight')} ${F('timetableNote')}</small></div>`;
 }
+function comboHtml(trigger,kind){
+ const ph=kind==='airlines'
+  ? (lang==='ko'?'항공사명 직접 입력 (예: 비엣젯항공)':'Type airline name (e.g. VietJet Air)')
+  : (lang==='ko'?'도시명 직접 입력 (예: 나트랑)':'Type a city (e.g. Nha Trang)');
+ const back=lang==='ko'?'목록':'List';
+ return `<span class="combo">${trigger}<input type="text" class="combo-manual-input" hidden inputmode="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="${esc(ph)}" aria-label="${esc(ph)}"><button type="button" class="combo-list-btn" hidden>${back}</button></span>`;
+}
 function render(){
  normalizeState();
  document.documentElement.lang=lang;document.documentElement.dir=(lang==='ar'?'rtl':'ltr');
@@ -361,7 +368,7 @@ function render(){
  <section class="hero"><h1>${t('heroTitle')}</h1><p>${t('heroText')}</p></section>
  <section class="card"><h2>${t('plan')}</h2>
   <div class="grid">
-   <label class="field">${t('from')}<span class="combo"><input id="from" class="combo-input" data-options="cities" autocomplete="off" inputmode="text" readonly placeholder="${F('phFrom')}" value="${esc(displayCity(state.from))}"></span></label>
+   <label class="field">${t('from')}${comboHtml(`<input id="from" class="combo-input" data-options="cities" autocomplete="off" inputmode="none" readonly placeholder="${F('phFrom')}" value="${esc(displayCity(state.from))}">`,'cities')}</label>
    <label class="field">${t('date')}<input id="date" type="date" value="${state.date||''}"><small class="muted" id="returnHint">${F('returnDate')}: ${retDate||'-'}</small></label>
    <label class="field">${t('nights')}<input id="nights" type="number" min="1" max="30" placeholder="${F('phNights')}" value="${state.nights===''?'':state.nights}"></label>
    <label class="field">${t('people')}<input id="people" type="number" min="1" max="20" placeholder="${F('phPeople')}" value="${state.people===''?'':state.people}"></label>
@@ -370,7 +377,7 @@ function render(){
    <label class="field">${t('budget')} (${cur().cur})<input id="budget" type="number" min="0" placeholder="${F('phBudget')}" value="${state.budget===''?'':Math.round(state.budget*cur().rate)}"></label>
   </div>
   <h3>${t('destinations')}</h3>
-  <div id="dests">${destList.map((d,i)=>`<div class="dest-row"><span class="combo"><input class="dest combo-input" data-options="cities" autocomplete="off" inputmode="text" readonly placeholder="${F('phDest')}" value="${esc(displayCity(d))}" data-i="${i}"></span><button class="danger" data-remove="${i}">${t('remove')}</button></div>`).join('')}</div>
+  <div id="dests">${destList.map((d,i)=>`<div class="dest-row">${comboHtml(`<input class="dest combo-input" data-options="cities" autocomplete="off" inputmode="none" readonly placeholder="${F('phDest')}" value="${esc(displayCity(d))}" data-i="${i}">`,'cities')}<button class="danger" data-remove="${i}">${t('remove')}</button></div>`).join('')}</div>
   <button class="secondary" id="addDest">${t('addDest')}</button>
   <div class="small muted" style="margin-top:10px">${t('recommended')}</div>
   <div class="chips">${CITIES.slice(0,18).map(c=>`<button class="chip" data-city="${c}">${esc(displayCity(c))}</button>`).join('')}</div>
@@ -383,7 +390,7 @@ function render(){
     ${flightOptionsHtml('out')}
     <div class="time-grid"><label class="field">${F('depTime')}<input id="outDepTime" class="flight-time" type="time" value="${esc(state.outDepTime)}"></label>
     <label class="field">${F('arrTime')}<input id="outArrTime" class="flight-time" type="time" value="${esc(state.outArrTime)}"></label></div>
-    <label class="field">${t('airline')}<span class="combo"><input id="outAir" class="combo-input" data-options="airlines" autocomplete="off" inputmode="text" readonly placeholder="${t('airlinePh')}" value="${esc(airlineName(state.outAir))}"></span></label></fieldset>
+    <label class="field">${t('airline')}${comboHtml(`<input id="outAir" class="combo-input" data-options="airlines" autocomplete="off" inputmode="none" readonly placeholder="${t('airlinePh')}" value="${esc(airlineName(state.outAir))}">`,'airlines')}</label></fieldset>
    <fieldset class="card" style="margin:0"><legend><b>${t('inbound')}</b></legend>
     <label class="field">${F('returnFromAirport')}<select id="inFromAirport" class="airport-select">${destAirportOptionsHtml(lastD,state.inFromAirport)}</select></label>
     ${state.inFromAirport==='CUSTOM'?`<label class="field">${F('customAirport')}<input id="inFromAirportCustom" placeholder="${F('customAirportPh')}" value="${esc(state.inFromAirportCustom)}"></label>`:''}
@@ -392,7 +399,7 @@ function render(){
     ${flightOptionsHtml('in')}
     <div class="time-grid"><label class="field">${F('depTime')}<input id="inDepTime" class="flight-time" type="time" value="${esc(state.inDepTime)}"></label>
     <label class="field">${F('arrTime')}<input id="inArrTime" class="flight-time" type="time" value="${esc(state.inArrTime)}"></label></div>
-    <label class="field">${t('airline')}<span class="combo"><input id="inAir" class="combo-input" data-options="airlines" autocomplete="off" inputmode="text" readonly placeholder="${t('airlinePh')}" value="${esc(airlineName(state.inAir))}"></span></label></fieldset>
+    <label class="field">${t('airline')}${comboHtml(`<input id="inAir" class="combo-input" data-options="airlines" autocomplete="off" inputmode="none" readonly placeholder="${t('airlinePh')}" value="${esc(airlineName(state.inAir))}">`,'airlines')}</label></fieldset>
   </div>
   <label class="flight-confirm"><input type="checkbox" id="flightConfirmed" ${state.flightConfirmed?'checked':''}><span><b>${F('flightCheck')}</b><br><small>${F('flightCheckText')}</small></span></label>
   <div class="notice" id="flightNotice" ${state.flightConfirmed?'hidden':''}>${miss.length?F('blankHint'):F('confirmFirstText')}</div>
@@ -944,35 +951,60 @@ document.querySelectorAll('.combo-input').forEach(inp=>{
  const wrap=inp.parentElement;
  const arrow=document.createElement('span');arrow.className='combo-arrow';arrow.textContent='▼';arrow.setAttribute('aria-hidden','true');wrap.appendChild(arrow);
  const list=document.createElement('div');list.className='combo-list';list.hidden=true;wrap.appendChild(list);
- // Select mode (default): tapping the field opens the list without a keyboard.
- // Manual mode (dataset.manual='1'): editable field, list closed, keyboard allowed.
- // iOS Safari: an input that was readonly when the tap started often refuses to
- // show the keyboard even after readonly is removed and focus() is called, so on
- // iOS keep readOnly=false and suppress only the keyboard with inputmode="none"
- // until the user explicitly chooses manual entry.
- const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- inp.type='text';inp.setAttribute('enterkeyhint','done');inp.setAttribute('autocapitalize','words');
- let blurTimer=null;
- const isManual=()=>inp.dataset.manual==='1';
- const lock=()=>{
-   inp.dataset.manual='';
-   if(isIOS){inp.readOnly=false;inp.setAttribute('inputmode','none');}
-   else{inp.readOnly=true;inp.removeAttribute('inputmode');}
- };
- const unlock=()=>{
-   inp.dataset.manual='1';inp.readOnly=false;inp.removeAttribute('inputmode');
- };
- lock();
+ const manual=wrap.querySelector('.combo-manual-input');
+ const listBtn=wrap.querySelector('.combo-list-btn');
+ // Pure-input split (iOS Safari / KakaoTalk in-app browser):
+ // - .combo-input is ALWAYS a read-only select display / list opener and is never made editable.
+ // - .combo-manual-input is a separate plain <input type="text" inputmode="text"> that starts hidden.
+ //   It never gets readOnly, inputmode="none", a beforeinput guard, or a blur lock/hide timer, so
+ //   tapping it on iOS always raises the virtual keyboard even when the synchronous focus right
+ //   after "✏ 직접 입력" is refused by the browser.
+ inp.type='text';inp.readOnly=true;inp.setAttribute('readonly','');inp.setAttribute('inputmode','none');
  const options=()=>inp.dataset.options==='airlines'
    ? [...AIRLINES,'VietJet Air','AirAsia X','Cebu Pacific','Philippine Airlines','Malaysia Airlines','Garuda Indonesia','Eastar Jet','Aero K'].map(a=>airlineName(a))
    : CITIES.map(c=>displayCity(c));
  const close=()=>{list.hidden=true};
- const finishManual=()=>{
-   if(!isManual())return;
-   if(!inp.value.trim()&&inp.dataset.prev)inp.value=inp.dataset.prev;
-   lock();close();
-   if(inp.value!==inp.dataset.prev)inp.dispatchEvent(new Event('change',{bubbles:true}));
+ const enterManual=()=>{
+   if(!manual)return;
+   close();
+   inp.dataset.prev=inp.value;
+   manual.value='';
+   inp.hidden=true;arrow.hidden=true;
+   manual.hidden=false;if(listBtn)listBtn.hidden=false;
+   wrap.classList.add('manual');
+   // Focus synchronously inside the tap gesture so iOS may raise the keyboard right away.
+   try{manual.focus({preventScroll:true});}catch(err){try{manual.focus();}catch(err2){}}
  };
+ const exitManual=()=>{
+   if(manual){manual.value='';manual.hidden=true;}
+   if(listBtn)listBtn.hidden=true;
+   inp.hidden=false;arrow.hidden=false;
+   wrap.classList.remove('manual');
+ };
+ const commitManual=(text)=>{
+   const prev=inp.dataset.prev||'';
+   const next=String(text||'').trim()||prev;
+   inp.value=next;
+   exitManual();
+   if(next!==prev)inp.dispatchEvent(new Event('change',{bubbles:true}));
+ };
+ if(manual){
+   // Live sync: readForm()/generate always sees the typed value through the .combo-input.
+   manual.addEventListener('input',()=>{inp.value=manual.value;});
+   manual.addEventListener('keydown',e=>{
+     if(e.isComposing||e.keyCode===229)return;
+     if(e.key==='Enter'){e.preventDefault();const v=manual.value;manual.blur();commitManual(v);}
+     else if(e.key==='Escape'){e.preventDefault();inp.value=inp.dataset.prev||inp.value;manual.blur();exitManual();}
+   });
+ }
+ if(listBtn){
+   listBtn.addEventListener('click',e=>{
+     e.preventDefault();e.stopPropagation();
+     if(manual&&!String(manual.value||'').trim())inp.value=inp.dataset.prev||inp.value;
+     exitManual();
+     show();
+   });
+ }
  const show=()=>{
    const items=options();
    const manualLabel=lang==='ko'?'✏ 직접 입력':'✏ Type manually';
@@ -982,42 +1014,20 @@ document.querySelectorAll('.combo-input').forEach(inp=>{
    list.querySelectorAll('.combo-item').forEach(item=>{
      const pick=e=>{
        e.preventDefault();e.stopPropagation();
-       // Tapping an item blurs the input first; cancel the pending
-       // blur-finish so it cannot re-lock the field right after unlocking.
-       if(blurTimer){clearTimeout(blurTimer);blurTimer=null;}
-       if(item.classList.contains('combo-manual')){
-         inp.dataset.prev=inp.value;close();unlock();
-         // Focus synchronously inside the tap gesture so iOS opens the keyboard.
-         inp.focus();
-         try{inp.setSelectionRange(inp.value.length,inp.value.length);}catch(err){}
-         return;
-       }
-       inp.value=item.textContent;inp.dataset.prev=item.textContent;lock();close();inp.blur();
+       if(item.classList.contains('combo-manual')){enterManual();return;}
+       inp.value=item.textContent;inp.dataset.prev=item.textContent;close();inp.blur();
        inp.dispatchEvent(new Event('change',{bubbles:true}));
      };
      item.addEventListener('click',pick);
    });
  };
  inp.addEventListener('click',e=>{
-   if(isManual())return;
    e.preventDefault();
    if(list.hidden)show();else close();
  });
- inp.addEventListener('beforeinput',e=>{if(!isManual())e.preventDefault();});
  inp.addEventListener('keydown',e=>{
-   if(!isManual()){
-     if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();show();}
-     else if(e.key==='Escape')close();
-     else if(e.key.length===1)e.preventDefault();
-     return;
-   }
-   if(e.key==='Escape'){inp.value=inp.dataset.prev||inp.value;lock();close();inp.blur();}
-   if(e.key==='Enter'){e.preventDefault();finishManual();inp.blur();}
- });
- inp.addEventListener('focus',()=>{if(blurTimer){clearTimeout(blurTimer);blurTimer=null;}});
- inp.addEventListener('blur',()=>{
-   if(blurTimer)clearTimeout(blurTimer);
-   blurTimer=setTimeout(()=>{blurTimer=null;finishManual();close();},150);
+   if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'){e.preventDefault();if(list.hidden)show();}
+   else if(e.key==='Escape')close();
  });
  document.addEventListener('mousedown',e=>{if(!wrap.contains(e.target))close();});
  document.addEventListener('touchstart',e=>{if(!wrap.contains(e.target))close();},{passive:true});

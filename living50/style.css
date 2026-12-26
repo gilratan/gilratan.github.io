@@ -47,6 +47,15 @@ p{margin:8px 0}
 .bar-fill.over{background:#c0392b}
 .primary{width:100%;font-size:22px;font-weight:900;padding:18px;border:none;border-radius:14px;background:#123c2b;color:#fff;cursor:pointer;min-height:64px}
 .danger{width:100%;font-size:20px;font-weight:900;padding:16px;border:2px solid #c0392b;border-radius:14px;background:#fff;color:#c0392b;cursor:pointer;min-height:60px}
+.shop-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.shop-item{display:block;background:#fff;border:2px solid #9db8aa;border-radius:14px;padding:14px 16px;text-decoration:none;color:#111}
+.shop-item:active{background:#eef6f1}
+.shop-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.shop-tag{display:inline-block;background:#fdecec;color:#b02222;border:1px solid #f2b8b5;border-radius:999px;padding:3px 12px;font-size:15px;font-weight:900;line-height:1.45;white-space:nowrap}
+.shop-go{flex:0 0 auto;font-size:26px;font-weight:800;line-height:1;color:#123c2b}
+.shop-name{display:block;font-size:21px;font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.shop-use{display:block;margin-top:2px;font-size:16px;color:#444;word-break:keep-all;overflow-wrap:anywhere}
+.shop-disclosure{margin-top:14px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 footer{max-width:900px;margin:auto;padding:0 18px 44px;color:#333;font-size:16px}
 @media (max-width:560px){
   body{font-size:18px}

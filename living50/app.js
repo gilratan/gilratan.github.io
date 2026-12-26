@@ -40,6 +40,26 @@ const GOV_ITEMS = [
   { id: 'bokjiro', name: '복지로 맞춤 지원 찾기', desc: '나이와 가구 조건에 맞는 정부·지자체 지원을 한 번에 찾아볼 수 있는 공식 창구입니다.', url: 'https://www.bokjiro.go.kr', site: '복지로 공식 홈페이지' }
 ];
 
+// 생활비 줄이는 실전 아이템 (쿠팡파트너스 제휴 링크, 2026-12-27 발급)
+const SHOP_ITEMS = [
+  { name: '삼성전자 갤럭시 A17 자급제 SM-A175N', use: '통신비 절감 · 약정 없이 알뜰폰과 함께 쓰는 자급제 스마트폰', url: 'https://link.coupang.com/a/jOaqPOaMPA' },
+  { name: 'STAGER 개별 스위치 6구 멀티탭', use: '전기요금 절감 · 콘센트마다 스위치를 꺼 대기전력 줄이기', url: 'https://link.coupang.com/a/jOaqPSF23U' },
+  { name: '번개표 Bayon LED 벌브 전구 12W (2개)', use: '전기요금 절감 · 전등을 LED로 바꿔 전력 사용 줄이기', url: 'https://link.coupang.com/a/jOaqPYw1Cu' },
+  { name: '코멧 홈 3단 수압조절 절수 샤워기 헤드', use: '수도요금 절감 · 물 사용량을 줄여 수도·온수 요금 아끼기', url: 'https://link.coupang.com/a/jOaqP5ge4G' }
+];
+function shopHtml() {
+  const items = SHOP_ITEMS.map(it => `<a class="shop-item" href="${it.url}" target="_blank" rel="noopener noreferrer">
+      <span class="shop-top"><span class="shop-tag">쿠팡파트너스</span><span class="shop-go" aria-hidden="true">›</span></span>
+      <span class="shop-name">${it.name}</span>
+      <span class="shop-use">${it.use}</span></a>`).join('');
+  return `<section class="card" id="shop">
+    <h2>💡 생활비 줄이는 실전 아이템</h2>
+    <p class="muted">고정비를 진단했으면 행동으로 옮겨 볼 차례입니다. 통신비·전기요금·수도요금을 낮춰 주는 실속 아이템을 모았습니다.</p>
+    <div class="shop-list">${items}</div>
+    <p class="shop-disclosure small muted">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>`;
+}
+
 const DEFAULTS = {
   people: 2, telecom: 0, unlimited: 'yes', internetTv: 'yes',
   insurance: 0, income: 0,
@@ -144,6 +164,9 @@ function render() {
     <a class="link-btn" href="https://www.mvnohub.kr" target="_blank" rel="noopener noreferrer">
       <span class="tag official">공식</span><br><b>알뜰폰허브에서 요금제 비교하기</b>
       <div class="small muted">한국정보통신진흥협회가 운영하는 공식 비교 창구입니다.</div></a>
+    <a class="link-btn" href="#shop">
+      <span class="tag">절약 아이템</span><br><b>💡 자급제폰·절전 아이템 보기</b>
+      <div class="small muted">통신비·전기요금을 낮춰 주는 실전 아이템을 모아 두었습니다.</div></a>
   </section>
 
   <section class="card" id="sec-insurance">
@@ -195,6 +218,8 @@ function render() {
     <div class="result" id="subsResult"></div>
     <p class="small muted">안 보는 OTT는 해지하고, 보고 싶은 작품이 모였을 때 한 달만 다시 구독하는 순환 구독이 효과적입니다.</p>
   </section>
+
+  ${shopHtml()}
 
   <section class="card" id="etc">
     <h2>🏠 나머지 고정비</h2>

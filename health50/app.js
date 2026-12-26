@@ -89,6 +89,42 @@ function todayLogs(){const all=loadAll();return all[todayKey()]||[]}
 function totals(logs){return logs.reduce((a,l)=>({kcal:a.kcal+l.kcal,carb:a.carb+l.carb,protein:a.protein+l.protein,fat:a.fat+l.fat,sodium:a.sodium+l.sodium,sugar:a.sugar+(l.sugar||0)}),{kcal:0,carb:0,protein:0,fat:0,sodium:0,sugar:0})}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
 
+/* 앱 공유: 모바일은 Web Share 시트, PC는 공유 문구+링크 복사 */
+const APP_SHARE_URL='https://gilratan.github.io/health50/';
+const APP_SHARE_TITLE='50 건강코치';
+const APP_SHARE_TEXT='🥗 50 건강코치 — 사진 한 장으로 식단·당분·칼로리 기록하고 건강 챙기는 무료 웹앱';
+function isShareAbort(e){return !!e&&(e.name==='AbortError'||e.code===20||/abort|cancel/i.test(String(e.message||'')))}
+async function copyPlainText(text){
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);return true}}catch(e){}
+  try{
+    const ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='-1000px';ta.style.left='-1000px';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+    const ok=document.execCommand('copy');document.body.removeChild(ta);
+    return !!ok;
+  }catch(e){return false}
+}
+async function shareAppOrCopy(data){
+  if(typeof navigator!=='undefined'&&typeof navigator.share==='function'){
+    try{await navigator.share(data);return 'shared'}
+    catch(e){if(isShareAbort(e))return 'aborted'}
+  }
+  const text=data.url?data.text+'\n'+data.url:data.text;
+  const ok=await copyPlainText(text);
+  if(ok){toast('공유 문구와 링크가 복사됐어요');return 'copied'}
+  if(typeof prompt==='function'){prompt('아래 문구를 복사해 보내 주세요',text);return 'prompt'}
+  toast('공유 문구를 복사하지 못했어요.');return 'failed';
+}
+/* 오늘 기록 공유: 건수·총 칼로리·당분 요약만 담는다(음식명·사진·API 키 등 개인 정보 없음) */
+function todayShareText(){
+  const logs=todayLogs();
+  if(!logs.length)return APP_SHARE_TEXT;
+  const t=totals(logs);
+  const d=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'});
+  return '🥗 50 건강코치 · '+d+' 식사 기록\n오늘 '+logs.length+'건 · '+Math.round(t.kcal).toLocaleString()+' kcal · 당분 '+Math.round(t.sugar)+'g\n사진 한 장으로 식단·당분·칼로리를 기록하는 무료 웹앱이에요.';
+}
+
 function tipsHtml(t){
   const tips=[];
   if(t.kcal===0)tips.push('<div class="tip">🍽 첫 식사를 기록해 보세요. 사진 한 장과 음식 종류만 고르면 됩니다.</div>');
@@ -711,6 +747,7 @@ function render(opts){
         <div class="bar-track"><div class="bar-fill ${t.sugar>GOAL.sugar?'over':''}" style="width:${Math.min(100,t.sugar/GOAL.sugar*100)}%"></div></div>
         <div class="small muted">목표 ${GOAL.sugar}g 이하 (하루 열량의 약 10%)</div></div>
     </div>
+    <button type="button" class="secondary share-today" id="shareToday">📤 오늘 기록 공유</button>
     ${tipsHtml(t)}
   </section>
 
@@ -1018,6 +1055,11 @@ function bind(){
 
   const exportBtn=$('#exportBackup');
   if(exportBtn)exportBtn.onclick=exportBackup;
+  const shareTodayBtn=$('#shareToday');
+  if(shareTodayBtn)shareTodayBtn.onclick=()=>{
+    const logs=todayLogs();
+    return shareAppOrCopy({title:logs.length?'50 건강코치 · 오늘 식사 기록':'50 건강코치',text:todayShareText(),url:APP_SHARE_URL});
+  };
   const importInput=$('#importBackup');
   if(importInput)importInput.onchange=e=>{
     const f=e.target.files&&e.target.files[0];
@@ -1029,3 +1071,5 @@ function bind(){
 
 render();
 checkVisitAlarm();
+const appShareBtn=$('#appShare');
+if(appShareBtn)appShareBtn.onclick=()=>shareAppOrCopy({title:APP_SHARE_TITLE,text:APP_SHARE_TEXT,url:APP_SHARE_URL});

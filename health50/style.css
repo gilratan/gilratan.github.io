@@ -136,3 +136,18 @@ footer{max-width:900px;margin:auto;padding:0 16px 40px;color:#4c5f5a;font-size:1
 .backup-status{min-height:0;margin:8px 0 0;font-weight:700;color:#0f3d3a;word-break:keep-all;overflow-wrap:anywhere}
 .backup-status:empty{display:none}
 .backup-note{background:#fff7dd;border:2px solid #f2c14e;border-radius:16px;padding:12px 16px;margin:12px 0 0;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+
+/* 앱 공유 버튼 (헤더 · 오늘 기록 공유) */
+.app-share{flex:0 0 auto;margin-left:auto;align-self:center;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:10px 14px;font-size:16px;font-weight:800;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.app-share:active{background:rgba(255,255,255,.3)}
+.share-today{display:block;width:100%;margin:14px 0 4px;background:#e7f0ed;color:#0f3d3a;border:2px solid #cfe0da}
+.share-today:active{background:#d6e5e0}
+@media(max-width:640px){
+  .top .bar{gap:8px 10px;padding:12px 14px}
+  .brand{font-size:22px;gap:10px;min-width:0}
+  .brand>span{white-space:nowrap}
+  .brand small{font-size:13px}
+  .app-share{font-size:15px;padding:9px 13px}
+  .datebox{flex-basis:100%;font-size:15px;text-align:right;line-height:1.2}
+  .card{scroll-margin-top:112px}
+}

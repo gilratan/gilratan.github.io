@@ -4,6 +4,49 @@ const KEY = 'living50-v1';
 const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
 const man = n => (Math.round(n / 1000) / 10).toLocaleString('ko-KR') + '만 원';
 
+let _toastTimer = null;
+function toast(msg) {
+  let t = $('#toast');
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(_toastTimer); _toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* 앱 공유: 모바일은 Web Share 시트, PC는 공유 문구+링크 복사 */
+const APP_SHARE_URL = 'https://gilratan.github.io/living50/';
+const APP_SHARE_TITLE = '50 생활비 절약';
+const APP_SHARE_TEXT = '💰 50 생활비 절약 — 통신비·보험·구독료·지원금, 우리 집 새는 고정비 한눈에 진단';
+function isShareAbort(e) { return !!e && (e.name === 'AbortError' || e.code === 20 || /abort|cancel/i.test(String(e.message || ''))); }
+async function copyPlainText(text) {
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); return true; } } catch (e) {}
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy'); document.body.removeChild(ta);
+    return !!ok;
+  } catch (e) { return false; }
+}
+async function shareAppOrCopy(data) {
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try { await navigator.share(data); return 'shared'; }
+    catch (e) { if (isShareAbort(e)) return 'aborted'; }
+  }
+  const text = data.url ? data.text + '\n' + data.url : data.text;
+  const ok = await copyPlainText(text);
+  if (ok) { toast('공유 문구와 링크가 복사됐어요'); return 'copied'; }
+  if (typeof prompt === 'function') { prompt('아래 문구를 복사해 보내 주세요', text); return 'prompt'; }
+  toast('공유 문구를 복사하지 못했어요.'); return 'failed';
+}
+/* 결과 공유: 계산된 월·연 예상 절약액만 담는다(입력한 소득·보험료 등 개인 숫자 없음) */
+function resultShareText() {
+  const saving = totalSaving();
+  if (saving <= 0) return APP_SHARE_TEXT;
+  return '💰 50 생활비 절약으로 진단해 보니\n우리 집 고정비, 월 약 ' + won(saving) + ' · 1년이면 약 ' + won(saving * 12)
+    + ' 줄일 여지가 있어 보여요. (추정)\n통신비·보험료·구독료·정부지원금을 한 번에 진단하는 무료 웹앱이에요.';
+}
+
 // 또래 비교 기준 (2025년 가계동향조사 인용 자료, 2026-12-26 기준)
 const PEER = { spend: 3540000, telecom: 217000 };
 
@@ -141,6 +184,7 @@ function render() {
       <div class="stat highlight"><div class="num" id="homeSaving">0원</div><div class="label">월 절약 가능 추정액</div></div>
     </div>
     <div class="result" id="homePeer"></div>
+    <button type="button" class="share-result" id="shareResult">📤 결과 공유하기</button>
     <p class="small muted">고정비는 한 번 줄이면 매달 계속 줄어듭니다. 커피값을 아끼는 것보다 통신 요금제를 한 단계 낮추는 편이 효과가 큽니다.</p>
   </section>
 
@@ -342,6 +386,8 @@ function bind() {
   document.getElementById('subsUnused').onchange = e => {
     S.subsUnused = e.target.checked; save(); update();
   };
+  document.getElementById('shareResult').onclick = () =>
+    shareAppOrCopy({ title: APP_SHARE_TITLE, text: resultShareText(), url: APP_SHARE_URL });
   document.getElementById('resetBtn').onclick = () => {
     if (confirm('입력하신 숫자와 체크를 모두 지울까요?')) {
       S = cloneDefaults();
@@ -351,3 +397,5 @@ function bind() {
 }
 
 render();
+const appShareBtn = $('#appShare');
+if (appShareBtn) appShareBtn.onclick = () => shareAppOrCopy({ title: APP_SHARE_TITLE, text: APP_SHARE_TEXT, url: APP_SHARE_URL });

@@ -54,3 +54,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .combo-manual-input{flex:1 1 0;min-width:0;width:auto;font-size:max(16px,1rem);padding:11px;border:1px solid #177e70;border-radius:10px;background:#fff;color:#17302c;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}
 .combo-manual-input:focus{outline:2px solid #177e70;outline-offset:1px}
 .combo-list-btn{flex:0 0 auto;background:#e7f0ed;color:#0f3d3a;padding:8px 14px;font-size:15px;font-weight:700;border-radius:10px;white-space:nowrap;min-height:48px;-webkit-tap-highlight-color:transparent}
+.app-share{margin-left:auto;align-self:center;display:inline-flex;align-items:center;gap:5px;background:#1c5a53;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 13px;font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.app-share:active{background:#2a7a70}
+.actions .share-now{background:#0f3d3a;color:#fff}
+@media(max-width:640px){.bar{gap:8px 10px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.actions>button{display:flex;align-items:center;justify-content:center;text-align:center;padding:11px 8px;font-size:15px;line-height:1.25;min-height:46px;word-break:keep-all;overflow-wrap:anywhere}.actions>#generate,.actions>#save,.actions>#shareNow{grid-column:1/-1}}

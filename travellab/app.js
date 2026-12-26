@@ -653,7 +653,7 @@ function golfDayPlan(i,c){
     [fmtTime(airportBy),`${F('airportBy')} · ${lbl(c.inFromLbl)}`],
     [iDep,`${F('inboundFlight')}: ${lbl(c.inFromLbl)} → ${lbl(c.inToLbl)} · ${fIn} · ${iArr} ${L('arrive')}${c.inArr<c.inDep?' · '+F('nextDay'):''}`]
    ];
-   out.route=[`${L('checkout')} · ${ko?'짐 보관':'store luggage'}`,ko?`골프장 이동 · 18홀 라운드 (${course})`:`Golf course · 18-hole round (${course})`,ko?'클럽하우스 샤워·점심':'Clubhouse shower & lunch',`${fmtTime(leave)} ${F('leaveHotel')} — ${e(pick(c.inf.move))}`,`${fmtTime(airportBy)} ${F('airportBy')} · ${lbl(c.inFromLbl)}`,`${iDep} ${F('inboundFlight')} ${lbl(c.inFromLbl)} ${L('depart')}`,`${iArr} ${lbl(c.inToLbl)} ${L('arrive')}${c.inArr<c.inDep?' · '+F('nextDay'):''}`];
+   out.route=[L('checkout'),ko?`골프장 이동 · 18홀 라운드 (${course})`:`Golf course · 18-hole round (${course})`,ko?'클럽하우스 샤워·점심':'Clubhouse shower & lunch',`${fmtTime(leave)} ${F('leaveHotel')} — ${e(pick(c.inf.move))}`,`${fmtTime(airportBy)} ${F('airportBy')} · ${lbl(c.inFromLbl)}`,`${iDep} ${F('inboundFlight')} ${lbl(c.inFromLbl)} ${L('depart')}`,`${iArr} ${lbl(c.inToLbl)} ${L('arrive')}${c.inArr<c.inDep?' · '+F('nextDay'):''}`];
    out.special=ko?`마지막 날 출발 시각(${iDep})이 늦어 오전 18홀 라운드 후 공항으로 이동합니다.`:`Departure is at ${iDep}, late enough for an 18-hole morning round before the airport.`;
   }else{
    out.plan=[
@@ -662,7 +662,7 @@ function golfDayPlan(i,c){
     [fmtTime(airportBy),`${F('airportBy')} · ${lbl(c.inFromLbl)}`],
     [iDep,`${F('inboundFlight')}: ${lbl(c.inFromLbl)} → ${lbl(c.inToLbl)}${nAirIn} · ${iArr} ${L('arrive')}${c.inArr<c.inDep?' · '+F('nextDay'):''}`]
    ];
-   out.route=[`${L('checkout')} · ${ko?'짐 보관':'store luggage'}`,ko?'기념품·카페 쇼핑':'Souvenirs & cafe',`${fmtTime(leave)} ${F('leaveHotel')} — ${e(pick(c.inf.move))}`,`${fmtTime(airportBy)} ${F('airportBy')} · ${lbl(c.inFromLbl)}`,`${iDep} ${F('inboundFlight')} ${lbl(c.inFromLbl)} ${L('depart')}`,`${iArr} ${lbl(c.inToLbl)} ${L('arrive')}${c.inArr<c.inDep?' · '+F('nextDay'):''}`];
+   out.route=[L('checkout'),ko?'기념품·카페 쇼핑':'Souvenirs & cafe',`${fmtTime(leave)} ${F('leaveHotel')} — ${e(pick(c.inf.move))}`,`${fmtTime(airportBy)} ${F('airportBy')} · ${lbl(c.inFromLbl)}`,`${iDep} ${F('inboundFlight')} ${lbl(c.inFromLbl)} ${L('depart')}`,`${iArr} ${lbl(c.inToLbl)} ${L('arrive')}${c.inArr<c.inDep?' · '+F('nextDay'):''}`];
    out.special=ko?`마지막 날 출발 시각(${iDep})이 일러 라운드는 제외하고, 공항 이동·기념품 쇼핑 중심으로 맞췄습니다.`:`With an early departure (${iDep}), the last day skips golf and focuses on airport transfer and shopping.`;
   }
   return out;

@@ -195,8 +195,9 @@ function effectiveCode(sel,custom,fallback){
  else c=(fallback==='CUSTOM'?'':(fallback||''));
  return c||'';
 }
+const EXTRA_CITY_ALIAS={'나트랑':'Nha Trang','냐짱':'Nha Trang','푸꾸옥':'Phu Quoc','달랏':'Da Lat','다랏':'Da Lat','달라트':'Da Lat','나하':'Naha','오키나와':'Okinawa','삿포로':'Sapporo','교토':'Kyoto','고베':'Kobe','보라카이':'Boracay','푸켓':'Phuket','치앙마이':'Chiang Mai','끄라비':'Krabi','파타야':'Pattaya','시엠립':'Siem Reap','프놈펜':'Phnom Penh','비엔티안':'Vientiane','양곤':'Yangon','울란바토르':'Ulaanbaatar','광저우':'Guangzhou','선전':'Shenzhen','청두':'Chengdu','시안':"Xi'an",'칭다오':'Qingdao','다롄':'Dalian','항저우':'Hangzhou','샤먼':'Xiamen','충칭':'Chongqing','마카오':'Macau','덴파사르':'Denpasar','클라크':'Clark','다바오':'Davao','샌프란시스코':'San Francisco','시애틀':'Seattle','시카고':'Chicago','호놀룰루':'Honolulu','괌':'Guam','사이판':'Saipan','파리':'Paris','런던':'London','로마':'Rome','바르셀로나':'Barcelona','프라하':'Prague','빈':'Vienna','취리히':'Zurich','암스테르담':'Amsterdam','프랑크푸르트':'Frankfurt','뮌헨':'Munich','베를린':'Berlin','마드리드':'Madrid','리스본':'Lisbon','이스탄불':'Istanbul','두바이':'Dubai','카이로':'Cairo','케이프타운':'Cape Town','시드니':'Sydney','멜버른':'Melbourne','브리즈번':'Brisbane','오클랜드':'Auckland','델리':'Delhi','뭄바이':'Mumbai'};
 function displayCity(name){const v=String(name==null?'':name).trim();if(!v)return '';const inf=cityInfo(v);if(lang==='ko'){return (inf.ko&&inf.ko!==v)?inf.ko:(EXTRA_CITY_KO[inf.name]||inf.ko||v)}return v}
-function canonicalCity(text){const v=String(text||'').trim();if(!v)return '';return cityInfo(v).name||v}
+function canonicalCity(text){const v=String(text||'').trim();if(!v)return '';const n=cityInfo(v).name||v;if(EXTRA_CITY_ALIAS[n])return EXTRA_CITY_ALIAS[n];const en=Object.keys(EXTRA_CITY_KO).find(k=>EXTRA_CITY_KO[k]===n);return en||n}
 function flightMeta(cityName){const inf=cityInfo(cityName);return FLIGHT_META[inf.name]||[300,-1]}
 function addMinutesToTime(hhmm,mins){const total=timeMin(hhmm,540)+Math.round(mins);const day=Math.floor(total/1440);return {time:fmtTime(total),nextDay:day>0}}
 function slotOf(hhmm){const m=timeMin(hhmm,540);return m<360?'dawn':m<720?'morning':m<1080?'afternoon':m<1320?'evening':'night'}
@@ -609,7 +610,7 @@ function itineraryHtml(){
  }
  const A=allocateDays();
  const days=A.days, dests=A.dests, infos=A.infos, dayDest=A.dayDest, isVietnamRoute=A.isVietnamRoute;
- const disp=infos.map((inf,i)=>lang==='ko'?inf.ko:dests[i]);
+ const disp=infos.map((inf,i)=>lang==='ko'?displayCity(dests[i]):dests[i]);
  const ko=lang==='ko';
  const outDep=timeMin(state.outDepTime,540),outArr=timeMin(state.outArrTime,750);
  const inDep=timeMin(state.inDepTime,1380),inArr=timeMin(state.inArrTime,330);

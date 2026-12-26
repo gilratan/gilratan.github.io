@@ -1032,12 +1032,14 @@ function shareTripPayload(){
  lines.push(`💰 ${t('total')} ${money(est)} · ${t('perPerson')} ${money(est/state.people)}`);
  if(isGolfTrip())lines.push(golfBudgetLine(gb,ko));
  lines.push('');
+ const roundIdx=isGolfTrip()?golfRoundDays(A,timeMin(state.inDepTime,1380)):[];
  for(let i=0;i<days;i++){
   const {di,dayInCity}=dayDest[i]||{di:dests.length-1,dayInCity:0};
   const inf=infos[di],dest=disp[di];
   const d=new Date(state.date+'T12:00:00');d.setDate(d.getDate()+i);
   const spots=rotate(inf.spots,dayInCity*2,2).map(f=>pick(f));
-  lines.push(`• ${ko?(i+1)+'일차':'Day '+(i+1)} ${d.toISOString().slice(5,10)} ${dest}: ${spots.join(' · ')}`);
+  const summary=roundIdx.includes(i)?`⛳ ${ko?'18홀 라운드':'18-hole round'} · ${golfCity(inf).courses}`:spots.join(' · ');
+  lines.push(`• ${ko?(i+1)+'일차':'Day '+(i+1)} ${d.toISOString().slice(5,10)} ${dest}: ${summary}`);
  }
  lines.push('');
  lines.push(ko?'👉 전체 일정과 예약 링크는 링크를 열어 확인하세요.':'👉 Open the link for the full itinerary and booking links.');

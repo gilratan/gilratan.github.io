@@ -52,12 +52,26 @@ const $=s=>document.querySelector(s);
 const esc=x=>String(x??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 let photoData='';
 let recognizedFood=null; // 사진 인식 결과 (사진 전체 기준 추정값)
+let customFood=null;     // 목록에 없어 직접 입력한 음식 {name,kcal,carb,protein,fat,sodium,sugar,custom:true}
 let portion=1;      // 0.6 조금, 1 보통, 1.5 많이
 let people=1;       // 나누어 먹은 인원
 const ALWAYS_VISIBLE=new Set(['mealSection','logsSection','nutritionSection','exerciseSection','weekSection']);
 let openSections=new Set(ALWAYS_VISIBLE); // 바로 보이는 섹션 + 펼쳐 둔 토글 섹션
+/* render()가 다시 실행돼도(메뉴 토글 등) 입력 중인 값이 날아가지 않도록 보관하는 상태 */
+let mealDraft={
+  foodName:'',editable:false,customNutriOpen:false,
+  customNutri:{kcal:'',protein:'',carb:'',fat:'',sodium:'',sugar:''},
+  recognizeStatus:'',walkMin:null
+};
+let apiBannerOpen=false;      // API 키 미등록 배너 펼침 상태
+let comboOutsideCloseBound=false; // 문서 클릭 닫기 리스너는 1번만 등록
+let comboWrapRef=null;        // 현재 렌더의 음식 선택 영역
 
-function todayKey(d=new Date()){return d.toISOString().slice(0,10)}
+// 로컬 날짜 기준 '오늘'(YYYY-MM-DD). UTC(toISOString)를 쓰면 새벽 0~9시에 전날로 저장된다.
+function todayKey(d=new Date()){
+  const p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
 function loadAll(){try{return JSON.parse(localStorage.getItem('health50-logs')||'{}')}catch(e){return{}}}
 function saveAll(all){try{localStorage.setItem('health50-logs',JSON.stringify(all))}catch(e){toast('저장 공간이 부족합니다. 오래된 기록을 지워 주세요.')}}
 function todayLogs(){const all=loadAll();return all[todayKey()]||[]}
@@ -247,7 +261,7 @@ function visitsHtml(){
     <button class="secondary big-btn" id="openVisits" aria-expanded="false" aria-controls="visitsSection">병원 일정 확인하기</button>
   </section>`;
   const h=loadHealth();const now=Date.now();
-  const sorted=h.visits.map((v,i)=>({...v,idx:i})).sort((a,b)=>a.ts-b.ts);
+  const sorted=h.visits.map((v,i)=>({...v,idx:i})).filter(v=>Number.isFinite(v.ts)).sort((a,b)=>a.ts-b.ts);
   const upcoming=sorted.filter(v=>v.ts>=now-864e5);
   const past=sorted.filter(v=>v.ts<now-864e5);
   const row=v=>`<div class="log-item" ${v.ts<now?'style="opacity:.55"':''}><div class="log-main"><div class="log-name">🏥 ${esc(v.hospital)}${v.dept?' · '+esc(v.dept):''}</div><div class="log-meta">${fmtDT(v.ts)}${v.alarm?' · 알람 켜짐':''}${v.ts<now?' · 지난 일정':''}</div></div><button class="danger" data-del-visit="${v.idx}">삭제</button></div>`;
@@ -261,7 +275,7 @@ function visitsHtml(){
       <input type="text" id="visitDept" placeholder="예: 내과, 안과, 치과">
     </label>
     <label class="field">날짜
-      <input type="date" id="visitDate">
+      <input type="date" id="visitDate" min="2020-01-01" max="2100-12-31">
     </label>
     <label class="field">시간
       <input type="time" id="visitTime" value="10:00">
@@ -283,7 +297,7 @@ let lastVisitAlarm='';
 function checkVisitAlarm(){
   const h=loadHealth();const now=new Date();
   h.visits.forEach(v=>{
-    if(!v.alarm)return;
+    if(!v.alarm||!Number.isFinite(v.ts))return;
     const d=new Date(v.ts);
     const dayBefore=new Date(d);dayBefore.setDate(dayBefore.getDate()-1);dayBefore.setHours(20,0,0,0);
     const dayOf=new Date(d);dayOf.setHours(8,0,0,0);
@@ -306,12 +320,26 @@ setInterval(checkVisitAlarm,60000);
 
 /* 사진 음식 자동 인식 (OpenAI 비전, 사용자 API 키 사용) */
 function getApiKey(){try{return localStorage.getItem('health50-openai-key')||''}catch(e){return''}}
+function apiKeyBannerHtml(){
+  /* 키가 없을 때: 첫 화면을 가리지 않도록 간결한 접힘 배너로 둔다 */
+  return `<details class="card api-key-banner" id="aiSettings"${apiBannerOpen?' open':''}>
+    <summary class="api-key-summary">📷 사진 자동 인식(선택) · API 키 등록하기 <span class="api-key-caret">▾</span></summary>
+    <div class="api-key-body">
+      <p class="small muted">음식 사진을 찍으면 이름과 칼로리를 자동으로 알아봅니다. 쓰려면 <b>본인 OpenAI API 키를 한 번만 등록</b>해 주세요. 키가 없어도 음식 종류를 직접 골라 기록할 수 있어요.</p>
+      <label class="field">OpenAI API 키
+        <input type="password" id="apiKeyInput" autocomplete="off" placeholder="sk- 로 시작하는 키를 붙여넣으세요">
+      </label>
+      <p class="small muted" id="apiKeyStatus">아직 API 키가 없습니다. 키를 저장하면 사진 인식을 쓸 수 있어요.</p>
+      <button class="primary big-btn" id="saveApiKey">등록하고 시작하기</button>
+      <p class="small muted">키는 이 기기의 브라우저(localStorage)에만 저장되고, 사진 분석을 누를 때 OpenAI API 인증에만 사용됩니다. 다른 서버로 보내지 않습니다. 분석할 때 음식 사진은 OpenAI로 전송됩니다. 사용 요금은 OpenAI 계정에 부과될 수 있습니다. 키가 없으면 OpenAI 홈페이지(platform.openai.com)에서 만들 수 있습니다.</p>
+    </div>
+  </details>`;
+}
 function aiSettingsHtml(){
   const has=!!getApiKey();
-  /* 키가 없으면 맨 위에 크게 보여 등록하게 하고, 등록 후에는 맨 뒤 버튼으로 접어 둔다 */
-  return `<section class="card${has?'':' api-key-top'}${has&&!openSections.has('aiSettings')?' section-hidden':''}" id="aiSettings">
-    <h2>${has?'🤖 사진 음식 자동 인식 설정':'🤖 먼저 사진 음식 자동 인식 등록하기'}</h2>
-    ${has?'':'<p class="api-key-guide">음식 사진을 찍으면 음식 이름과 칼로리를 자동으로 알아봅니다. 쓰려면 <b>본인 OpenAI API 키를 한 번만 등록</b>해 주세요. 등록이 끝나면 이 설정은 맨 뒤 버튼으로 숨겨집니다.</p><p class="api-key-guide">키가 없어도 음식 종류를 직접 골라 기록할 수 있어요.</p>'}
+  /* 키를 등록하면 맨 뒤 버튼으로 접어 둔다 */
+  return `<section class="card${has&&!openSections.has('aiSettings')?' section-hidden':''}" id="aiSettings">
+    <h2>🤖 사진 음식 자동 인식 설정</h2>
     <p>사진을 찍고 <b>사진으로 음식 알아보기</b>를 누르면, 음식 이름과 칼로리를 자동으로 채워 드립니다.</p>
     <p class="small muted">이 기능은 OpenAI API 키가 필요합니다. 키는 이 기기의 브라우저(localStorage)에만 저장되고, 사진 분석을 누를 때 OpenAI API 인증에만 사용됩니다. 다른 서버로 보내지 않습니다. 분석할 때 음식 사진은 OpenAI로 전송됩니다. 사용 요금은 OpenAI 계정에 부과될 수 있습니다.</p>
     <label class="field">OpenAI API 키
@@ -330,9 +358,9 @@ async function recognizePhoto(){
   if(!photoData){toast('먼저 사진을 찍거나 골라 주세요.');return}
   const key=getApiKey();
   if(!key){
-    setStatus('⚠️ 먼저 맨 위 <b>사진 음식 자동 인식 등록하기</b>에서 OpenAI API 키를 등록해 주세요. 키가 없으면 음식 종류를 직접 골라도 기록할 수 있어요.');
+    setStatus('⚠️ 먼저 맨 위 <b>사진 자동 인식(선택) · API 키 등록하기</b>를 펼쳐 OpenAI API 키를 등록해 주세요. 키가 없으면 음식 종류를 직접 골라도 기록할 수 있어요.');
     toast('API 키를 먼저 등록해 주세요.');
-    const sec=$('#aiSettings');if(sec){sec.scrollIntoView({behavior:'smooth',block:'start'});const inp=$('#apiKeyInput');if(inp)setTimeout(()=>inp.focus(),400)}
+    const sec=$('#aiSettings');if(sec){if(sec.tagName==='DETAILS'){sec.open=true;apiBannerOpen=true}sec.scrollIntoView({behavior:'smooth',block:'start'});const inp=$('#apiKeyInput');if(inp)setTimeout(()=>inp.focus(),400)}
     return;
   }
   btn.disabled=true;const oldText=btn.textContent;btn.textContent='🔍 사진 분석 중… 잠시만 기다려 주세요';
@@ -372,7 +400,9 @@ async function recognizePhoto(){
       kcal:num(parsed.kcal,5000),carb:num(parsed.carb,500),
       protein:num(parsed.protein,300),fat:num(parsed.fat,300),sodium:num(parsed.sodium,10000),sugar:num(parsed.sugar,300)
     };
-    const inp=$('#foodName');inp.value=recognizedFood.name;inp.readOnly=true;
+    customFood=null;
+    const cn=$('#customNutri');if(cn)cn.hidden=true;
+    const inp=$('#foodName');inp.value=recognizedFood.name;inp.readOnly=true;inp.placeholder='눌러서 음식을 고르세요';
     estimate();
     setStatus(`✅ 사진 속 음식은 <b>${esc(recognizedFood.name)}</b> 같아요. 아래 예상 칼로리를 확인하고, 양이 다르면 양·인원 선택으로 조절해 주세요. (사진 기준 추정값입니다)`);
     toast('음식을 알아봤어요!');
@@ -385,13 +415,40 @@ async function recognizePhoto(){
   }
 }
 
-function render(){
+/* render() 전에 현재 화면의 입력값을 mealDraft에 보관한다 */
+function captureMealState(){
+  const inp=$('#foodName');
+  if(inp){mealDraft.foodName=inp.value;mealDraft.editable=!inp.readOnly;}
+  const cn=$('#customNutri');
+  if(cn){
+    mealDraft.customNutriOpen=!cn.hidden;
+    Object.keys(mealDraft.customNutri).forEach(k=>{
+      const el=document.getElementById('c'+k.charAt(0).toUpperCase()+k.slice(1));
+      if(el)mealDraft.customNutri[k]=el.value;
+    });
+  }
+  const rs=$('#recognizeStatus');if(rs)mealDraft.recognizeStatus=rs.innerHTML;
+  const w=$('#walkMin');if(w)mealDraft.walkMin=w.value;
+}
+function resetMealDraft(){
+  mealDraft.foodName='';mealDraft.editable=false;mealDraft.customNutriOpen=false;
+  mealDraft.customNutri={kcal:'',protein:'',carb:'',fat:'',sodium:'',sugar:''};
+  mealDraft.recognizeStatus='';
+}
+
+function render(opts){
+  opts=opts||{};
+  if(!opts.skipCapture)captureMealState();
+  if(opts.resetMeal)resetMealDraft();
+  if(opts.walkMin!==undefined)mealDraft.walkMin=opts.walkMin;
   const logs=todayLogs();const t=totals(logs);
   $('#todayLabel').textContent=new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric',weekday:'long'});
   const menuBtn=(id,label)=>`<button type="button" class="menu-btn" data-open-section="${id}" aria-expanded="${openSections.has(id)}" aria-controls="${id}">${label} <span class="menu-arrow">${openSections.has(id)?'▲':'▼'}</span></button>`;
   const hasApiKey=!!getApiKey();
+  const selIf=(cur,val)=>cur===Number(val)?' selected':'';
+  const cn=mealDraft.customNutri;
   $('#app').innerHTML=`
-  ${hasApiKey?'':aiSettingsHtml()}
+  ${hasApiKey?'':apiKeyBannerHtml()}
 
   <section class="card${openSections.has('mealSection')?'':' section-hidden'}" id="mealSection">
     <h2>➕ 식사 기록하기</h2>
@@ -403,26 +460,46 @@ function render(){
       <input type="file" id="photoCamera" accept="image/*" capture="environment" class="hidden-file">
       <input type="file" id="photoGallery" accept="image/*" class="hidden-file">
       <img id="photoPreview" class="photo-preview" alt="음식 사진 미리보기" ${photoData?`src="${photoData}" style="display:block"`:''}>
-      <div id="photoHint" class="small muted">사진을 찍으면 여기에 크게 보입니다. 먹기 전에 한 번 확인하세요.</div>
+      <div id="photoHint" class="small muted">${photoData?'사진이 준비됐어요. 아래 사진으로 음식 알아보기를 누르거나, 음식 종류를 직접 골라 주세요.':'사진을 찍으면 여기에 크게 보입니다. 먹기 전에 한 번 확인하세요.'}</div>
       <button type="button" class="secondary big-btn" id="recognizeBtn" ${photoData?'':'hidden'}>🔍 사진으로 음식 알아보기</button>
-      <div id="recognizeStatus" class="small" style="margin-top:8px"></div>
+      <div id="recognizeStatus" class="small" style="margin-top:8px">${mealDraft.recognizeStatus}</div>
     </div>
     <label class="field">2. 음식 종류
-      <span class="combo"><input id="foodName" class="combo-input" autocomplete="off" readonly placeholder="눌러서 음식을 고르세요"></span>
+      <span class="combo"><input id="foodName" class="combo-input" autocomplete="off" ${mealDraft.editable?'':'readonly'} value="${esc(mealDraft.foodName)}" placeholder="${mealDraft.editable?'음식 이름을 직접 입력하세요':'눌러서 음식을 고르세요'}"></span>
     </label>
+    <div id="customNutri" class="notice"${mealDraft.customNutriOpen?'':' hidden'}>✏ 목록에 없는 음식의 영양 정보를 아는 만큼 적어 주세요. 모르면 비워 두어도 되고, 그때는 0으로 기록됩니다.
+      <label class="field" style="margin-top:12px">칼로리 (kcal)
+        <input type="number" id="cKcal" min="0" max="5000" inputmode="numeric" placeholder="예: 350" value="${esc(cn.kcal)}">
+      </label>
+      <label class="field">단백질 (g)
+        <input type="number" id="cProtein" min="0" max="300" inputmode="numeric" placeholder="예: 20" value="${esc(cn.protein)}">
+      </label>
+      <label class="field">탄수화물 (g)
+        <input type="number" id="cCarb" min="0" max="500" inputmode="numeric" placeholder="예: 40" value="${esc(cn.carb)}">
+      </label>
+      <label class="field">지방 (g)
+        <input type="number" id="cFat" min="0" max="300" inputmode="numeric" placeholder="예: 10" value="${esc(cn.fat)}">
+      </label>
+      <label class="field">나트륨 (mg)
+        <input type="number" id="cSodium" min="0" max="10000" inputmode="numeric" placeholder="예: 600" value="${esc(cn.sodium)}">
+      </label>
+      <label class="field" style="margin-bottom:0">당분 (g)
+        <input type="number" id="cSugar" min="0" max="300" inputmode="numeric" placeholder="예: 5" value="${esc(cn.sugar)}">
+      </label>
+    </div>
     <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">3. 얼마나 드셨어요?
       <div class="choice-grid" id="portionGrid">
-        <button type="button" class="choice" data-portion="0.6">조금</button>
-        <button type="button" class="choice selected" data-portion="1">보통</button>
-        <button type="button" class="choice" data-portion="1.5">많이</button>
+        <button type="button" class="choice${selIf(portion,0.6)}" data-portion="0.6">조금</button>
+        <button type="button" class="choice${selIf(portion,1)}" data-portion="1">보통</button>
+        <button type="button" class="choice${selIf(portion,1.5)}" data-portion="1.5">많이</button>
       </div>
     </div>
     <div class="field" style="display:flex;flex-direction:column;gap:8px;font-weight:800;margin-bottom:14px">4. 몇 명이 나누어 드셨어요?
       <div class="choice-grid" id="peopleGrid">
-        <button type="button" class="choice selected" data-people="1">혼자</button>
-        <button type="button" class="choice" data-people="2">2명</button>
-        <button type="button" class="choice" data-people="3">3명</button>
-        <button type="button" class="choice" data-people="4">4명</button>
+        <button type="button" class="choice${selIf(people,1)}" data-people="1">혼자</button>
+        <button type="button" class="choice${selIf(people,2)}" data-people="2">2명</button>
+        <button type="button" class="choice${selIf(people,3)}" data-people="3">3명</button>
+        <button type="button" class="choice${selIf(people,4)}" data-people="4">4명</button>
       </div>
     </div>
     <div id="estimate" class="notice">음식을 고르면 예상 칼로리가 여기에 나옵니다.</div>
@@ -484,10 +561,10 @@ function render(){
 
   <section class="card${openSections.has('shopSection')?'':' section-hidden'}" id="shopSection">
     <h2>🛒 건강 챙기기</h2>
-    <p class="muted">단백질 보충제, 혈압계, 걷기 운동용품 같은 건강 상품을 모아둘 자리입니다.</p>
+    <p class="muted">단백질 보충제, 혈압계, 걷기 운동용품 같은 건강 상품을 쿠팡에서 찾아볼 수 있어요.</p>
     <a class="book" href="https://www.coupang.com/np/search?q=%EA%B1%B4%EA%B0%95%EC%8B%9D%ED%92%88" target="_blank" rel="noopener noreferrer">
-      <span class="tag">제휴 연결 예정</span><br><b>쿠팡 건강식품 보러 가기</b>
-      <div class="small muted">일반 링크입니다. 제휴 링크 연결 후 구매 시 수수료가 지급될 수 있습니다.</div>
+      <b>쿠팡 건강식품 보러 가기</b>
+      <div class="small muted">쿠팡으로 이동하는 외부 링크입니다.</div>
     </a>
     <button class="secondary big-btn close-section" data-close-section="shopSection">닫기</button>
   </section>
@@ -502,19 +579,39 @@ function render(){
 
   ${aiSettingsHtml()}`:''}`;
   bind();
+  estimate();
+  const wEl=$('#walkMin');if(wEl&&mealDraft.walkMin!==null)wEl.value=mealDraft.walkMin;
+  const banner=$('#aiSettings');
+  if(banner&&banner.tagName==='DETAILS')banner.addEventListener('toggle',()=>{apiBannerOpen=banner.open});
 }
 
+function customNutrition(){
+  const v=id=>{const el=document.getElementById(id);const n=el?Number(el.value):0;return isFinite(n)&&n>0?n:0};
+  return {kcal:v('cKcal'),carb:v('cCarb'),protein:v('cProtein'),fat:v('cFat'),sodium:v('cSodium'),sugar:v('cSugar')};
+}
+function syncCustom(){
+  const inp=$('#foodName');const name=inp?inp.value.trim():'';
+  if(!name){customFood=null;return}
+  if(recognizedFood&&recognizedFood.name===name)return;
+  if(FOODS.some(f=>f.name===name))return;
+  customFood={name,...customNutrition(),custom:true};
+}
 function currentFood(){
   const name=$('#foodName').value.trim();
+  if(!name)return null;
   if(recognizedFood&&recognizedFood.name===name)return recognizedFood;
-  return FOODS.find(f=>f.name===name)||null;
+  const known=FOODS.find(f=>f.name===name);
+  if(known)return known;
+  if(customFood&&customFood.name===name)return customFood;
+  return null;
 }
 function estimate(){
   const f=currentFood();const box=$('#estimate');
+  if(!box)return null;
   if(!f){box.textContent='음식을 고르거나, 사진으로 음식 알아보기를 눌러 주세요.';return null}
   const r=portion/people;
   const e={name:f.name,kcal:f.kcal*r,carb:f.carb*r,protein:f.protein*r,fat:f.fat*r,sodium:f.sodium*r,sugar:(f.sugar||0)*r};
-  box.innerHTML=`<b>${esc(f.name)}</b> · 예상 <b>${Math.round(e.kcal)} kcal</b><br>탄수화물 ${Math.round(e.carb)}g · 단백질 ${Math.round(e.protein)}g · 지방 ${Math.round(e.fat)}g · 당분 ${Math.round(e.sugar)}g · 나트륨 ${Math.round(e.sodium).toLocaleString()}mg`;
+  box.innerHTML=`<b>${esc(f.name)}</b>${f.custom?' <span class="small muted">(직접 입력)</span>':''} · 예상 <b>${Math.round(e.kcal)} kcal</b><br>탄수화물 ${Math.round(e.carb)}g · 단백질 ${Math.round(e.protein)}g · 지방 ${Math.round(e.fat)}g · 당분 ${Math.round(e.sugar)}g · 나트륨 ${Math.round(e.sodium).toLocaleString()}mg`+(f.custom?'<br><span class="small muted">직접 입력한 음식은 영양 정보 칸에 적은 값만 반영됩니다. 모든 값이 0이면 0 kcal로 기록되니, 아는 만큼 적어 주세요.</span>':'');
   return e;
 }
 
@@ -549,6 +646,7 @@ function bind(){
 
   /* 음식 선택 드롭다운: 흰 배경 검정 글씨, 터치해도 키보드 안 올라옴 */
   const inp=$('#foodName');const wrap=inp.parentElement;
+  comboWrapRef=wrap;
   const arrow=document.createElement('span');arrow.className='combo-arrow';arrow.textContent='▼';wrap.appendChild(arrow);
   const list=document.createElement('div');list.className='combo-list';list.hidden=true;wrap.appendChild(list);
   const close=()=>{list.hidden=true};
@@ -559,16 +657,31 @@ function bind(){
     list.querySelectorAll('.combo-item').forEach(item=>{
       item.addEventListener('click',e=>{
         e.preventDefault();e.stopPropagation();
-        if(item.classList.contains('combo-manual')){close();inp.readOnly=false;inp.value='';inp.focus();return}
-        recognizedFood=null;inp.value=item.textContent.replace(/\s*\d+ kcal\s*$/,'').trim();
-        inp.readOnly=true;close();estimate();
+        if(item.classList.contains('combo-manual')){
+          close();inp.readOnly=false;inp.value='';inp.placeholder='음식 이름을 직접 입력하세요';
+          recognizedFood=null;customFood=null;const cnBox=$('#customNutri');if(cnBox)cnBox.hidden=false;
+          mealDraft.customNutriOpen=true;
+          inp.focus();estimate();return;
+        }
+        recognizedFood=null;customFood=null;const cnBox=$('#customNutri');if(cnBox)cnBox.hidden=true;
+        inp.value=item.textContent.replace(/\s*\d+ kcal\s*$/,'').trim();
+        inp.readOnly=true;inp.placeholder='눌러서 음식을 고르세요';close();estimate();
       });
     });
   };
   inp.addEventListener('click',()=>{if(!inp.readOnly)return;if(list.hidden)show();else close()});
-  inp.addEventListener('blur',()=>setTimeout(()=>{if(!inp.readOnly){inp.readOnly=true;estimate()}close()},200));
-  document.addEventListener('mousedown',e=>{if(!wrap.contains(e.target))close()});
-  document.addEventListener('touchstart',e=>{if(!wrap.contains(e.target))close()},{passive:true});
+  inp.addEventListener('blur',()=>setTimeout(()=>{
+    if(document.activeElement===inp)return; // '직접 입력'을 눌러 다시 포커스를 잡은 경우는 유지
+    if(!inp.readOnly){inp.readOnly=true;syncCustom();estimate()}close();
+  },200));
+  inp.addEventListener('input',()=>{if(!inp.readOnly){syncCustom();estimate()}});
+  ['cKcal','cProtein','cCarb','cFat','cSodium','cSugar'].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',()=>{syncCustom();estimate()})});
+  if(!comboOutsideCloseBound){
+    comboOutsideCloseBound=true;
+    const outsideClose=e=>{if(comboWrapRef&&!comboWrapRef.contains(e.target)){const l=comboWrapRef.querySelector('.combo-list');if(l)l.hidden=true}};
+    document.addEventListener('mousedown',outsideClose);
+    document.addEventListener('touchstart',outsideClose,{passive:true});
+  }
 
   document.querySelectorAll('#photoCamera,#photoGallery').forEach(inp=>inp.addEventListener('change',e=>{
     const file=e.target.files[0];if(!file)return;
@@ -597,13 +710,14 @@ function bind(){
   });
 
   $('#addBtn').onclick=()=>{
+    if(!$('#foodName').readOnly)syncCustom();
     const e=estimate();
     if(!e){toast('음식 종류를 먼저 골라 주세요.');return}
     const all=loadAll();const key=todayKey();
     all[key]=all[key]||[];
     all[key].push({...e,photo:photoData,time:new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})});
-    saveAll(all);photoData='';recognizedFood=null;portion=1;people=1;
-    render();toast('기록했어요. 식후 10분 걷기 잊지 마세요!');
+    saveAll(all);photoData='';recognizedFood=null;customFood=null;portion=1;people=1;
+    render({resetMeal:true});toast('기록했어요. 식후 10분 걷기 잊지 마세요!');
     window.scrollTo({top:0,behavior:'smooth'});
   };
 
@@ -614,9 +728,10 @@ function bind(){
   const saveEx=$('#saveExercise');
   if(saveEx)saveEx.onclick=()=>{
     const all=loadExercise();
-    all[todayKey()]={walkMin:Math.max(0,Number($('#walkMin').value)||0),calf:$('#calfDone').checked,stretch:$('#stretchDone').checked,done:$('#exerciseDone').checked};
+    const walkMin=Math.min(600,Math.max(0,Math.round(Number($('#walkMin').value)||0)));
+    all[todayKey()]={walkMin,calf:$('#calfDone').checked,stretch:$('#stretchDone').checked,done:$('#exerciseDone').checked};
     localStorage.setItem('health50-exercise',JSON.stringify(all));
-    render();toast('운동 기록을 저장했어요. 수고하셨어요!');
+    render({walkMin:walkMin?String(walkMin):''});toast('운동 기록을 저장했어요. 수고하셨어요!');
   };
   const collectMeds=()=>{
     const m=loadMeds();
@@ -687,6 +802,7 @@ function bind(){
     if(!hospital){toast('병원 이름을 입력해 주세요.');return}
     if(!date){toast('날짜를 골라 주세요.');return}
     const ts=new Date(date+'T'+time+':00').getTime();
+    if(!Number.isFinite(ts)){toast('날짜를 다시 확인해 주세요.');return}
     const h=loadHealth();h.visits.push({hospital,dept,ts,alarm:$('#visitAlarm').checked});saveHealth(h);
     render();toast('병원 일정을 저장했어요.');checkVisitAlarm();
   };
@@ -708,13 +824,13 @@ function bind(){
     const v=$('#apiKeyInput').value.trim();
     if(!v){toast('API 키를 입력해 주세요.');return}
     try{localStorage.setItem('health50-openai-key',v)}catch(e){toast('저장에 실패했어요.');return}
-    openSections.delete('aiSettings');render();toast('등록됐어요. 이제 사진 인식을 쓸 수 있어요. 설정은 맨 뒤 버튼으로 숨겼어요.');
+    apiBannerOpen=false;openSections.delete('aiSettings');render();toast('등록됐어요. 이제 사진 인식을 쓸 수 있어요. 설정은 맨 뒤 버튼으로 숨겼어요.');
     window.scrollTo({top:0,behavior:'smooth'});
   };
   const deleteKeyBtn=$('#deleteApiKey');
   if(deleteKeyBtn)deleteKeyBtn.onclick=()=>{
     localStorage.removeItem('health50-openai-key');
-    openSections.delete('aiSettings');render();toast('저장된 API 키를 삭제했어요. 다시 쓰려면 맨 위에서 등록해 주세요.');
+    apiBannerOpen=false;openSections.delete('aiSettings');render();toast('저장된 API 키를 삭제했어요. 다시 쓰려면 맨 위에서 등록해 주세요.');
     window.scrollTo({top:0,behavior:'smooth'});
   };
 

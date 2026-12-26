@@ -62,7 +62,7 @@ footer{max-width:900px;margin:auto;padding:0 16px 40px;color:#4c5f5a;font-size:1
 #toast.show{opacity:1}
 @media(max-width:640px){body{font-size:18px}h1{font-size:27px}.stat .num{font-size:32px}.week{gap:5px}.week-kcal{font-size:12px}}
 .hidden-file{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
-.photo-btn{display:block;padding:20px 10px;font-size:22px}
+.photo-btn{display:block;padding:20px 10px;font-size:22px;white-space:nowrap}
 .photo-preview{max-height:420px}
 .check-list{display:flex;flex-direction:column;gap:10px;margin:10px 0}
 .check-row{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #b9ccc6;border-radius:16px;padding:16px;font-size:20px;font-weight:700;cursor:pointer;color:#111}
@@ -78,9 +78,14 @@ footer{max-width:900px;margin:auto;padding:0 16px 40px;color:#4c5f5a;font-size:1
 .menu-btn[aria-expanded="true"]{background:#0f3d3a;color:#fff;border-color:#0f3d3a}
 .menu-arrow{flex:0 0 auto;font-size:20px}
 
-/* API 키 없을 때 맨 위 등록 카드 */
-.api-key-top{border:3px solid #f2c14e;background:#fffdf4}
-.api-key-top h2{font-size:28px}
-.api-key-guide{font-size:20px}
-.api-key-top input{font-size:22px;padding:20px 16px}
-.api-key-top .primary{font-size:24px;padding:22px 20px}
+/* API 키 미등록 배너: 첫 화면을 가리지 않는 접힘 배너 */
+.api-key-banner{border:2px solid #f2c14e;background:#fffdf4;padding:0;overflow:hidden}
+.api-key-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;font-size:19px;font-weight:800;color:#0f3d3a;line-height:1.35}
+.api-key-summary::-webkit-details-marker{display:none}
+.api-key-summary::marker{content:''}
+.api-key-caret{flex:0 0 auto;font-size:18px;transition:transform .15s}
+.api-key-banner[open] .api-key-caret{transform:rotate(180deg)}
+.api-key-body{padding:0 18px 18px}
+.api-key-body .field{margin-bottom:10px}
+.api-key-body input{font-size:20px;padding:16px}
+@media(max-width:640px){.photo-btn{font-size:20px;padding:18px 4px}}

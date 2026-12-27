@@ -58,3 +58,13 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .app-share:active{background:#2a7a70}
 .actions .share-now{background:#0f3d3a;color:#fff}
 @media(max-width:640px){.bar{gap:8px 10px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.actions>button{display:flex;align-items:center;justify-content:center;text-align:center;padding:11px 8px;font-size:15px;line-height:1.25;min-height:46px;word-break:keep-all;overflow-wrap:anywhere}.actions>#generate,.actions>#save,.actions>#shareNow{grid-column:1/-1}}
+/* 50라이프 랩 레터: 뉴스레터 무료 구독 배너 */
+.nletter{max-width:1100px;margin:0 auto;padding:0 16px 28px}
+.nletter-card{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;background:linear-gradient(135deg,#0f3d3a,#177e70);color:#fff;border-radius:20px;padding:22px 24px;box-shadow:0 2px 10px rgba(20,60,55,.08)}
+.nletter-copy{flex:1 1 260px;min-width:0}
+.nletter-title{margin:0 0 6px;font-size:clamp(20px,3.4vw,26px);line-height:1.3;color:#fff;font-weight:800;word-break:keep-all}
+.nletter-desc{margin:0;font-size:15px;line-height:1.5;color:#e6f2ee;word-break:keep-all}
+.nletter-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;background:#f2c14e;color:#17302c;text-decoration:none;font-weight:800;font-size:17px;line-height:1.3;border-radius:12px;padding:14px 22px;min-height:48px;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.nletter-btn:active{background:#e0ae3c}
+.nletter-note{flex-basis:100%;margin:0;font-size:13px;color:#cfe3dd;text-align:center}
+@media(max-width:640px){.nletter-card{flex-direction:column;align-items:stretch;padding:20px 18px;text-align:center}.nletter-btn{width:100%}}

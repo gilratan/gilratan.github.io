@@ -1041,6 +1041,7 @@ function itineraryHtml(){
    if(hasPurpose('activity')&&!isFirst&&!isLast)plan.push([ko?'체험':'Experience',ko?`${spots[0]} 연계 투어·체험 예약 확인`:`Book/confirm an experience linked to ${spots[0]}`]);
    const purposeLines=purposeGuideLines(inf,foods,spots,{special});
    let stayText=isLast?L('noStay'):pick(inf.stay);
+   if(!isLast&&inf.name==='Ha Long Bay'&&hltIsDay())stayText=ko?'육상 숙소는 바이채이 해변(프라이빗 풀빌라·리조트 밀집)이나 투안차우 항구 인근(유람선 승선 편리)이 편합니다. 유람선 승선장 픽업과 체크인 시간을 확인하세요.':'Land stays work best at Bai Chay Beach (pool villas & resorts) or near Tuan Chau Port (easy day-cruise boarding). Check pier pickup and check-in time.';
    const cst=isLast?'':cityStayType(inf.name||dest);
    if(!isLast&&cst)stayText=stayGuideLine(cst,dest)+' '+(ko?'추천 지역: ':'Recommended areas: ')+stayText;
    else if(!isLast&&state.stayTypes.length)stayText=state.stayTypes.map(k=>stayGuideLine(k,dest)).join(' ')+' '+(ko?'추천 지역: ':'Recommended areas: ')+stayText;

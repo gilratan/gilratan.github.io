@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gilratan.github.io/</loc>
     <lastmod>2026-12-26</lastmod>
@@ -14,9 +14,73 @@
   </url>
   <url>
     <loc>https://gilratan.github.io/travellab/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gilratan.github.io/travellab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gilratan.github.io/travellab/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gilratan.github.io/travellab/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://gilratan.github.io/travellab/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gilratan.github.io/travellab/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://gilratan.github.io/travellab/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://gilratan.github.io/travellab/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gilratan.github.io/travellab/"/>
+  </url>
+  <url>
+    <loc>https://gilratan.github.io/travellab/en/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gilratan.github.io/travellab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gilratan.github.io/travellab/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gilratan.github.io/travellab/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://gilratan.github.io/travellab/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gilratan.github.io/travellab/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://gilratan.github.io/travellab/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://gilratan.github.io/travellab/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gilratan.github.io/travellab/"/>
+  </url>
+  <url>
+    <loc>https://gilratan.github.io/travellab/ja/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gilratan.github.io/travellab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gilratan.github.io/travellab/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gilratan.github.io/travellab/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://gilratan.github.io/travellab/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gilratan.github.io/travellab/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://gilratan.github.io/travellab/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://gilratan.github.io/travellab/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gilratan.github.io/travellab/"/>
+  </url>
+  <url>
+    <loc>https://gilratan.github.io/travellab/zh/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gilratan.github.io/travellab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gilratan.github.io/travellab/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gilratan.github.io/travellab/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://gilratan.github.io/travellab/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gilratan.github.io/travellab/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://gilratan.github.io/travellab/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://gilratan.github.io/travellab/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gilratan.github.io/travellab/"/>
+  </url>
+  <url>
+    <loc>https://gilratan.github.io/travellab/zh-tw/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://gilratan.github.io/travellab/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gilratan.github.io/travellab/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://gilratan.github.io/travellab/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://gilratan.github.io/travellab/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gilratan.github.io/travellab/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://gilratan.github.io/travellab/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://gilratan.github.io/travellab/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gilratan.github.io/travellab/"/>
   </url>
   <url>
     <loc>https://gilratan.github.io/health50/</loc>

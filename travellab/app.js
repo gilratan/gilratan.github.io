@@ -235,7 +235,10 @@ const LS_LANG='travellab-v2-lang',LS_TRIPS='travellab-v2-trips';
 function storageGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function storageSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 (function purgeLegacyStorage(){try{['travellab-lang-v1','travellab-trips-v1','travellab-peter','travellab-draft','travellab-v1-lang','travellab-v1-trips','travellab-v1-draft','tl-lang','tl-trips','tl-draft','tl-state','tl-config','tl-form'].forEach(k=>localStorage.removeItem(k))}catch(e){}})();
-let lang=storageGet(LS_LANG)||detectLang();
+function normalizeLangCode(c){const q=String(c||'').trim().toLowerCase();if(!q)return null;if(q==='zh'||q==='zh-cn'||q==='zh-hans'||q==='cn')return 'zh-CN';if(q==='zh-tw'||q==='zh-hant'||q==='tw')return 'zh-TW';const hit=LANGS.find(l=>l.code.toLowerCase()===q);return hit?hit.code:null}
+function queryLang(){try{const q=new URLSearchParams(location.search).get('lang');return q?normalizeLangCode(q):null}catch(e){return null}}
+function pathLang(){try{const m=location.pathname.match(/\/travellab\/([a-z]{2}(?:-[a-z]{2})?)(?:\/|$)/i);return m?normalizeLangCode(m[1]):null}catch(e){return null}}
+let lang=queryLang()||pathLang()||storageGet(LS_LANG)||detectLang();
 let state=defaultState();
 function detectLang(){const n=(navigator.language||'en').toLowerCase();if(n.startsWith('zh-tw')||n.startsWith('zh-hk'))return 'zh-TW';if(n.startsWith('zh'))return 'zh-CN';const base=n.split('-')[0];return LANGS.some(l=>l.code===base)?base:'en'}
 function defaultState(){return {from:'',fromAirport:'',fromAirportCustom:'',outDestAirport:'',outDestAirportCustom:'',inFromAirport:'',inFromAirportCustom:'',inDestAirport:'',inDestAirportCustom:'',outFlightPick:'',inFlightPick:'',dests:[''],date:'',nights:'',people:'',purpose:'',purposes:[],stayTypes:[],budget:'',outTime:'',outAir:'',outDepTime:'',outArrTime:'',inTime:'',inAir:'',inDepTime:'',inArrTime:'',flightConfirmed:false}}

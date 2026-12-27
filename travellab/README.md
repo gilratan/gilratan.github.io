@@ -14,6 +14,13 @@
 - style.css: 반응형 레이아웃 및 RTL 지원
 - app.js: 20개 언어 번역(지정 통화·고정 참고 환율 포함), 도시·공항 카탈로그, 여행 설계·일정 배분·비용 계산·예약 URL·로컬 저장·공유를 모두 포함한 단일 스크립트 — 출발 도시·공항과 여행지는 목록에서 고르거나 `직접 입력`으로 입력하며, 고르면 공항 코드가 자동으로 채워집니다.
 - .nojekyll: GitHub Pages 정적 처리
+- en/index.html·ja/index.html·zh/index.html·zh-tw/index.html: 언어별 정적 SEO 진입 페이지(영어·일본어·중국어 간체 zh-CN·중국어 번체 zh-TW). 앱 복제본이 아니라 `../style.css`·`../app.js`·`../manifest.json`·`../icons/*`를 그대로 불러 쓰며, 해당 언어의 `<html lang>`·`<title>`·`<meta name="description">`·Open Graph·`canonical`·JSON-LD·`<noscript>` 요약을 갖는다.
+
+## 다국어 SEO (hreflang·sitemap)
+- `index.html`(한국어 ko)과 `en/`·`ja/`·`zh/`·`zh-tw/`는 서로를 가리키는 `<link rel="alternate" hreflang="...">`(ko·en·ja·zh-CN/zh-Hans·zh-TW/zh-Hant·x-default)로 연결되며, `sitemap.xml`에도 4개 언어 URL과 `xhtml:link` 대체 링크가 등록되어 있다. `x-default`는 20개 언어를 자동 감지하는 루트 `/travellab/`.
+- `app.js`의 초기 언어 순서: `?lang=` 쿼리 → URL 경로(`/travellab/en/` 등) → `localStorage`(이전 선택) → 브라우저 언어(`navigator.language`). 따라서 `/travellab/` 루트의 기존 동작(한국어 브라우저는 한국어, 외국어 브라우저는 해당 언어 자동 적용)은 그대로이고, `/travellab/en/`처럼 언어별 경로로 들어오면 브라우저 언어와 무관하게 그 언어 UI로 바로 렌더링된다.
+- 언어 선택기로 다른 언어를 고르면 그 화면에서 즉시 바뀌고 `localStorage`에 저장되지만, 새로고침하면 URL 경로의 언어로 돌아간다. 공유 URL(`#trip=`)은 현재 경로를 유지하므로 `/travellab/en/#trip=...` 링크를 열면 공유 당시 언어로 복원된다.
+- `app.js`를 수정할 때는 `index.html`과 `en/ja/zh/zh-tw` 페이지의 `app.js?v=` 버전 문자열을 함께 올린다.
 
 ## 이용 방법
 1. 상단 언어 선택. 브라우저 언어가 지원 대상이면 최초 자동 적용합니다. 이후 선택은 브라우저에 저장됩니다.

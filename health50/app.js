@@ -372,7 +372,13 @@ const SHOP_ITEMS=[
   {partner:'coupang',name:'종근당건강 관절연골 콘드로이친 1200',use:'관절·연골',url:'https://link.coupang.com/a/jJEf0avi0W'},
   {partner:'coupang',name:'모레아 USB 온열안대',use:'눈 피로·건조',url:'https://link.coupang.com/a/jzjFAgKxZk'},
   {partner:'coupang',name:'셀렉스 프로틴 오리지널',use:'단백질 보충',url:'https://link.coupang.com/a/jNmvlQjLH2'},
-  {partner:'coupang',name:'가정용 자동 혈압계',use:'집에서 매일 혈압 재기 · 쿠팡 인기 제품 모아보기',url:'https://link.coupang.com/a/jNmvlSvo5c'}
+  {partner:'coupang',name:'가정용 자동 혈압계',use:'집에서 매일 혈압 재기 · 쿠팡 인기 제품 모아보기',url:'https://link.coupang.com/a/jNmvlSvo5c'},
+  {partner:'coupang',name:'동화약품 바나바잎 추출물 코로솔산 플러스 크롬',use:'식후 혈당 관리',url:'https://link.coupang.com/a/jO9HUtKHRd'},
+  {partner:'coupang',name:'매일두유 99.9 무가당 두유',use:'당분 줄이는 간식',url:'https://link.coupang.com/a/jO9HUCKIlU'},
+  {partner:'coupang',name:'닥터데이알 초임계 알티지(rTG) 오메가3',use:'혈행·중성지방',url:'https://link.coupang.com/a/jO9HUIvQCy'},
+  {partner:'coupang',name:'종근당건강 락토핏 50대 유산균',use:'장 건강·배변',url:'https://link.coupang.com/a/jO9HUMSqKi'},
+  {partner:'coupang',name:'블루보넷 칼슘 시트레이트 + 비타민D3',use:'뼈·기초 활력',url:'https://link.coupang.com/a/jO9HURSBUG'},
+  {partner:'coupang',name:'오므론 카라다스캔 체중·체성분계 KRD-203-W',use:'체중·체지방 기록',url:'https://link.coupang.com/a/jO9HUWUeAv'}
 ];
 function shopHtml(){
   const items=SHOP_ITEMS.map(it=>{

@@ -1251,6 +1251,8 @@ function bookingHtml(){
  const klookLang={ko:'ko',ja:'ja','zh-CN':'zh-CN','zh-TW':'zh-TW',th:'th',vi:'vi',id:'id',ms:'ms',fil:'en',es:'es',fr:'fr',de:'de',it:'it',pt:'pt',nl:'nl',ru:'ru',ar:'ar',hi:'en',tr:'tr',en:'en'}[lang]||'en';
  const klook=(query)=>`https://affiliate.klook.com/redirect?aid=149854&aff_adid=1702548&k_site=${encodeURIComponent(`https://www.klook.com/${klookLang}/search/result/?query=${encodeURIComponent(query)}`)}`;
  const mrt=(query)=>`https://www.myrealtrip.com/search?q=${encodeURIComponent(query)}`;
+ const ko=lang==='ko';
+ const kq=(en,koQ)=>klook(ko?koQ:en);
  const base=(state.budget||state.people*state.nights*180000);
  const fromCode=effectiveCode(state.fromAirport,state.fromAirportCustom,'');
  const outToCode=effectiveCode(state.outDestAirport,state.outDestAirportCustom,destDefaultCode(dests[0]));
@@ -1313,20 +1315,24 @@ function bookingHtml(){
   [cat('flight'),flightRows],
   ...hotelCats(),
   [cat('tour'),[
-   ...destNames.map((d,i)=>['Klook · '+cityLabel(d),base*0.08/(i+1),klook(d+' tour tickets'),true]),
+   ...destNames.map((d,i)=>['Klook · '+cityLabel(d)+(ko?' 투어':''),base*0.08/(i+1),kq(d+' tour tickets',cityLabel(d)+' 투어'),true]),
    ...(lang==='ko'?destNames.map((d,i)=>['MyRealTrip · '+cityLabel(d),base*0.09/(i+1),mrt(cityLabel(d)+' 투어'),false]):[])
   ]],
   [cat('car'),[
-   ['Klook · Airport transfer',base*0.04,klook(dest+' airport transfer'),true],
-   ...destNames.slice(0,-1).map((d,i)=>['Klook · '+cityLabel(d)+' → '+cityLabel(destNames[i+1]),base*0.05,klook(d+' to '+destNames[i+1]+' transfer'),true]),
-   ['Klook · Rental car',base*0.06,klook(dest+' rental car'),true]
+   ...destNames.map((d,i)=>['Klook · '+cityLabel(d)+(ko?' 공항 픽업':' airport transfer'),base*0.04/(i+1),kq(d+' airport transfer',cityLabel(d)+' 공항 픽업'),true]),
+   ...destNames.slice(0,-1).map((d,i)=>['Klook · '+cityLabel(d)+' → '+cityLabel(destNames[i+1])+(ko?' 리무진':''),base*0.05,kq(d+' to '+destNames[i+1]+' transfer',cityLabel(d)+' '+cityLabel(destNames[i+1])+' 리무진'),true]),
+   ...(ko?[
+    ...destNames.map((d,i)=>['MyRealTrip · '+cityLabel(d)+' 공항 픽업',base*0.045/(i+1),mrt(cityLabel(d)+' 공항 픽업'),false]),
+    ...destNames.slice(0,-1).map((d,i)=>['MyRealTrip · '+cityLabel(d)+' → '+cityLabel(destNames[i+1])+' 리무진',base*0.055,mrt(cityLabel(d)+' '+cityLabel(destNames[i+1])+' 리무진'),false])
+   ]:[]),
+   ['Klook · '+(ko?cityLabel(dest)+' 렌터카':'Rental car'),base*0.06,kq(dest+' rental car',cityLabel(dest)+' 렌터카'),true]
   ]],
   [cat('esim'),[
    ['USIMSA',25000*state.people,'https://lpweb.kr/click.php?m=usimsa&a=A100712856&l=0000',true],
-   ['Klook eSIM',27000*state.people,klook(dest+' eSIM'),true]
+   ['Klook eSIM',27000*state.people,kq(dest+' eSIM',cityLabel(dest)+' eSIM'),true]
   ]],
   [cat('food'),[
-   ...destNames.map((d,i)=>['Klook · '+cityLabel(d),base*(hasPurpose('food')?0.07:0.05)/(i+1),klook(d+' food tour restaurant'),true]),
+   ...destNames.map((d,i)=>['Klook · '+cityLabel(d)+(ko?' 맛집 투어':''),base*(hasPurpose('food')?0.07:0.05)/(i+1),kq(d+' food tour restaurant',cityLabel(d)+' 맛집 투어'),true]),
    ...(lang==='ko'&&hasPurpose('food')?[['MyRealTrip · Food tour',base*0.08,mrt(cityLabel(dest)+' 맛집 투어'),false]]:[])
   ]]
  ];
@@ -1335,12 +1341,12 @@ function bookingHtml(){
    const rsB=golfRegionsFor();
    const jpB=rsB.includes('japan');
    const gItems=[];
-   destNames.forEach(d=>{const g=golfCity(cityInfo(d));const avg=Math.round((g.fee[0]+g.fee[1])/2);gItems.push(['Klook · '+cityLabel(d)+(koB?' 골프 라운드 (1인·1회)':' golf round (per person/round)'),avg,klook(d+' golf round green fee'),true]);});
+   destNames.forEach(d=>{const g=golfCity(cityInfo(d));const avg=Math.round((g.fee[0]+g.fee[1])/2);gItems.push(['Klook · '+cityLabel(d)+(koB?' 골프 라운드 (1인·1회)':' golf round (per person/round)'),avg,kq(d+' golf round green fee',cityLabel(d)+' 골프 라운드'),true]);});
    if(koB)destNames.forEach(d=>{const g=golfCity(cityInfo(d));const avg=Math.round((g.fee[0]+g.fee[1])/2);gItems.push(['MyRealTrip · '+cityLabel(d)+' 골프',avg,mrt(cityLabel(d)+' 골프 라운드'),false]);});
-   gItems.push(['Klook · '+cityLabel(dest)+(koB?' 공항↔골프장 픽업·이동':' airport↔golf course transfer'),Math.round(golfCity(infos[0]).fee[0]*0.25),klook(dest+' golf course airport transfer pickup'),true]);
+   gItems.push(['Klook · '+cityLabel(dest)+(koB?' 공항↔골프장 픽업·이동':' airport↔golf course transfer'),Math.round(golfCity(infos[0]).fee[0]*0.25),kq(dest+' golf course airport transfer pickup',cityLabel(dest)+' 골프장 공항 픽업'),true]);
    gItems.push(['Trip.com · '+cityLabel(dest)+(koB?' 공항↔골프장·리조트 픽업':' airport↔golf course/resort transfer'),Math.round(golfCity(infos[0]).fee[0]*0.25),`${tripHost}/airport-transfers/?${tripQ}&keyword=${encodeURIComponent(dest+' golf')}&locale=${encodeURIComponent(tripLocale)}&curr=${encodeURIComponent(curCode)}`,true]);
    if(jpB){
-     gItems.push(['Klook · '+cityLabel(dest)+(koB?' 골프장 렌터카·송영':' golf rental car / shuttle'),Math.round(golfCity(infos[0]).fee[0]*0.45),klook(dest+' golf rental car shuttle'),true]);
+     gItems.push(['Klook · '+cityLabel(dest)+(koB?' 골프장 렌터카·송영':' golf rental car / shuttle'),Math.round(golfCity(infos[0]).fee[0]*0.45),kq(dest+' golf rental car shuttle',cityLabel(dest)+' 골프 렌터카 셔틀'),true]);
      destNames.forEach(d=>gItems.push(['Trip.com · '+cityLabel(d)+(koB?' 온천·료칸 숙소':' onsen ryokan hotel'),Math.round(golfCity(cityInfo(d)).fee[0]*3.4),tripHot(d,date,endDate,'onsen ryokan'),true]));
    }else{
      destNames.forEach(d=>gItems.push(['Trip.com · '+cityLabel(d)+(koB?' 골프 리조트 숙소':' golf resort hotel'),Math.round(golfCity(cityInfo(d)).fee[0]*3.2),tripHot(d,date,endDate,'golf resort'),true]));
@@ -1353,13 +1359,13 @@ function bookingHtml(){
    if(hltIsDay()){
      const lt=hltLandType(), ltLabel=stayLabel(lt);
      cats.splice(3,0,[lang==='ko'?'⛵ 하롱베이 당일 유람선 + 육지 숙소 · '+ltLabel:'⛵ Ha Long Bay day cruise + land stay · '+ltLabel,[
-       ['Klook · Ha Long Bay day cruise',base*0.08,klook('Ha Long Bay day cruise'),true],
+       ['Klook · '+(ko?'하롱베이 당일 유람선':'Ha Long Bay day cruise'),base*0.08,kq('Ha Long Bay day cruise','하롱베이 당일 유람선'),true],
        ...(lang==='ko'?[['MyRealTrip · 하롱베이 당일 유람선',base*0.09,mrt('하롱베이 당일 유람선'),false]]:[]),
        ['Trip.com · Ha Long Bay '+ltLabel,base*0.20,tripHot('Ha Long Bay',hci,hco,staySearchTerm(lt)),true]
      ]]);
    }else{
      cats.splice(3,0,[lang==='ko'?'🚢 하롱베이 크루즈 1박':'🚢 Ha Long Bay overnight cruise',[
-       ['Klook · Ha Long Bay cruise',base*0.18,klook('Ha Long Bay overnight cruise'),true],
+       ['Klook · '+(ko?'하롱베이 크루즈 1박':'Ha Long Bay cruise'),base*0.18,kq('Ha Long Bay overnight cruise','하롱베이 크루즈 1박'),true],
        ...(lang==='ko'?[['MyRealTrip · 하롱베이 크루즈',base*0.20,mrt('하롱베이 크루즈 1박'),false]]:[]),
        ['Trip.com · Ha Long Bay',base*0.19,tripHot('Ha Long Bay',hci,hco,''),true]
      ]]);
@@ -1367,13 +1373,13 @@ function bookingHtml(){
  }
  if(destNames.includes('Ninh Binh')){
    cats.splice(3,0,[lang==='ko'?'🛶 닌빈 짱안·항무아 투어':'🛶 Ninh Binh Trang An & Hang Mua tour',[
-     ['Klook · Ninh Binh tour',base*0.06,klook('Ninh Binh Trang An Hang Mua tour'),true],
+     ['Klook · '+(ko?'닌빈 짱안·항무아 투어':'Ninh Binh tour'),base*0.06,kq('Ninh Binh Trang An Hang Mua tour','닌빈 짱안 항무아 투어'),true],
      ...(lang==='ko'?[['MyRealTrip · 닌빈 투어',base*0.07,mrt('닌빈 짱안 항무아 투어'),false]]:[])
    ]]);
  }
- if(hasPurpose('activity'))cats.push([lang==='ko'?'🎢 액티비티·체험':'🎢 Activities & experiences',destNames.map((d,i)=>['Klook · '+cityLabel(d),base*0.07/(i+1),klook(d+' activity experience'),true])]);
- if(hasPurpose('healing')||hasPurpose('relaxation'))cats.push([lang==='ko'?'💆 힐링·마사지·스파':'💆 Healing, massage & spa',destNames.map((d,i)=>['Klook · '+cityLabel(d),base*0.04/(i+1),klook(d+' massage spa'),true])]);
- if(hasPurpose('shopping'))cats.push([lang==='ko'?'🛍 쇼핑·시장':'🛍 Shopping & markets',destNames.map((d,i)=>['Klook · '+cityLabel(d),base*0.04/(i+1),klook(d+' shopping market'),true])]);
+ if(hasPurpose('activity'))cats.push([lang==='ko'?'🎢 액티비티·체험':'🎢 Activities & experiences',destNames.map((d,i)=>['Klook · '+cityLabel(d),base*0.07/(i+1),kq(d+' activity experience',cityLabel(d)+' 액티비티'),true])]);
+ if(hasPurpose('healing')||hasPurpose('relaxation'))cats.push([lang==='ko'?'💆 힐링·마사지·스파':'💆 Healing, massage & spa',destNames.map((d,i)=>['Klook · '+cityLabel(d),base*0.04/(i+1),kq(d+' massage spa',cityLabel(d)+' 마사지 스파'),true])]);
+ if(hasPurpose('shopping'))cats.push([lang==='ko'?'🛍 쇼핑·시장':'🛍 Shopping & markets',destNames.map((d,i)=>['Klook · '+cityLabel(d),base*0.04/(i+1),kq(d+' shopping market',cityLabel(d)+' 쇼핑 마켓'),true])]);
  if(lang==='ko')cats.push([cat('gear')+(isGolfTrip()?' · 골프 준비물 체크리스트 연계':''),[
    ['Coupang · 스마트폰 방수팩',15000,'https://link.coupang.com/a/jJOTXhf70u',true],
    ['Coupang · 해외여행 멀티 어댑터',12000,'https://link.coupang.com/a/jJOTXlWl3Y',true],
@@ -1726,12 +1732,20 @@ function bookingSearchUrl(city,ci,co,kw){
  const ad=Number(state.people)||1;const rooms=Math.max(1,Math.ceil(ad/2));
  return `https://www.booking.com/searchresults.html?ss=${encodeURIComponent(city+(kw?' '+kw:''))}&checkin=${ci||''}&checkout=${co||''}&group_adults=${ad}&no_rooms=${rooms}`;
 }
-function stayPicksFor(inf,type){
- const cs=CITY_STAYS[inf&&inf.name];if(!cs)return [];
- let list=type?cs[type]:null;
- if(!list)list=cs.hotel||cs.resort||cs.poolVilla||cs.ryokan||cs.apartment||cs.guesthouse||cs.other||null;
- if(!list){for(const k of Object.keys(cs)){if(Array.isArray(cs[k])&&cs[k].length){list=cs[k];break}}}
- return (list||[]).slice(0,2);
+function stayPicksResolved(inf,type){
+ const cs=CITY_STAYS[inf&&inf.name];if(!cs)return {list:[],kind:'',matched:false};
+ let kind='';
+ if(type&&Array.isArray(cs[type])&&cs[type].length)kind=type;
+ if(!kind){for(const k of ['hotel','resort','poolVilla','ryokan','apartment','guesthouse','other']){if(Array.isArray(cs[k])&&cs[k].length){kind=k;break}}}
+ if(!kind){for(const k of Object.keys(cs)){if(Array.isArray(cs[k])&&cs[k].length){kind=k;break}}}
+ return {list:(cs[kind]||[]).slice(0,2),kind,matched:!!type&&kind===type};
+}
+function stayPicksFor(inf,type){return stayPicksResolved(inf,type).list}
+function stayPicksHeading(type,resolved){
+ if(!type||type==='cruise')return U('recommendedStays');
+ if(resolved&&resolved.matched)return U('recommendedStays')+' · '+stayLabel(type);
+ if(resolved&&resolved.kind){const pre={ko:'추천',en:'Recommended',ja:'おすすめ','zh-CN':'推荐','zh-TW':'推薦'}[lang]||'Recommended';return pre+' '+stayLabel(resolved.kind)}
+ return U('recommendedStays');
 }
 function stayPicksHtml(inf,di,dayIdx){
  const ko=lang==='ko';const name=inf.name;
@@ -1742,14 +1756,17 @@ function stayPicksHtml(inf,di,dayIdx){
  const type=cityStayType(name)||'';
  const meta=ci&&co?`<span class="muted small">${ci}~${co} · ${esc(nightsText(nights))} · ${state.people||1}${esc(U('guestN'))}</span>`:'';
  if(name==='Ha Long Bay'&&!hltIsDay()){
+  const cruiseQ=ko?'하롱베이 크루즈 1박':'Ha Long Bay overnight cruise';
   const chips=[
-   `<a class="sp-chip aff" href="${klookLink('Ha Long Bay overnight cruise')}" target="_blank" rel="noopener noreferrer">🚢 Klook · ${ko?'하롱베이 크루즈 1박':'Ha Long Bay overnight cruise'}</a>`,
+   `<a class="sp-chip aff" href="${klookLink(cruiseQ)}" target="_blank" rel="noopener noreferrer">🚢 Klook · ${ko?'하롱베이 크루즈 1박':'Ha Long Bay overnight cruise'}</a>`,
    ...(ko?[`<a class="sp-chip" href="${mrtLink('하롱베이 크루즈 1박')}" target="_blank" rel="noopener noreferrer">🚢 MyRealTrip · 하롱베이 크루즈 1박</a>`]:[]),
    `<a class="sp-chip aff" href="${tripHotUrl(name,ci,co,'')}" target="_blank" rel="noopener noreferrer">🔎 Trip.com · ${ko?'하롱베이 숙소 검색':'Ha Long Bay stays'}</a>`
   ].join('');
   return `<div class="stay-picks"><div class="sp-head">🚢 ${esc(U('cruiseBooking'))} ${meta}</div><div class="sp-chips">${chips}</div></div>`;
  }
- const picks=stayPicksFor(inf,type);
+ const resolved=stayPicksResolved(inf,type);
+ const picks=resolved.list;
+ const headLbl=stayPicksHeading(type,resolved);
  const cards=picks.map(p=>{
   const tag=pick([p[1]||'',p[2]||p[1]||'']);
   return `<div class="sp-card"><div class="sp-name">🏨 ${esc(p[0])}</div>${tag?`<div class="sp-tag">${esc(tag)}</div>`:''}<div class="sp-links"><a class="sp-btn primary" href="${tripHotUrl(name,ci,co,p[0])}" target="_blank" rel="noopener noreferrer">${esc(U('bookTrip'))} →</a><a class="sp-btn" href="${agodaSearchUrl(name,ci,co,p[0])}" target="_blank" rel="noopener noreferrer">${esc(U('compareAgoda'))} →</a></div></div>`;
@@ -1759,23 +1776,26 @@ function stayPicksHtml(inf,di,dayIdx){
   `<a class="sp-chip aff" href="${tripHotUrl(name,ci,co,type&&type!=='cruise'?staySearchTerm(type):'')}" target="_blank" rel="noopener noreferrer">🔎 ${esc(U('tripSearch'))}</a>`,
   `<a class="sp-chip" href="${bookingSearchUrl(name,ci,co,type&&type!=='cruise'?type:'')}" target="_blank" rel="noopener noreferrer">${esc(U('bookingCompare'))}</a>`
  ].join('');
- return `<div class="stay-picks"><div class="sp-head">🛏 ${esc(U('recommendedStays'))}${type&&type!=='cruise'?' · '+esc(stayLabel(type)):''} ${meta}</div>${cards?`<div class="sp-cards">${cards}</div>`:`<p class="small muted sp-none">${esc(U('noCurated'))}</p>`}<div class="sp-chips">${chips}</div></div>`;
+ return `<div class="stay-picks"><div class="sp-head">🛏 ${esc(headLbl)} ${meta}</div>${cards?`<div class="sp-cards">${cards}</div>`:`<p class="small muted sp-none">${esc(U('noCurated'))}</p>`}<div class="sp-chips">${chips}</div></div>`;
 }
 function attachPlanLinks(plan,ctx){
  const {isFirst,isLast,isCityArrival,inf,disp,di,prevDi}=ctx;
  const out=plan.map(p=>[p[0],p[1],Array.isArray(p[2])?p[2].slice():null]);
- const city=inf.name;
+ const city=inf.name;const ko=lang==='ko';
+ const cityLbl=cityLabel(city);
  const esim={label:U('inlEsim'),url:USIMSA_URL};
- const pickup={label:U('inlPickup'),url:klookLink(city+' airport transfer')};
- const tour={label:U('inlTour'),url:klookLink(city+' tour tickets')};
- const add=(idx,l)=>{if(out[idx])out[idx][2]=(out[idx][2]||[]).concat([l])};
+ const pair=(label,enQ,koQ)=>ko?[{label:label+' · Klook',url:klookLink(koQ)},{label:label+' · 마이리얼트립',url:mrtLink(koQ)}]:[{label,url:klookLink(enQ)}];
+ const pickup=pair(U('inlPickup'),city+' airport transfer',cityLbl+' 공항 픽업');
+ const tour=pair(U('inlTour'),city+' tour tickets',cityLbl+' 투어');
+ const add=(idx,ls)=>{if(out[idx])out[idx][2]=(out[idx][2]||[]).concat(Array.isArray(ls)?ls:[ls])};
  if(isFirst){add(0,esim);add(2,pickup)}
  else if(isLast){add(1,pickup)}
  else if(isCityArrival){
   const pvName=(ctx.infos&&ctx.infos[prevDi]&&ctx.infos[prevDi].name)||disp[prevDi];
-  add(0,{label:U('inlTransfer'),url:klookLink(pvName+' to '+city+' transfer')});
+  const pvLbl=cityLabel(pvName);
+  add(0,pair(U('inlTransfer'),pvName+' to '+city+' transfer',pvLbl+' '+cityLbl+' 리무진'));
   if(city==='Ha Long Bay'){
-   add(1,hltIsDay()?{label:U('inlDayCruise'),url:klookLink('Ha Long Bay day cruise')}:{label:U('inlCruise'),url:klookLink('Ha Long Bay overnight cruise')});
+   add(1,pair(hltIsDay()?U('inlDayCruise'):U('inlCruise'),hltIsDay()?'Ha Long Bay day cruise':'Ha Long Bay overnight cruise',hltIsDay()?'하롱베이 당일 유람선':'하롱베이 크루즈 1박'));
    add(2,tour);
   }else add(1,tour);
  }else{add(0,tour)}
@@ -1790,13 +1810,16 @@ function routePoints(){
  });
  return pts;
 }
+function countryNameEn(cityName){const code=countryCodeOf(cityName);const g=code&&COUNTRY_GUIDES[code];return (g&&g.name&&g.name.en)||''}
+function googlePlaceLabel(p){const nm=(p&&p.name)||'';const cn=countryNameEn(p&&p.name);return cn?`${nm}, ${cn}`:nm}
 function googleRouteUrl(pts){
  if(!pts.length)return 'https://www.google.com/maps';
- if(pts.length===1)return `https://www.google.com/maps/search/?api=1&query=${pts[0].lat},${pts[0].lng}`;
- const origin=`${pts[0].lat},${pts[0].lng}`;
- const destination=`${pts[pts.length-1].lat},${pts[pts.length-1].lng}`;
- const mid=pts.slice(1,-1).map(p=>`${p.lat},${p.lng}`).join('|');
- return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}${mid?`&waypoints=${encodeURIComponent(mid)}`:''}&travelmode=driving`;
+ const enc=p=>encodeURIComponent(googlePlaceLabel(p));
+ if(pts.length===1)return `https://www.google.com/maps/search/?api=1&query=${enc(pts[0])}`;
+ const origin=enc(pts[0]);
+ const destination=enc(pts[pts.length-1]);
+ const mid=pts.slice(1,-1).map(enc).join('|');
+ return `https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${destination}${mid?`&waypoints=${mid}`:''}&travelmode=driving`;
 }
 function routeMapHtml(){
  const pts=routePoints();if(!pts.length)return '';
@@ -1811,19 +1834,48 @@ function initRouteMap(){
  if(!LL){el.innerHTML=`<p class="small muted" style="padding:14px">${esc(U('mapUnavailable'))}</p>`;return}
  if(!pts.length)return;
  const map=LL.map(el,{scrollWheelZoom:false,worldCopyJump:true});
- LL.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}).addTo(map);
+ const osmAttr='© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+ const esriAttr='Tiles © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Esri, HERE, Garmin, USGS, OpenStreetMap contributors';
+ const baseLayer=LL.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:esriAttr});
+ let fellBack=false,tileErrs=0;
+ const useOsm=()=>{if(fellBack)return;fellBack=true;try{if(map.hasLayer(baseLayer))map.removeLayer(baseLayer)}catch(e){}LL.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:osmAttr}).addTo(map)};
+ baseLayer.on('tileerror',()=>{tileErrs++;if(tileErrs>=3)useOsm()});
+ baseLayer.addTo(map);
  const latlngs=pts.map(p=>[p.lat,p.lng]);
  if(latlngs.length>1)LL.polyline(latlngs,{color:'#177e70',weight:4,opacity:.85}).addTo(map);
+ const markers=[];
  pts.forEach((p,i)=>{
   const num=i<20?String.fromCharCode(0x2460+i):String(i+1);
   const icon=LL.divIcon({className:'tl-marker-wrap',html:`<div class="tl-marker">${num}</div>`,iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-14]});
   const nTxt=p.nights?nightsText(p.nights):'';
   const extra=p.name==='Ha Long Bay'?' · '+hltModeShort():'';
-  LL.marker([p.lat,p.lng],{icon}).addTo(map).bindPopup(`<b>${num} ${esc(p.label)}</b><br>${esc(nTxt+extra)}`);
+  const m=LL.marker([p.lat,p.lng],{icon}).addTo(map).bindPopup(`<b>${num} ${esc(p.label)}</b><br>${esc(nTxt+extra)}`);
+  m.bindTooltip(`${num} ${esc(p.label)}`,{permanent:true,direction:'top',className:'map-city-label',opacity:1});
+  markers.push(m);
  });
- if(latlngs.length>1)map.fitBounds(LL.latLngBounds(latlngs),{paddingTopLeft:[68,46],paddingBottomRight:[24,34],maxZoom:11});
+ if(latlngs.length>1)map.fitBounds(LL.latLngBounds(latlngs),{paddingTopLeft:[68,56],paddingBottomRight:[24,44],maxZoom:11});
  else map.setView(latlngs[0],9);
  window.__tlMap=map;
- setTimeout(()=>{try{map.invalidateSize()}catch(e){}},250);
+ const labelBox=m=>{const tt=m.getTooltip();const node=tt&&tt.getElement&&tt.getElement();if(!node)return null;const r=node.getBoundingClientRect(),mr=el.getBoundingClientRect();return {x1:r.left-mr.left,y1:r.top-mr.top,x2:r.right-mr.left,y2:r.bottom-mr.top}};
+ const setDir=(m,dir)=>{const tt=m.getTooltip();if(!tt||tt.options.direction===dir)return;const html=`${m.__tlNum} ${esc(m.__tlLabel)}`;m.unbindTooltip();m.bindTooltip(html,{permanent:true,direction:dir,className:'map-city-label',opacity:1})};
+ markers.forEach((m,i)=>{m.__tlNum=i<20?String.fromCharCode(0x2460+i):String(i+1);m.__tlLabel=pts[i].label});
+ const placeLabels=()=>{
+  const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;
+  const placed=[];
+  markers.forEach(m=>{
+   let fallback=null;
+   for(const d of ['top','bottom','right','left']){
+    setDir(m,d);
+    const b=labelBox(m);if(!b)continue;
+    const inB=b.x1>=2&&b.y1>=2&&b.x2<=W-2&&b.y2<=H-2;
+    const clash=placed.some(o=>b.x1<o.x2+3&&b.x2>o.x1-3&&b.y1<o.y2+3&&b.y2>o.y1-3);
+    if(!fallback)fallback={d,b};
+    if(inB&&!clash){fallback={d,b};break}
+   }
+   if(fallback){setDir(m,fallback.d);placed.push(fallback.b)}
+  });
+ };
+ setTimeout(()=>{try{map.invalidateSize();placeLabels()}catch(e){}},250);
+ map.on('zoomend resize',()=>setTimeout(placeLabels,40));
 }
 restoreHash();render();

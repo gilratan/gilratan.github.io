@@ -1000,6 +1000,167 @@
     box-shadow:0 0 8px rgba(52,211,153,.85);
   }
 
+  /* ============ Free web apps (quick launch, right below hero) ============ */
+  .apps-section{padding-top:0;padding-bottom:88px;}
+  .apps-head{margin-bottom:34px;}
+  .section-head p a{
+    color:#7dd3fc;
+    font-weight:700;
+    text-decoration:underline;
+    text-decoration-color:rgba(125,211,252,.45);
+    text-underline-offset:3px;
+  }
+  .section-head p a:hover{color:#fff;text-decoration-color:rgba(255,255,255,.7);}
+  .apps-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:20px;
+  }
+  .app-card{
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    min-height:100%;
+    padding:26px 24px 24px;
+    border-radius:22px;
+    color:#fff;
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(56,189,248,.20), transparent 58%),
+      radial-gradient(90% 80% at 0% 100%, rgba(16,185,129,.14), transparent 60%),
+      linear-gradient(160deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+    border:1px solid var(--glass-line);
+    box-shadow:
+      0 26px 60px -26px rgba(0,0,0,.7),
+      inset 0 1px 0 rgba(255,255,255,.14);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    backdrop-filter:blur(16px) saturate(140%);
+    transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;
+    overflow:hidden;
+  }
+  .app-card::before{
+    content:"";
+    position:absolute;
+    left:0;top:0;right:0;
+    height:3px;
+    z-index:1;
+    background:linear-gradient(90deg,var(--sky),var(--cyan) 45%,var(--emerald-soft));
+    opacity:.9;
+  }
+  .app-card::after{
+    content:"";
+    position:absolute;
+    right:-60px;top:-60px;
+    width:200px;height:200px;
+    border-radius:50%;
+    z-index:-1;
+    background:radial-gradient(circle, rgba(56,189,248,.22), transparent 68%);
+    pointer-events:none;
+  }
+  .app-card:hover,.app-card:focus-visible{
+    transform:translateY(-5px);
+    background:
+      radial-gradient(120% 100% at 100% 0%, rgba(56,189,248,.30), transparent 60%),
+      linear-gradient(160deg, rgba(56,189,248,.15), rgba(255,255,255,.05));
+    border-color:rgba(56,189,248,.55);
+    box-shadow:
+      0 32px 66px -24px rgba(14,165,233,.45),
+      0 24px 56px -26px rgba(0,0,0,.7),
+      inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .app-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:6px;
+  }
+  .app-icon{
+    width:58px;height:58px;
+    flex:0 0 58px;
+    border-radius:17px;
+    display:grid;
+    place-items:center;
+    font-size:29px;
+    line-height:1;
+    background:rgba(56,189,248,.16);
+    border:1px solid rgba(56,189,248,.32);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 24px -12px rgba(14,165,233,.55);
+  }
+  .app-icon.green{
+    background:rgba(52,211,153,.15);
+    border-color:rgba(52,211,153,.32);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 24px -12px rgba(16,185,129,.55);
+  }
+  .app-icon.violet{
+    background:rgba(129,140,248,.16);
+    border-color:rgba(129,140,248,.34);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 24px -12px rgba(99,102,241,.55);
+  }
+  .app-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 12px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:800;
+    color:#6ee7b7;
+    background:rgba(16,185,129,.14);
+    border:1px solid rgba(52,211,153,.32);
+    white-space:nowrap;
+  }
+  .app-tag::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--emerald-soft);
+    box-shadow:0 0 8px rgba(52,211,153,.85);
+  }
+  .app-kicker{
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.1em;
+    color:#7dd3fc;
+    text-transform:uppercase;
+  }
+  .app-card h3{
+    font-size:23px;
+    line-height:1.35;
+    font-weight:900;
+    color:#fff;
+    letter-spacing:-0.02em;
+  }
+  .app-card p{
+    font-size:16px;
+    line-height:1.65;
+    color:#b6c4d9;
+    padding-bottom:6px;
+  }
+  .app-cta{
+    margin-top:auto;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    align-self:flex-start;
+    min-height:44px;
+    padding:10px 20px;
+    border-radius:999px;
+    font-size:15.5px;
+    font-weight:800;
+    color:#04121f;
+    background:linear-gradient(135deg,#38bdf8,#34d399);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 22px -10px rgba(14,165,233,.65);
+    transition:filter .2s ease,transform .2s ease;
+  }
+  .app-cta .arrow{font-size:17px;line-height:1;}
+  .app-card:hover .app-cta,.app-card:focus-visible .app-cta{
+    filter:brightness(1.08);
+    transform:translateX(3px);
+  }
+
   /* ============ Process (4 steps) ============ */
   #process{padding-top:36px;}
   .process-grid{
@@ -1362,6 +1523,8 @@
     .section-light{--fade:112px;}
     .section-dark{padding:80px 0;}
     .channel-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .apps-grid{grid-template-columns:minmax(0,1fr);gap:14px;}
+    .apps-section{padding-top:0;padding-bottom:72px;}
     .process-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
     #process{padding-top:28px;}
     #faq{padding-top:28px;}
@@ -1407,6 +1570,9 @@
     .biz-card h3{font-size:21px;}
     .channel-grid{grid-template-columns:minmax(0,1fr);gap:14px;}
     .channel-card{padding:22px 20px;}
+    .apps-head{margin-bottom:26px;}
+    .app-card{padding:22px 20px;border-radius:20px;}
+    .app-card h3{font-size:21px;}
     .cta-row{flex-direction:column;}
     .cta-row .btn{width:100%;}
     .contact-card{padding:30px 20px;border-radius:22px;}
@@ -1424,6 +1590,8 @@
     .about-card{padding:16px 12px;}
     .about-item{padding:14px 14px;}
     .channel-card{padding:20px 16px;}
+    .app-card{padding:20px 16px;}
+    .app-icon{width:52px;height:52px;flex-basis:52px;border-radius:15px;font-size:26px;}
     .process-card{padding:24px 18px 20px;}
     .faq-item summary{padding:16px 14px;}
     .faq-a{padding:0 14px 16px 14px;}
@@ -1455,7 +1623,9 @@
     .about-item dt,.about-item dd,.about-item dd strong,.about-item dd .about-sub,.about-item dd a{color:#0f172a !important;}
     .section-light{background:#fff !important;padding:40px 0 !important;}
     .section-dark{background:#0f172a !important;}
-    .channel-card,.process-card,.faq-item,.faq-assure{background:#f8fafc !important;color:#0f172a !important;border-color:#cbd5e1 !important;box-shadow:none !important;}
+    .channel-card,.process-card,.faq-item,.faq-assure,.app-card{background:#f8fafc !important;color:#0f172a !important;border-color:#cbd5e1 !important;box-shadow:none !important;}
+    .app-card h3,.app-card p,.app-kicker,.app-tag{color:#0f172a !important;}
+    .app-cta{background:#e2e8f0 !important;color:#0f172a !important;box-shadow:none !important;}
     .channel-card h3,.channel-url,.channel-card p,.channel-kicker,
     .process-card h3,.process-card p,.process-step,
     .faq-item summary,.faq-a p,.faq-assure p,
@@ -1479,6 +1649,7 @@
       <span class="brand-text">AI 비즈니스랩<small>AI BUSINESS LAB</small></span>
     </a>
     <nav class="nav" aria-label="주요 섹션">
+      <a href="#apps">무료 웹앱</a>
       <a href="#about">회사 소개</a>
       <a href="#business">5대 사업부</a>
       <a href="#channels">운영 채널</a>
@@ -1600,6 +1771,54 @@
           <circle cx="52" cy="318" r="5" fill="#34d399" fill-opacity="0.8"/>
           <circle cx="426" cy="220" r="4" fill="#34d399" fill-opacity="0.6"/>
         </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FREE WEB APPS (QUICK LAUNCH) ============ -->
+  <section class="section section-dark apps-section" id="apps" aria-labelledby="apps-title">
+    <div class="container">
+      <div class="section-head apps-head">
+        <span class="mono-label">[ FREE WEB APPS ]</span>
+        <h2 id="apps-title">바로 쓰는 무료 웹앱 3종</h2>
+        <p>설치 없이 휴대폰·PC 브라우저에서 바로 여는 AI 비즈니스랩의 무료 웹앱입니다. 카드를 누르면 새 창에서 바로 실행됩니다. 그 밖의 무료 서비스는 아래 <a href="#services">무료 서비스</a> 섹션에서 볼 수 있습니다.</p>
+      </div>
+
+      <div class="apps-grid">
+
+        <a class="app-card" href="https://gilratan.github.io/travellab/" target="_blank" rel="noopener noreferrer" aria-label="TravelLab 여행 플래너 새 창으로 바로 열기">
+          <span class="app-top">
+            <span class="app-icon" aria-hidden="true">✈️</span>
+            <span class="app-tag">무료</span>
+          </span>
+          <span class="app-kicker">[ TRAVEL PLANNER ]</span>
+          <h3>TravelLab</h3>
+          <p>전 세계 여행 일정·항공 시간표·1인당 경비·골프여행 플래너</p>
+          <span class="app-cta">바로 열기 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="app-card" href="https://gilratan.github.io/health50/" target="_blank" rel="noopener noreferrer" aria-label="50 건강코치 식단·건강 관리 앱 새 창으로 바로 열기">
+          <span class="app-top">
+            <span class="app-icon green" aria-hidden="true">🥗</span>
+            <span class="app-tag">무료</span>
+          </span>
+          <span class="app-kicker">[ HEALTH COACH ]</span>
+          <h3>50 건강코치</h3>
+          <p>사진 한 장으로 식단·당분·칼로리 기록 및 건강 관리</p>
+          <span class="app-cta">바로 열기 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="app-card" href="https://gilratan.github.io/living50/" target="_blank" rel="noopener noreferrer" aria-label="50 생활비 절약 고정비 진단 앱 새 창으로 바로 열기">
+          <span class="app-top">
+            <span class="app-icon violet" aria-hidden="true">💰</span>
+            <span class="app-tag">무료</span>
+          </span>
+          <span class="app-kicker">[ BUDGET SAVER ]</span>
+          <h3>50 생활비 절약</h3>
+          <p>통신비·보험·구독료·지원금, 우리 집 새는 고정비 진단</p>
+          <span class="app-cta">바로 열기 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+
       </div>
     </div>
   </section>
@@ -1975,7 +2194,7 @@
       <div class="section-head">
         <span class="mono-label">[ 03 · OUR SERVICES ]</span>
         <h2 id="services-title">직접 운영하는 무료 웹 서비스</h2>
-        <p>AI 비즈니스랩이 기획·제작해 지금도 운영 중인 앱과 공개 자료입니다. 카드를 누르면 바로 열립니다. 설치 없이 휴대폰 브라우저에서 쓸 수 있습니다.</p>
+        <p>AI 비즈니스랩이 기획·제작해 지금도 운영 중인 앱과 공개 자료입니다. 카드를 누르면 바로 열립니다. 설치 없이 휴대폰 브라우저에서 쓸 수 있습니다. 대표 앱 3종은 맨 위 <a href="#apps">바로 쓰는 무료 웹앱 3종</a>에서도 바로 열 수 있습니다.</p>
         <ul class="trust-chips" aria-label="서비스 특징">
           <li>설치 없이 바로 사용</li>
           <li>무료 공개</li>

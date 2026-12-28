@@ -75,6 +75,7 @@ let mealDraft={
   recognizeStatus:'',walkMin:null
 };
 let apiBannerOpen=false;      // API 키 미등록 배너 펼침 상태
+let shopOpen=false;           // 50대 맞춤 추천 건강템 접이식 열림 상태(기본 접힘)
 let comboOutsideCloseBound=false; // 문서 클릭 닫기 리스너는 1번만 등록
 let comboWrapRef=null;        // 현재 렌더의 음식 선택 영역
 
@@ -380,8 +381,8 @@ const SHOP_ITEMS=[
   {partner:'coupang',name:'블루보넷 칼슘 시트레이트 + 비타민D3',use:'뼈·기초 활력',url:'https://link.coupang.com/a/jO9HURSBUG'},
   {partner:'coupang',name:'오므론 카라다스캔 체중·체성분계 KRD-203-W',use:'체중·체지방 기록',url:'https://link.coupang.com/a/jO9HUWUeAv'}
 ];
-function shopHtml(){
-  const items=SHOP_ITEMS.map(it=>{
+function shopItemsHtml(){
+  return SHOP_ITEMS.map(it=>{
     const naver=it.partner==='naver';
     return `<a class="shop-item" href="${it.url}" target="_blank" rel="noopener">
       <span class="shop-top"><span class="shop-tag ${naver?'shop-tag-naver':'shop-tag-coupang'}">${naver?'네이버 쇼핑 커넥트':'쿠팡파트너스'}</span><span class="shop-go" aria-hidden="true">›</span></span>
@@ -389,13 +390,18 @@ function shopHtml(){
       <span class="shop-use">${it.use}</span>
     </a>`;
   }).join('');
-  return `<section class="card${openSections.has('shopSection')?'':' section-hidden'}" id="shopSection">
-    <h2>💊 건강 챙기기</h2>
-    <p class="muted">건강 필수템을 모아 두었어요. 카드를 누르면 구매 페이지로 이동합니다.</p>
-    <div class="shop-list">${items}</div>
-    <p class="shop-disclosure small muted">일부 링크를 통해 구매하시면 일정액의 수수료를 제공받습니다.</p>
-    <button class="secondary big-btn close-section" data-close-section="shopSection">닫기</button>
-  </section>`;
+}
+/* 상품 카드와 공정위 문구는 사용자가 접이식 버튼을 펼쳤을 때만 페이지에 그린다 */
+function shopInnerHtml(){
+  return `<p class="muted">50대 건강 관리에 자주 쓰는 제품을 모아 두었어요. 카드를 누르면 구매 페이지로 이동합니다.</p>
+    <div class="shop-list">${shopItemsHtml()}</div>
+    <p class="shop-disclosure small muted">일부 링크를 통해 구매하시면 일정액의 수수료를 제공받습니다.</p>`;
+}
+function shopHtml(){
+  return `<details class="card shop-fold" id="shopSection"${shopOpen?' open':''}>
+    <summary class="shop-summary">🛒 50대 맞춤 추천 건강템 보기 (${SHOP_ITEMS.length}종) <span class="shop-caret" aria-hidden="true">▾</span></summary>
+    <div class="shop-body">${shopOpen?shopInnerHtml():''}</div>
+  </details>`;
 }
 
 /* 홈 화면에 추가(앱처럼 쓰기) 안내 */
@@ -770,7 +776,6 @@ function render(opts){
       ${menuBtn('glucoseSection','🩸 혈당 체크하기')}
       ${menuBtn('bpSection','❤️ 혈압 체크하기')}
       ${menuBtn('visitsSection','🏥 병원 일정 확인하기')}
-      ${menuBtn('shopSection','💊 건강 챙기기')}
       ${menuBtn('installSection','📱 홈 화면에 추가하기 (앱처럼 쓰기)')}
       ${menuBtn('backupSection','💾 기록 저장·불러오기')}
     </div>
@@ -784,8 +789,6 @@ function render(opts){
 
   ${visitsHtml()}
 
-  ${shopHtml()}
-
   ${installHtml()}
 
   ${backupHtml()}
@@ -798,12 +801,21 @@ function render(opts){
     </div>
   </section>
 
-  ${aiSettingsHtml()}`:''}`;
+  ${aiSettingsHtml()}`:''}
+
+  ${shopHtml()}`;
   bind();
   estimate();
   const wEl=$('#walkMin');if(wEl&&mealDraft.walkMin!==null)wEl.value=mealDraft.walkMin;
   const banner=$('#aiSettings');
   if(banner&&banner.tagName==='DETAILS')banner.addEventListener('toggle',()=>{apiBannerOpen=banner.open});
+  const shopEl=$('#shopSection');
+  if(shopEl)shopEl.addEventListener('toggle',()=>{
+    shopOpen=shopEl.open;
+    const body=shopEl.querySelector('.shop-body');if(!body)return;
+    if(shopOpen&&!body.innerHTML.trim())body.innerHTML=shopInnerHtml();
+    if(!shopOpen)body.innerHTML='';
+  });
 }
 
 function customNutrition(){

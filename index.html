@@ -1169,6 +1169,142 @@
     transform:translateX(3px);
   }
 
+  /* ============ Upcoming / expansion areas ============ */
+  #upcoming{padding-top:24px;}
+  .upcoming-grid{
+    display:grid;
+    grid-template-columns:repeat(6,minmax(0,1fr));
+    gap:20px;
+  }
+  .upcoming-card{
+    grid-column:span 2;
+    position:relative;
+    isolation:isolate;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    min-height:100%;
+    padding:28px 26px 24px;
+    border-radius:20px;
+    overflow:hidden;
+    color:#fff;
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(56,189,248,.14), transparent 58%),
+      linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.022));
+    border:1px solid var(--glass-line);
+    box-shadow:0 22px 50px -26px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.12);
+    -webkit-backdrop-filter:blur(16px) saturate(140%);
+    backdrop-filter:blur(16px) saturate(140%);
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .upcoming-card:nth-child(4),.upcoming-card:nth-child(5){grid-column:span 3;}
+  .upcoming-card::before{
+    content:"";
+    position:absolute;
+    left:0;right:0;top:0;
+    height:3px;
+    background:linear-gradient(90deg,var(--sky),var(--cyan) 45%,var(--emerald-soft));
+    opacity:.88;
+  }
+  .upcoming-card::after{
+    content:"";
+    position:absolute;
+    right:-60px;bottom:-70px;
+    width:200px;height:200px;
+    border-radius:50%;
+    z-index:-1;
+    background:radial-gradient(circle, rgba(16,185,129,.2), transparent 68%);
+    pointer-events:none;
+  }
+  .upcoming-card:hover{
+    transform:translateY(-4px);
+    border-color:rgba(56,189,248,.5);
+    box-shadow:0 28px 60px -24px rgba(14,165,233,.35), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .upcoming-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:2px;
+  }
+  .upcoming-icon{
+    width:46px;height:46px;
+    flex:0 0 46px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:rgba(56,189,248,.16);
+    color:#7dd3fc;
+    border:1px solid rgba(56,189,248,.3);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .upcoming-icon svg{width:23px;height:23px;}
+  .upcoming-icon.green{background:rgba(52,211,153,.14);color:#6ee7b7;border-color:rgba(52,211,153,.3);}
+  .upcoming-icon.violet{background:rgba(129,140,248,.16);color:#c7d2fe;border-color:rgba(129,140,248,.34);}
+  .upcoming-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:5px 12px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:800;
+    line-height:1.4;
+    white-space:nowrap;
+  }
+  .upcoming-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;}
+  .upcoming-badge.open{color:#6ee7b7;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.34);}
+  .upcoming-badge.soon{color:#fde68a;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.34);}
+  .upcoming-badge.expand{color:#bae6fd;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.34);}
+  .upcoming-kicker{
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.1em;
+    color:#7dd3fc;
+    text-transform:uppercase;
+  }
+  .upcoming-card h3{
+    font-size:20.5px;
+    line-height:1.4;
+    font-weight:900;
+    color:#fff;
+    letter-spacing:-0.02em;
+    word-break:keep-all;
+  }
+  .upcoming-card p{
+    font-size:15.5px;
+    line-height:1.7;
+    color:#b6c4d9;
+    word-break:keep-all;
+  }
+  .upcoming-meta{
+    margin-top:auto;
+    padding-top:14px;
+    border-top:1px dashed rgba(148,163,184,.28);
+    font-size:13.5px;
+    line-height:1.65;
+    color:#93c5fd;
+    word-break:keep-all;
+  }
+  .upcoming-meta strong{color:#dbeafe;font-weight:800;margin-right:4px;}
+  .upcoming-note{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px 24px;
+    margin-top:26px;
+    padding:20px 24px;
+    border-radius:18px;
+    background:rgba(56,189,248,.07);
+    border:1px solid rgba(56,189,248,.22);
+  }
+  .upcoming-note p{flex:1 1 420px;font-size:15.5px;line-height:1.65;color:#cbd5e1;word-break:keep-all;}
+  .upcoming-note p strong{color:#fff;}
+  .upcoming-note .btn{min-height:48px;padding:10px 22px;font-size:15.5px;}
+
   /* ============ Process (4 steps) ============ */
   #process{padding-top:36px;}
   .process-grid{
@@ -2031,6 +2167,8 @@
     .section-light{--fade:112px;}
     .section-dark{padding:80px 0;}
     .channel-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .upcoming-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .upcoming-card,.upcoming-card:nth-child(4),.upcoming-card:nth-child(5){grid-column:auto;}
     .apps-grid{grid-template-columns:minmax(0,1fr);gap:14px;}
     .apps-section{padding-top:0;padding-bottom:72px;}
     .process-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -2078,6 +2216,10 @@
     .biz-card h3{font-size:21px;}
     .channel-grid{grid-template-columns:minmax(0,1fr);gap:14px;}
     .channel-card{padding:22px 20px;}
+    .upcoming-grid{grid-template-columns:minmax(0,1fr);gap:14px;}
+    .upcoming-card{padding:22px 20px;}
+    .upcoming-note{padding:18px 18px;}
+    .upcoming-note .btn{width:100%;}
     .apps-head{margin-bottom:26px;}
     .app-card{padding:22px 20px;border-radius:20px;}
     .app-card h3{font-size:21px;}
@@ -2131,7 +2273,8 @@
     .about-item dt,.about-item dd,.about-item dd strong,.about-item dd .about-sub,.about-item dd a{color:#0f172a !important;}
     .section-light{background:#fff !important;padding:40px 0 !important;}
     .section-dark{background:#0f172a !important;}
-    .channel-card,.process-card,.faq-item,.faq-assure,.app-card{background:#f8fafc !important;color:#0f172a !important;border-color:#cbd5e1 !important;box-shadow:none !important;}
+    .channel-card,.process-card,.faq-item,.faq-assure,.app-card,.upcoming-card{background:#f8fafc !important;color:#0f172a !important;border-color:#cbd5e1 !important;box-shadow:none !important;}
+    .upcoming-card h3,.upcoming-card p,.upcoming-kicker,.upcoming-meta,.upcoming-note p{color:#0f172a !important;}
     .app-card h3,.app-card p,.app-kicker,.app-tag{color:#0f172a !important;}
     .app-cta{background:#e2e8f0 !important;color:#0f172a !important;box-shadow:none !important;}
     .channel-card h3,.channel-url,.channel-card p,.channel-kicker,
@@ -2159,6 +2302,7 @@
     <nav class="nav" aria-label="주요 섹션">
       <a href="#apps">무료 웹앱</a>
       <a href="#services">서비스·포트폴리오</a>
+      <a href="#upcoming">확장 사업</a>
       <a href="#channels">운영 채널</a>
       <a href="#about">회사 소개</a>
       <a href="#process">진행 절차</a>
@@ -2649,11 +2793,104 @@
     </div>
   </section>
 
+  <!-- ============ UPCOMING / EXPANSION ============ -->
+  <section class="section section-dark" id="upcoming" aria-labelledby="upcoming-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono-label">[ 03 · UPCOMING · 확장 사업 ]</span>
+        <h2 id="upcoming-title">앞으로 확장하는 사업 영역</h2>
+        <p>지금 운영 중인 무료 웹앱 3종과 소상공인 홈페이지 제작을 바탕으로 다음 단계에서 넓혀 가는 사업 분야입니다. <strong>협업 가능</strong> 표시가 붙은 분야는 사전 상담·문의를 이메일로 먼저 받고 있으며, <strong>준비 중</strong>인 분야는 순차적으로 공개합니다.</p>
+        <ul class="trust-chips" aria-label="확장 사업 특징">
+          <li>협업 가능 분야 사전 상담 접수</li>
+          <li>순천·광양·여수 대면 · 전국 온라인 협업</li>
+          <li>준비 중 분야 순차 공개</li>
+        </ul>
+      </div>
+
+      <div class="upcoming-grid">
+
+        <article class="upcoming-card">
+          <div class="upcoming-top">
+            <span class="upcoming-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+            </span>
+            <span class="upcoming-badge open">협업 가능</span>
+          </div>
+          <span class="upcoming-kicker">[ AI EDUCATION &amp; CONSULTING ]</span>
+          <h3>AI 실전 교육 · 1:1 컨설팅</h3>
+          <p>중장년(5060)과 소상공인 눈높이에 맞춘 실무 AI 활용 교육입니다. 생성형 AI로 블로그·SNS 콘텐츠 만들기, 콘텐츠 자동화 입문, 우리 업무에 맞춘 1:1 컨설팅과 맞춤형 워크숍을 진행합니다.</p>
+          <div class="upcoming-meta"><strong>대상</strong>50~60대 · 소상공인<br><strong>방식</strong>순천·광양·여수 대면, 전국 원격</div>
+        </article>
+
+        <article class="upcoming-card">
+          <div class="upcoming-top">
+            <span class="upcoming-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+            </span>
+            <span class="upcoming-badge open">협업 가능</span>
+          </div>
+          <span class="upcoming-kicker">[ DIGITAL MARKETING ]</span>
+          <h3>디지털 마케팅 · 콘텐츠 대행</h3>
+          <p>소상공인과 브랜드를 위한 콘텐츠 홍보 대행입니다. 네이버 블로그·티스토리·인스타그램·스레드·유튜브 숏폼을 연계해 매장과 상품 소식을 꾸준히 알리는 흐름을 함께 만듭니다.</p>
+          <div class="upcoming-meta"><strong>대상</strong>지역 소상공인 · 소규모 브랜드<br><strong>채널</strong>네이버·티스토리·인스타·스레드·숏폼</div>
+        </article>
+
+        <article class="upcoming-card">
+          <div class="upcoming-top">
+            <span class="upcoming-icon violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2l-2 5v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7l-2-5z"/><path d="M4 7h16"/><path d="M16 11a4 4 0 0 1-8 0"/></svg>
+            </span>
+            <span class="upcoming-badge soon">준비 중</span>
+          </div>
+          <span class="upcoming-kicker">[ LIFE CURATION COMMERCE ]</span>
+          <h3>라이프 큐레이션 커머스</h3>
+          <p>50대 이후의 건강과 생활비에 맞는 실속 아이템을 비교·검증해 골라 소개하는 라이프 큐레이션 커머스입니다. 생활 꿀템 모음과 제휴 커머스를 한곳에서 이어 갑니다.</p>
+          <div class="upcoming-meta"><strong>주제</strong>50대 이후 건강·생활비 실속템<br><strong>형태</strong>큐레이션 콘텐츠 · 제휴 커머스</div>
+        </article>
+
+        <article class="upcoming-card">
+          <div class="upcoming-top">
+            <span class="upcoming-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+            </span>
+            <span class="upcoming-badge expand">확장 중</span>
+          </div>
+          <span class="upcoming-kicker">[ GLOBAL &amp; MULTILINGUAL ]</span>
+          <h3>글로벌 · 다국어 웹 서비스</h3>
+          <p>20개국어를 지원하는 TravelLab을 바탕으로 해외 여행자를 위한 다국어 여행 서비스와 콘텐츠를 넓혀 갑니다. 영어·일본어·중국어 등 언어권별 여행 정보와 일정 서비스를 확장합니다.</p>
+          <div class="upcoming-meta"><strong>서비스</strong>TravelLab 다국어 여행 플래너<br><strong>대상</strong>해외 여행자 · 글로벌 이용자</div>
+        </article>
+
+        <article class="upcoming-card">
+          <div class="upcoming-top">
+            <span class="upcoming-icon green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M9 21h6M12 18v3"/></svg>
+            </span>
+            <span class="upcoming-badge open">협업 가능</span>
+          </div>
+          <span class="upcoming-kicker">[ ONE-PAGE WEB &amp; SEARCH ]</span>
+          <h3>소상공인 원페이지 웹 · 검색 등록</h3>
+          <p>지역 사업자를 위한 빠른 원페이지 홈페이지 제작과 네이버·다음·구글 검색 노출 세팅입니다. 매장 소개·위치·연락처를 모바일 화면에 맞춰 한 장으로 정리하고 검색 등록까지 마무리합니다.</p>
+          <div class="upcoming-meta"><strong>사례</strong>(유) 광양 로지스 홈페이지<br><strong>범위</strong>원페이지 제작 · 검색 등록</div>
+        </article>
+
+      </div>
+
+      <div class="upcoming-note">
+        <p><strong>확장 사업 제안·협업 문의</strong> — 관심 있는 분야와 일정, 필요한 도움을 이메일로 보내 주시면 1차 정리 후 대표가 검토해 회신드립니다.</p>
+        <a class="btn btn-ghost" href="mailto:jongill2182@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          확장 사업 문의하기
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ PROCESS ============ -->
   <section class="section section-dark" id="process" aria-labelledby="process-title">
     <div class="container">
       <div class="section-head">
-        <span class="mono-label">[ 03 · PROCESS ]</span>
+        <span class="mono-label">[ 04 · PROCESS ]</span>
         <h2 id="process-title">진행 4단계</h2>
         <p>복잡한 절차 없이, 첫 문의부터 전달·운영 안내까지 네 단계로 차분하게 진행합니다. 모든 문의는 이메일로 시작하고, 1차 정리·분석 후 대표가 검토합니다.</p>
       </div>
@@ -2691,7 +2928,7 @@
   <section class="section section-dark" id="faq" aria-labelledby="faq-title">
     <div class="container">
       <div class="section-head">
-        <span class="mono-label">[ 04 · FAQ ]</span>
+        <span class="mono-label">[ 05 · FAQ ]</span>
         <h2 id="faq-title">자주 묻는 질문</h2>
         <p>처음 문의하실 때 많이 궁금해하시는 네 가지를 모았습니다. 질문을 누르면 답을 펼쳐 볼 수 있습니다.</p>
       </div>
@@ -2766,7 +3003,7 @@
     <div class="container">
       <div class="contact-card">
         <div class="contact-copy">
-          <span class="mono-label">[ 05 · CONTACT ]</span>
+          <span class="mono-label">[ 06 · CONTACT ]</span>
           <h2 id="contact-title">협업 · 문의</h2>
           <p>소상공인 홈페이지 제작, 지역 홍보 패키지, 콘텐츠 제휴, 맞춤 여행 일정표 의뢰 등 필요한 내용을 이메일로 편하게 보내 주세요. 1차 정리·분석 후 대표 검토를 거쳐 순차적으로 회신드립니다.</p>
           <ul class="contact-facts">

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="AI 비즈니스랩(AI Business Lab) — 4060 실전 AI 콘텐츠 · 제휴 큐레이션 · 소상공인 맞춤 웹 솔루션. 대표 김종길.">
+<meta name="description" content="AI 비즈니스랩 · 50 LAB GROUP — 50대 이후 건강·생활비, 전 연령 여행(TravelLab), 무료 웹앱 3종, 소상공인 웹 솔루션. 대표 김종길, 총괄 비서 오이(피클)와 4대 AI 협업 부서가 운영하는 11개 사업부.">
 <meta name="theme-color" content="#070b14">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
 <meta name="naver-site-verification" content="336d254c444585acbc94e14013902be6e4e63a09" />
 <meta name="color-scheme" content="dark">
-<title>AI 비즈니스랩 (AI Business Lab) | 4060 실전 AI 콘텐츠 · 소상공인 웹 솔루션</title>
+<title>AI 비즈니스랩 · 50 LAB GROUP | 50대 건강·생활비 · 전 연령 여행 · 4대 AI 협업 11개 사업부</title>
 <style>
   :root{
     /* Deep midnight base */
@@ -1513,6 +1513,506 @@
   }
   .footer-top:hover{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.4);color:#fff;}
 
+  /* ============ V3.0 — Status board ============ */
+  .nav a.nav-status{
+    border-color:rgba(52,211,153,.34);
+    color:#a7f3d0;
+  }
+  .nav a.nav-status:hover,.nav a.nav-status:focus-visible{
+    background:rgba(16,185,129,.18);
+    border-color:rgba(52,211,153,.6);
+    color:#fff;
+  }
+
+  .status-section{padding-top:92px;}
+  .status-block{margin-top:46px;}
+  .status-block:first-of-type{margin-top:0;}
+  .status-block-head{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .status-index{
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.12em;
+    color:#7dd3fc;
+    padding:4px 10px;
+    border-radius:8px;
+    border:1px solid rgba(56,189,248,.32);
+    background:rgba(56,189,248,.10);
+  }
+  .status-block-head h3{
+    font-size:clamp(21px,2.4vw,25px);
+    line-height:1.35;
+    font-weight:900;
+    letter-spacing:-0.02em;
+    color:#fff;
+  }
+  .status-pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:5px 12px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:800;
+    line-height:1.4;
+    white-space:nowrap;
+  }
+  .status-pill.live{color:#6ee7b7;background:rgba(16,185,129,.14);border:1px solid rgba(52,211,153,.36);}
+  .status-pill.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px rgba(52,211,153,.9);}
+  .status-pill.ready{color:#bae6fd;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.34);}
+  .status-pill.wait{color:#fde68a;background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.34);}
+  .status-pill.goal{color:#c7d2fe;background:rgba(99,102,241,.16);border:1px solid rgba(129,140,248,.38);}
+
+  .live-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:14px;
+  }
+  .live-item{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:18px 20px;
+    border-radius:16px;
+    border:1px solid var(--glass-line);
+    background:linear-gradient(160deg, rgba(255,255,255,.07), rgba(255,255,255,.02));
+    box-shadow:0 18px 44px -28px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.09);
+    transition:border-color .25s ease,background .25s ease;
+  }
+  .live-item:hover{border-color:rgba(56,189,248,.42);background:linear-gradient(160deg, rgba(56,189,248,.10), rgba(255,255,255,.03));}
+  .live-icon{
+    flex:0 0 42px;
+    width:42px;height:42px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    font-size:20px;
+    line-height:1;
+    background:rgba(56,189,248,.14);
+    border:1px solid rgba(56,189,248,.28);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .live-body{min-width:0;flex:1 1 auto;}
+  .live-body h4{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    font-size:17px;
+    line-height:1.45;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:-0.01em;
+  }
+  .live-body p{
+    margin-top:6px;
+    font-size:15px;
+    line-height:1.65;
+    color:#b6c4d9;
+    overflow-wrap:anywhere;
+  }
+  .live-body p strong{color:#e2e8f0;font-weight:800;}
+  .live-tag{
+    display:inline-flex;
+    align-items:center;
+    padding:3px 9px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:800;
+    line-height:1.4;
+    white-space:nowrap;
+    color:#6ee7b7;
+    background:rgba(16,185,129,.14);
+    border:1px solid rgba(52,211,153,.32);
+  }
+  .live-tag.blue{color:#bae6fd;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.32);}
+  .live-tag.amber{color:#fde68a;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.3);}
+
+  .stage-board{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:16px;
+    align-items:stretch;
+  }
+  .stage-col{
+    display:flex;
+    flex-direction:column;
+    padding:22px 20px 20px;
+    border-radius:20px;
+    border:1px solid var(--glass-line);
+    background:linear-gradient(165deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
+    box-shadow:0 22px 50px -26px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .stage-col.s1{border-color:rgba(52,211,153,.36);}
+  .stage-col.s2{border-color:rgba(56,189,248,.34);}
+  .stage-col.s3{border-color:rgba(148,163,184,.28);}
+  .stage-col-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .stage-col h4{font-size:18px;line-height:1.4;font-weight:900;letter-spacing:-0.02em;color:#fff;}
+  .stage-tag{
+    display:inline-flex;
+    align-items:center;
+    padding:3px 10px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:800;
+    line-height:1.4;
+    white-space:nowrap;
+  }
+  .stage-tag.live{color:#6ee7b7;background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.36);}
+  .stage-tag.next{color:#bae6fd;background:rgba(56,189,248,.14);border:1px solid rgba(56,189,248,.36);}
+  .stage-tag.hold{color:#cbd5e1;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.32);}
+  .stage-period{
+    display:block;
+    margin-top:4px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    font-weight:700;
+    color:#93c5fd;
+    letter-spacing:.02em;
+  }
+  .stage-desc{
+    margin-top:4px;
+    font-size:14px;
+    line-height:1.6;
+    color:#b6c4d9;
+  }
+  .stage-units{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+  .stage-unit{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:10px 12px;
+    border-radius:12px;
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.09);
+    font-size:15px;
+    line-height:1.5;
+    font-weight:700;
+    color:#e6eef9;
+  }
+  .stage-unit .u-num{
+    flex:0 0 auto;
+    margin-top:2px;
+    font-family:var(--mono);
+    font-size:12.5px;
+    font-weight:800;
+    color:#7dd3fc;
+  }
+  .stage-unit small{
+    display:block;
+    margin-top:2px;
+    font-size:13px;
+    font-weight:500;
+    color:#9fb0c7;
+    line-height:1.55;
+  }
+  .stage-unit.addon{
+    border-style:dashed;
+    background:rgba(56,189,248,.06);
+    color:#93c5fd;
+    font-size:13.5px;
+    justify-content:center;
+  }
+
+  .todo-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    gap:16px;
+    align-items:start;
+  }
+  .todo-list{display:flex;flex-direction:column;gap:12px;}
+  .todo-item{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    padding:18px 20px;
+    border-radius:18px;
+    border:1px solid rgba(251,191,36,.28);
+    background:linear-gradient(160deg, rgba(251,191,36,.09), rgba(255,255,255,.02));
+    box-shadow:0 18px 44px -28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .todo-num{
+    flex:0 0 34px;
+    width:34px;height:34px;
+    border-radius:10px;
+    display:grid;
+    place-items:center;
+    font-family:var(--mono);
+    font-size:13.5px;
+    font-weight:800;
+    color:#04121f;
+    background:linear-gradient(135deg,#fde68a,#fbbf24);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px -8px rgba(251,191,36,.6);
+  }
+  .todo-body{min-width:0;}
+  .todo-body h4{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:8px;
+    font-size:17px;
+    line-height:1.45;
+    font-weight:800;
+    color:#fff;
+    letter-spacing:-0.01em;
+  }
+  .todo-body p{margin-top:6px;font-size:15px;line-height:1.65;color:#b6c4d9;}
+
+  .week-card{
+    padding:20px 22px;
+    border-radius:18px;
+    border:1px solid var(--glass-line);
+    background:linear-gradient(165deg, rgba(255,255,255,.065), rgba(255,255,255,.02));
+    box-shadow:0 18px 44px -28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.09);
+  }
+  .week-card h4{font-size:17px;font-weight:900;color:#fff;letter-spacing:-0.01em;}
+  .week-list{display:flex;flex-direction:column;gap:9px;margin-top:12px;}
+  .week-list li{display:flex;gap:10px;font-size:14.5px;line-height:1.6;color:#d5e0ee;}
+  .week-list .w-date{flex:0 0 68px;font-family:var(--mono);font-size:12.5px;font-weight:800;color:#7dd3fc;padding-top:2px;}
+
+  .goal-strip{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    gap:10px;
+    margin-top:16px;
+    padding:14px 18px;
+    border-radius:16px;
+    border:1px dashed rgba(129,140,248,.42);
+    background:rgba(99,102,241,.10);
+    font-size:14.5px;
+    line-height:1.65;
+    color:#c7d2fe;
+  }
+  .goal-strip strong{color:#fff;}
+
+  /* ============ V3.0 — Organization (about) ============ */
+  .org-head{margin-top:44px;margin-bottom:18px;}
+  .org-head h3{font-size:clamp(22px,2.6vw,27px);font-weight:900;letter-spacing:-0.02em;color:#fff;line-height:1.35;}
+  .org-head p{margin-top:8px;font-size:16px;line-height:1.7;color:#b6c4d9;}
+  .org-flow{display:flex;flex-direction:column;}
+  .org-arrow{display:flex;justify-content:center;padding:7px 0;color:#7dd3fc;font-size:14px;line-height:1;}
+  .org-node{
+    padding:18px 22px;
+    border-radius:18px;
+    border:1px solid var(--glass-line);
+    background:linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.02));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.1);
+  }
+  .org-node.lead{border-color:rgba(52,211,153,.42);background:linear-gradient(160deg, rgba(16,185,129,.14), rgba(255,255,255,.02));}
+  .org-node.hub{border-color:rgba(56,189,248,.46);background:linear-gradient(160deg, rgba(56,189,248,.14), rgba(255,255,255,.02));}
+  .org-role{display:block;font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.1em;color:#7dd3fc;margin-bottom:5px;}
+  .org-node h4{font-size:19px;font-weight:900;color:#fff;letter-spacing:-0.01em;}
+  .org-node p{margin-top:4px;font-size:15px;line-height:1.65;color:#b6c4d9;}
+  .ai-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;}
+  .ai-card{
+    padding:18px 16px;
+    border-radius:16px;
+    border:1px solid var(--glass-line);
+    background:linear-gradient(160deg, rgba(56,189,248,.10), rgba(255,255,255,.02));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .ai-name{display:block;font-size:16px;font-weight:900;color:#fff;line-height:1.4;letter-spacing:-0.01em;}
+  .ai-dept{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#7dd3fc;line-height:1.45;}
+  .ai-card p{margin-top:8px;font-size:13.5px;line-height:1.6;color:#b6c4d9;}
+  .org-layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+  .org-layer{
+    padding:18px 18px;
+    border-radius:16px;
+    border:1px solid var(--glass-line);
+    background:linear-gradient(160deg, rgba(16,185,129,.08), rgba(255,255,255,.02));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .org-layer strong{display:block;font-size:16px;font-weight:900;color:#fff;letter-spacing:-0.01em;}
+  .org-layer span{display:block;margin-top:6px;font-size:13.5px;line-height:1.65;color:#b6c4d9;}
+
+  /* ============ V3.0 — 11 business units (light) ============ */
+  .section-light .trust-chips li{color:#075985;background:rgba(224,242,254,.8);border-color:rgba(14,165,233,.25);}
+  .stage-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px;}
+  .stage-tab{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    min-height:48px;
+    padding:10px 20px;
+    border-radius:999px;
+    border:1px solid rgba(15,23,42,.14);
+    background:rgba(255,255,255,.86);
+    color:#334155;
+    font-family:inherit;
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:-0.01em;
+    cursor:pointer;
+    transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
+  }
+  .stage-tab .t-num{font-family:var(--mono);font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#0369a1;}
+  .stage-tab .t-count{font-size:12.5px;font-weight:700;color:#64748b;}
+  .stage-tab:hover{border-color:rgba(14,165,233,.5);color:#0b1526;}
+  .stage-tab.is-active{
+    background:linear-gradient(135deg,#0b1528,#16305c);
+    color:#fff;
+    border-color:rgba(56,189,248,.6);
+    box-shadow:0 14px 30px -14px rgba(14,165,233,.55);
+  }
+  .stage-tab.is-active .t-num{color:#7dd3fc;}
+  .stage-tab.is-active .t-count{color:#bae6fd;}
+  .stage-panel[hidden]{display:none;}
+  .stage-panel-note{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+    font-size:15px;
+    line-height:1.6;
+    color:#475569;
+  }
+  .stage-panel-note strong{color:var(--ink);}
+  .stage-panel-note .stage-tag.live{color:#065f46;background:rgba(209,250,229,.9);border-color:rgba(5,150,105,.3);}
+  .stage-panel-note .stage-tag.next{color:#075985;background:rgba(224,242,254,.9);border-color:rgba(14,165,233,.3);}
+  .stage-panel-note .stage-tag.hold{color:#475569;background:rgba(241,245,249,.95);border-color:rgba(100,116,139,.3);}
+  .unit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+  .unit-card{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    padding:26px 24px 22px;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.92);
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(56,189,248,.10), transparent 56%),
+      linear-gradient(165deg, rgba(255,255,255,.94), rgba(255,255,255,.72));
+    box-shadow:0 20px 44px -26px rgba(15,23,42,.34), inset 0 1px 0 #fff;
+  }
+  .unit-card::before{
+    content:"";
+    position:absolute;
+    left:0;top:0;right:0;
+    height:3px;
+    background:linear-gradient(90deg,var(--sky),var(--cyan) 45%,var(--emerald-soft));
+    opacity:.9;
+  }
+  .unit-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;}
+  .unit-num{font-family:var(--mono);font-size:12px;font-weight:800;letter-spacing:.08em;color:#5b6b82;}
+  .unit-state{
+    display:inline-flex;
+    align-items:center;
+    padding:3px 10px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:800;
+    line-height:1.4;
+    white-space:nowrap;
+    color:#065f46;
+    background:rgba(209,250,229,.9);
+    border:1px solid rgba(5,150,105,.28);
+  }
+  .unit-state.blue{color:#075985;background:rgba(224,242,254,.9);border-color:rgba(14,165,233,.28);}
+  .unit-state.gray{color:#475569;background:rgba(241,245,249,.95);border-color:rgba(100,116,139,.28);}
+  .unit-card h3{font-size:19.5px;line-height:1.4;font-weight:900;color:var(--ink);letter-spacing:-0.02em;}
+  .unit-ai{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+  .unit-ai span{
+    display:inline-flex;
+    align-items:center;
+    padding:4px 10px;
+    border-radius:999px;
+    background:rgba(224,242,254,.85);
+    border:1px solid rgba(14,165,233,.22);
+    color:#075985;
+    font-size:12.5px;
+    font-weight:700;
+    line-height:1.4;
+  }
+  .unit-ai span.green{background:rgba(209,250,229,.8);border-color:rgba(5,150,105,.25);color:#065f46;}
+  .unit-card p{margin-top:12px;font-size:15px;line-height:1.7;color:var(--text);}
+  .unit-card p.unit-meta{
+    margin-top:14px;
+    padding-top:12px;
+    border-top:1px solid rgba(15,23,42,.08);
+    font-size:13.5px;
+    line-height:1.6;
+    color:var(--muted);
+  }
+  .unit-meta strong{color:var(--ink);font-weight:800;}
+
+  .team-accordion{display:flex;flex-direction:column;gap:12px;margin-top:24px;}
+  .team-item{
+    border-radius:18px;
+    overflow:hidden;
+    border:1px solid rgba(15,23,42,.10);
+    background:rgba(255,255,255,.84);
+    box-shadow:0 14px 34px -24px rgba(15,23,42,.3);
+  }
+  .team-item summary{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:18px 22px;
+    cursor:pointer;
+    list-style:none;
+    color:var(--ink);
+    font-size:17px;
+    font-weight:800;
+    line-height:1.5;
+    letter-spacing:-0.01em;
+  }
+  .team-item summary::-webkit-details-marker{display:none;}
+  .team-item summary::marker{content:"";}
+  .team-item .faq-q{color:#0369a1;border-color:rgba(14,165,233,.3);background:rgba(224,242,254,.85);}
+  .team-item .faq-icon{border-color:rgba(15,23,42,.14);background:rgba(15,23,42,.04);color:#0f172a;}
+  .team-item[open]{border-color:rgba(14,165,233,.4);}
+  .team-item[open] .faq-icon{transform:rotate(45deg);background:var(--sky);border-color:rgba(15,23,42,.12);color:#04121f;}
+  .team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 22px 22px;}
+  .team-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .team-cell{padding:14px 16px;border-radius:14px;background:rgba(241,245,249,.88);border:1px solid rgba(15,23,42,.08);}
+  .team-cell strong{display:block;font-size:15px;font-weight:800;color:var(--ink);}
+  .team-cell span{display:block;margin-top:4px;font-size:13.5px;line-height:1.6;color:var(--muted);}
+
+  @media (max-width:1100px){
+    .ai-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  @media (max-width:960px){
+    .live-grid{grid-template-columns:minmax(0,1fr);}
+    .stage-board{grid-template-columns:minmax(0,1fr);}
+    .todo-layout{grid-template-columns:minmax(0,1fr);}
+    .unit-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .org-layers{grid-template-columns:minmax(0,1fr);}
+    .team-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (max-width:720px){
+    .ai-grid{grid-template-columns:minmax(0,1fr);}
+    .unit-grid{grid-template-columns:minmax(0,1fr);gap:14px;}
+    .team-grid,.team-grid.cols-2{grid-template-columns:minmax(0,1fr);}
+    .team-item summary{padding:16px 16px;font-size:16px;}
+    .team-grid{padding:0 16px 16px;}
+    .stage-tabs{gap:8px;}
+    .stage-tab{width:100%;justify-content:flex-start;font-size:15.5px;padding:10px 16px;}
+    .live-item{padding:16px 16px;}
+    .todo-item{padding:16px 16px;}
+    .week-card{padding:18px 16px;}
+    .status-block{margin-top:36px;}
+  }
+  @media (max-width:400px){
+    .org-node{padding:16px 16px;}
+    .stage-col{padding:18px 16px;}
+    .ai-card{padding:16px 14px;}
+    .week-list li{font-size:14px;}
+  }
+  @media print{
+    .stage-panel[hidden]{display:block !important;}
+    .stage-tabs{display:none !important;}
+    .unit-card,.team-item,.live-item,.stage-col,.todo-item,.week-card,.org-node,.ai-card,.org-layer{background:#fff !important;color:#0f172a !important;border-color:#cbd5e1 !important;box-shadow:none !important;}
+    .unit-card h3,.unit-card p,.unit-meta,.unit-num,.live-body h4,.live-body p,.stage-col h4,.stage-desc,.stage-unit,.todo-body h4,.todo-body p,.week-card h4,.week-list li,.org-node h4,.org-node p,.ai-name,.ai-card p,.org-layer strong,.org-layer span,.team-item summary,.team-cell strong,.team-cell span{color:#0f172a !important;}
+  }
+
   /* ============ Responsive ============ */
   @media (max-width:960px){
     .hero{padding:56px 0 84px;}
@@ -1640,18 +2140,19 @@
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="#top" aria-label="AI 비즈니스랩 맨 위로">
+    <a class="brand" href="#top" aria-label="AI 비즈니스랩 · 50 LAB GROUP 맨 위로">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="#04121f" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 3l2.4 5.1L20 9.3l-4 3.9.9 5.6L12 16.2 7.1 18.8 8 13.2 4 9.3l5.6-1.2L12 3z"/>
         </svg>
       </span>
-      <span class="brand-text">AI 비즈니스랩<small>AI BUSINESS LAB</small></span>
+      <span class="brand-text">AI 비즈니스랩<small>50 LAB GROUP</small></span>
     </a>
     <nav class="nav" aria-label="주요 섹션">
       <a href="#apps">무료 웹앱</a>
+      <a class="nav-status" href="#status">진행현황판</a>
       <a href="#about">회사 소개</a>
-      <a href="#business">5대 사업부</a>
+      <a href="#business">11개 사업부</a>
       <a href="#channels">운영 채널</a>
       <a href="#services">무료 서비스</a>
       <a href="#process">진행 절차</a>
@@ -1667,20 +2168,26 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="mono-label hero-label">[ AI BUSINESS LAB ]</p>
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>4060 실전 AI 콘텐츠 랩</p>
+        <p class="mono-label hero-label">[ 50 LAB GROUP · AI BUSINESS LAB ]</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>50대 이후 건강·생활비 · 전 연령 여행 · 4대 AI 협업 랩</p>
         <h1 id="hero-title">
           AI 비즈니스랩
-          <span class="en">(AI Business Lab)</span>
+          <span class="en">· 50 LAB GROUP</span>
         </h1>
-        <p class="lead">4060 실전 AI 콘텐츠 · 제휴 큐레이션 · 소상공인 맞춤 웹 솔루션</p>
+        <p class="lead">총괄 비서 오이(피클)와 4대 AI 협업 부서가 운영하는 11개 사업부, AI 비즈니스 랩</p>
 
         <div class="hero-meta">
           <p class="meta-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
             </svg>
-            <span>대표 <strong>김종길</strong></span>
+            <span>대표 <strong>김종길</strong> · 총괄 비서 <strong>오이(피클)</strong></span>
+          </p>
+          <p class="meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <span>4대 AI 협업 부서 <strong>퍼플렉시티 · 피터 · 클로드 · 제미나이</strong> + 영상제작실 똘이</span>
           </p>
           <p class="meta-item">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1696,6 +2203,12 @@
               <rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>
             </svg>
             문의하기
+          </a>
+          <a class="btn btn-ghost" href="#status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 19V5M4 19h16M8 15l3-4 3 3 4-6"/>
+            </svg>
+            진행현황판 보기
           </a>
           <a class="btn btn-ghost" href="#channels">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1823,24 +2336,242 @@
     </div>
   </section>
 
+  <!-- ============ STATUS BOARD (V3.0) ============ -->
+  <section class="section section-dark status-section" id="status" aria-labelledby="status-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="mono-label">[ STATUS BOARD · 2026-12-29 ]</span>
+        <h2 id="status-title">진행현황판</h2>
+        <p>50 LAB GROUP V3.0이 실제로 가동 중인 것, 11개 사업부의 단계별 진행, 지금 해야 할 일과 대표님 결정을 기다리는 안건을 한 화면에 정리했습니다. 확인된 사실만 적으며, 목표 수치는 모두 <strong>'목표'</strong>로 구분합니다.</p>
+        <ul class="trust-chips" aria-label="현황판 기준">
+          <li>기준일 2026-12-29</li>
+          <li>확인된 사실만</li>
+          <li>목표는 '목표'로 표기</li>
+        </ul>
+      </div>
+
+      <!-- 1. 현재 가동 중 -->
+      <div class="status-block" aria-labelledby="status-live-title">
+        <div class="status-block-head">
+          <span class="status-index">01</span>
+          <h3 id="status-live-title">현재 가동 중</h3>
+          <span class="status-pill live">LIVE · 실제 사실만</span>
+        </div>
+        <div class="live-grid">
+
+          <article class="live-item">
+            <span class="live-icon" aria-hidden="true">🤖</span>
+            <div class="live-body">
+              <h4>4대 AI 일일 자동화 파이프라인 <span class="live-tag">가동 중</span></h4>
+              <p>매일 <strong>06:30</strong> 4개 부서 산출물 생성 → <strong>07:30</strong> 아침 배달 → <strong>15:00</strong> 오후 알림. 퍼플렉시티(시장·데이터조사) · 피터(경영기획·조직총괄) · 클로드(전략·수익·홍보) · 제미나이(콘텐츠·SNS·글로벌SEO).</p>
+            </div>
+          </article>
+
+          <article class="live-item">
+            <span class="live-icon" aria-hidden="true">📱</span>
+            <div class="live-body">
+              <h4>무료 웹앱 3종 라이브 <span class="live-tag">라이브</span></h4>
+              <p><strong>TravelLab</strong>(여행 일정 플래너) · <strong>50 건강코치</strong>(식단·건강 기록) · <strong>50 생활비 절약</strong>(고정비 진단). 설치 없이 브라우저에서 바로 씁니다. (gilratan.github.io)</p>
+            </div>
+          </article>
+
+          <article class="live-item">
+            <span class="live-icon" aria-hidden="true">✍️</span>
+            <div class="live-body">
+              <h4>블로그 4곳 · SNS · 쇼츠 운영 <span class="live-tag">운영 중</span></h4>
+              <p>네이버 블로그 2곳(jongill2182 여행 · whfrlf21 건강·생활) · 티스토리 2곳(gilratan · healing-mania) · 스레드 @jonggil2182 · 인스타 @50life.lab · 유튜브 @gilratan 쇼츠·릴스. Buffer 예약 발행 20:00(스레드) · 20:30(쇼츠·릴스).</p>
+            </div>
+          </article>
+
+          <article class="live-item">
+            <span class="live-icon" aria-hidden="true">✉️</span>
+            <div class="live-body">
+              <h4>뉴스레터 '50라이프 랩 레터' <span class="live-tag blue">1월 초 발송</span></h4>
+              <p>스티비 구독 페이지 열림 · 1호 임시저장과 테스트 발송 완료. 정식 발송은 1월 초입니다.</p>
+            </div>
+          </article>
+
+          <article class="live-item">
+            <span class="live-icon" aria-hidden="true">📚</span>
+            <div class="live-body">
+              <h4>크몽 전자책 1호 판매 중 · 2호 심사 중 <span class="live-tag">판매·심사</span></h4>
+              <p>1호 <strong>10,000원</strong> 판매 중(#977098) · 2호 <strong>25,000원</strong> 심사 중(#989327) · 3호 『월 0원 소상공인 홈페이지』 기획.</p>
+            </div>
+          </article>
+
+          <article class="live-item">
+            <span class="live-icon" aria-hidden="true">🔍</span>
+            <div class="live-body">
+              <h4>Daum 검색등록 4곳 승인 <span class="live-tag">4곳 승인</span></h4>
+              <p>AI 비즈니스랩 · TravelLab · 50 생활비 절약 · 광양 로지스 승인 완료. <strong>50 건강코치</strong>는 재심사 대기 중이고, 구글·다음 색인 상태도 확인 중입니다.</p>
+            </div>
+          </article>
+
+          <article class="live-item">
+            <span class="live-icon" aria-hidden="true">🏢</span>
+            <div class="live-body">
+              <h4>소상공인 홈페이지 '광양 로지스' <span class="live-tag">라이브</span></h4>
+              <p>(유) 광양 로지스 공식 홈페이지 운영 중 · 검색 노출 확인 진행. 소상공인 웹 제작 사례로 공개하고 있습니다.</p>
+            </div>
+          </article>
+
+          <article class="live-item">
+            <span class="live-icon" aria-hidden="true">🔗</span>
+            <div class="live-body">
+              <h4>제휴 링크 운영 <span class="live-tag">운영 중</span></h4>
+              <p>쿠팡파트너스(50 건강코치 12종 · 50 생활비 절약 4종) · 네이버 쇼핑커넥트 2종 · 여행 제휴(마이리얼트립 · 클룩 · 트립닷컴 · 트래블페이아웃츠 25개 브랜드 등). 대가성 문구를 함께 표시합니다.</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- 2. 11개 사업부 단계별 진행 보드 -->
+      <div class="status-block" aria-labelledby="status-board-title">
+        <div class="status-block-head">
+          <span class="status-index">02</span>
+          <h3 id="status-board-title">11개 사업부 단계별 진행 보드</h3>
+          <span class="status-pill ready">3단계 가동</span>
+        </div>
+        <div class="stage-board">
+
+          <article class="stage-col s1">
+            <div class="stage-col-head">
+              <h4>1단계 · 즉시 가동</h4>
+              <span class="stage-tag live">가동 중</span>
+            </div>
+            <span class="stage-period">2026-12-28 ~ 2027-01-31</span>
+            <p class="stage-desc">요양 중 무료 기반 다지기 · 유료 지출 없음(기존 ChatGPT Plus만)</p>
+            <ul class="stage-units">
+              <li class="stage-unit"><span class="u-num">01</span><span>디지털 콘텐츠 총괄<small>블로그 4곳 · 스레드 · 인스타 · 쇼츠 · 뉴스레터</small></span></li>
+              <li class="stage-unit"><span class="u-num">02</span><span>제휴마케팅 전략<small>쿠팡파트너스 · 쇼핑커넥트 · 여행 제휴 링크</small></span></li>
+              <li class="stage-unit"><span class="u-num">03</span><span>영상 개발<small>쇼츠 · 릴스 · 롱폼 대본과 예약 발행</small></span></li>
+              <li class="stage-unit"><span class="u-num">04</span><span>전자책 개발<small>크몽 1호 판매 중 · 2호 심사 중 · 3호 기획</small></span></li>
+              <li class="stage-unit"><span class="u-num">06</span><span>AI 앱 개발<small>무료 웹앱 3종 · 대표 홈페이지 · 검색 등록</small></span></li>
+              <li class="stage-unit"><span class="u-num">07</span><span>여행 서비스 개발<small>TravelLab · 2027 베트남 7인 여행 일정</small></span></li>
+              <li class="stage-unit addon">＋ 통합 홍보팀 6팀 가동</li>
+            </ul>
+          </article>
+
+          <article class="stage-col s2">
+            <div class="stage-col-head">
+              <h4>2단계 · 검증 후</h4>
+              <span class="stage-tag next">준비 중</span>
+            </div>
+            <span class="stage-period">2027-02-01 ~ 2027-02-22</span>
+            <p class="stage-desc">1단계 지표 확인 후 제안서·샘플 초안. 유료 계약·집행은 요양 종료 후 공단 확인 뒤.</p>
+            <ul class="stage-units">
+              <li class="stage-unit"><span class="u-num">09</span><span>AI 교육·컨설팅<small>40~60대 AI 활용 교육 · 자동화 컨설팅</small></span></li>
+              <li class="stage-unit"><span class="u-num">10</span><span>디지털 마케팅 대행<small>소상공인 SNS·블로그 운영 · 홈페이지 제작</small></span></li>
+            </ul>
+          </article>
+
+          <article class="stage-col s3">
+            <div class="stage-col-head">
+              <h4>3단계 · 요양 종료 후</h4>
+              <span class="stage-tag hold">검토 예정</span>
+            </div>
+            <span class="stage-period">2027-02-23 이후</span>
+            <p class="stage-desc">2027-02-22 산재 요양 종료 후 검토 · 유료 대행 수주, 전자상거래, 해외 유입 검증</p>
+            <ul class="stage-units">
+              <li class="stage-unit"><span class="u-num">05</span><span>전자상거래 추진<small>소싱 · 상세페이지 · 위탁판매 검토</small></span></li>
+              <li class="stage-unit"><span class="u-num">08</span><span>신사업 전략 개발<small>시장조사 → 대표에게 추진 여부 문의</small></span></li>
+              <li class="stage-unit"><span class="u-num">11</span><span>해외시장 진출<small>다국어 현지화(en·ja·zh·zh-tw) · 해외 SEO</small></span></li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- 3. 지금 해야 할 일 / 대표 결정 대기 -->
+      <div class="status-block" aria-labelledby="status-todo-title">
+        <div class="status-block-head">
+          <span class="status-index">03</span>
+          <h3 id="status-todo-title">지금 해야 할 일 · 대표 결정 대기</h3>
+          <span class="status-pill wait">대표님 확인 필요</span>
+        </div>
+        <div class="todo-layout">
+
+          <ol class="todo-list">
+            <li class="todo-item">
+              <span class="todo-num" aria-hidden="true">01</span>
+              <div class="todo-body">
+                <h4>12부작 첫 시즌 주제 선택 &amp; 0원 1화 시범 제작 <span class="live-tag amber">대표 결정 대기</span></h4>
+                <p>시즌 1 주제만 골라 주시면 무료 도구만으로 1화 시범작부터 바로 착수합니다. 3화 파일럿 후 계속 여부를 판정합니다.</p>
+              </div>
+            </li>
+            <li class="todo-item">
+              <span class="todo-num" aria-hidden="true">02</span>
+              <div class="todo-body">
+                <h4>스티비 1호 뉴스레터 1월 초 발송 <span class="live-tag blue">일정 확정</span></h4>
+                <p>구독 페이지와 1호 임시저장은 끝났습니다. 정식 발송일을 정하고 1호 내용을 최종 검수합니다.</p>
+              </div>
+            </li>
+            <li class="todo-item">
+              <span class="todo-num" aria-hidden="true">03</span>
+              <div class="todo-body">
+                <h4>'50 건강코치' OpenAI API 키 점검 <span class="live-tag amber">대표 확인</span></h4>
+                <p>사진 음식 인식용 OpenAI API 키를 새 키로 다시 등록하고, 사진을 넣었을 때 인식이 되는지 확인합니다.</p>
+              </div>
+            </li>
+            <li class="todo-item">
+              <span class="todo-num" aria-hidden="true">04</span>
+              <div class="todo-body">
+                <h4>2027-01-04 베트남 7인 항공·숙소 예약 점검 <span class="live-tag blue">1/4 점검</span></h4>
+                <p>2027-03-08 출발 하노이·하롱베이·닌빈 5박 6일 — 항공권과 숙소 예약 상태를 첫 월요일 회의에서 확인합니다.</p>
+              </div>
+            </li>
+          </ol>
+
+          <aside class="week-card" aria-labelledby="week-title">
+            <h4 id="week-title">이번 주 실행 순서</h4>
+            <ul class="week-list">
+              <li><span class="w-date">12/29</span><span>검색 색인(09:40) · 광양 로지스 노출(09:30) 확인 — 오이</span></li>
+              <li><span class="w-date">12/29~</span><span>근로복지공단에 수익 활동 영향 문의 — 대표</span></li>
+              <li><span class="w-date">12/31</span><span>인포크링크 14개 링크 · 대가성 문구 점검 — 오이</span></li>
+              <li><span class="w-date">1/1~1/3</span><span>whfrlf21 순수 정보 글 3편 발행 → 애드포스트 신청 검토</span></li>
+              <li><span class="w-date">1/4</span><span>첫 월요일 성과표 · 지표 기준선 확보</span></li>
+              <li><span class="w-date">1/5~1/6</span><span>앱 소개 글 3편 · 정적 FAQ · JSON-LD</span></li>
+              <li><span class="w-date">1/7</span><span>뉴스레터 1호 발송 · 아고다 온보딩</span></li>
+            </ul>
+          </aside>
+
+        </div>
+        <div class="goal-strip">
+          <span class="status-pill goal">목표</span>
+          <span><strong>1단계 목표(2026-12-28 ~ 2027-01-31):</strong> 월 54건 발행 · 월 운영비 30,000원 손익분기 · 대표 검수 하루 1~1.5시간 이내. 확장 목표(월 114건 이상, 선택 유료 월 120,000원 상한)는 1단계 성과를 확인한 뒤 대표 승인으로 엽니다.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- ============ ABOUT / COMPANY OVERVIEW ============ -->
   <section class="section section-dark" id="about" aria-labelledby="about-title">
     <div class="container">
       <div class="section-head">
         <span class="mono-label">[ 00 · COMPANY OVERVIEW ]</span>
         <h2 id="about-title">AI와 사람이 함께 움직이는 1인 비즈니스 랩</h2>
-        <p>복잡한 조사와 반복 작업은 전담 AI 운영 시스템이 맡고, 대표는 핵심 기준과 최종 의사결정에 집중해 빠르고 정확한 결과물을 만듭니다.</p>
+        <p>대표는 방향과 최종 결정에 집중하고, 총괄 비서 오이(피클)를 단일 창구로 4대 AI 협업 부서와 영상제작실, 11개 사업부가 함께 움직입니다.</p>
       </div>
 
       <div class="about-card">
         <dl class="about-info">
           <div class="about-item">
             <dt>브랜드명</dt>
-            <dd><strong>AI 비즈니스랩</strong><span class="about-sub">AI Business Lab</span></dd>
+            <dd><strong>AI 비즈니스랩 · 50 LAB GROUP</strong><span class="about-sub">AI Business Lab · 50 LAB GROUP</span></dd>
           </div>
           <div class="about-item">
             <dt>대표</dt>
             <dd><strong>김종길</strong></dd>
+          </div>
+          <div class="about-item">
+            <dt>총괄 비서</dt>
+            <dd><strong>오이 (피클)</strong><span class="about-sub">단일 창구 · 업무 하달 · 검증 · 실행 · 기록</span></dd>
+          </div>
+          <div class="about-item">
+            <dt>4대 AI 협업 부서</dt>
+            <dd>퍼플렉시티 · 피터 · 클로드 · 제미나이<span class="about-sub">+ 영상제작실 똘이(뮤즈 AI)</span></dd>
           </div>
           <div class="about-item">
             <dt>운영 형태</dt>
@@ -1851,12 +2582,12 @@
             <dd>전남 순천·광양·여수 (지역 협업) 및 전국 온라인 원격 진행</dd>
           </div>
           <div class="about-item wide">
-            <dt>핵심 사업</dt>
-            <dd>제휴 큐레이션 미디어 · 디지털 출판 · 소상공인 웹/홍보 · 맞춤 여행 설계</dd>
+            <dt>사업 구조</dt>
+            <dd>11개 사업부 (3단계 가동) · 통합 홍보팀 6팀 · 4개 공통 지원실<span class="about-sub">건강·생활비는 50대 이후, 여행(TravelLab)은 전 연령·20개국</span></dd>
           </div>
           <div class="about-item">
             <dt>운영 방식</dt>
-            <dd>AI 1차 분석·제작 + 대표 최종 검수·결정</dd>
+            <dd>AI 1차 분석·제작 + 총괄 비서 검증 + 대표 최종 검수·결정</dd>
           </div>
           <div class="about-item">
             <dt>공식 문의</dt>
@@ -1864,187 +2595,248 @@
           </div>
         </dl>
       </div>
+
+      <div class="org-head">
+        <span class="mono-label">[ ORG · HOW WE WORK ]</span>
+        <h3 id="org-title">50 LAB GROUP 운영 구조</h3>
+        <p>대표는 오이 한 곳에만 지시합니다. 오이가 업무를 나눠 4대 AI 협업 부서와 영상제작실에 하달하고, 검증을 거친 결과만 대표 보고와 실행으로 이어집니다.</p>
+      </div>
+
+      <div class="org-flow" aria-labelledby="org-title">
+
+        <div class="org-node lead">
+          <span class="org-role">[ 최종 결정 ]</span>
+          <h4>대표 김종길</h4>
+          <p>방향 · 예산 · 최종 승인 · 발행 결정. 오이 한 곳에만 지시합니다.</p>
+        </div>
+
+        <div class="org-arrow" aria-hidden="true">▼</div>
+
+        <div class="org-node hub">
+          <span class="org-role">[ 단일 창구 · 허브 ]</span>
+          <h4>총괄 비서 오이(피클)</h4>
+          <p>지시 접수 → 업무 분해 → 부서별 프롬프트 하달 → 취합·팩트체크 → 대표 보고 → 승인분 직접 실행(GitHub Pages 배포 · 검색등록 · Buffer 예약 · 뉴스레터 · 모니터링) → 기록</p>
+        </div>
+
+        <div class="org-arrow" aria-hidden="true">▼</div>
+
+        <div class="ai-grid" aria-label="4대 AI 협업 부서와 영상제작실">
+          <article class="ai-card">
+            <span class="ai-name">퍼플렉시티</span>
+            <span class="ai-dept">시장·데이터조사실</span>
+            <p>시장·수요·경쟁·수수료 데이터 조사. 출처를 붙여 사실만 보고합니다.</p>
+          </article>
+          <article class="ai-card">
+            <span class="ai-name">피터 · ChatGPT</span>
+            <span class="ai-dept">경영기획·조직총괄실</span>
+            <p>조직도·업무 분담·KPI·기간별 로드맵 설계, 긴 원고·기획서 초안.</p>
+          </article>
+          <article class="ai-card">
+            <span class="ai-name">클로드 · Anthropic</span>
+            <span class="ai-dept">전략·수익·홍보본부</span>
+            <p>세부 사업계획, 홍보·수익화 전략, 비판적 검토와 약관·저작권 점검.</p>
+          </article>
+          <article class="ai-card">
+            <span class="ai-name">제미나이 · Google</span>
+            <span class="ai-dept">콘텐츠·SNS·글로벌SEO실</span>
+            <p>하루 일과·체크리스트, 다국어 현지화(en·ja·zh·zh-tw), 글로벌 SEO.</p>
+          </article>
+          <article class="ai-card">
+            <span class="ai-name">똘이 · 뮤즈 AI</span>
+            <span class="ai-dept">영상제작실</span>
+            <p>릴스·쇼츠 대본, 짧은 AI 클립, 카드뉴스 문구·후킹 카피.</p>
+          </article>
+        </div>
+
+        <div class="org-arrow" aria-hidden="true">▼</div>
+
+        <div class="org-layers">
+          <div class="org-layer">
+            <strong>11개 사업부 · 실행부</strong>
+            <span>01 디지털 콘텐츠 총괄 · 02 제휴마케팅 전략 · 03 영상 개발 · 04 전자책 개발 · 05 전자상거래 추진 · 06 AI 앱 개발 · 07 여행 서비스 개발 · 08 신사업 전략 개발 · 09 AI 교육·컨설팅 · 10 디지털 마케팅 대행 · 11 해외시장 진출</span>
+          </div>
+          <div class="org-layer">
+            <strong>통합 홍보팀 6팀</strong>
+            <span>브랜드 전략팀 · SNS 홍보팀 · 상품 홍보팀 · 고객 유입팀 · 광고 기획팀 · 홍보 성과 분석팀</span>
+          </div>
+          <div class="org-layer">
+            <strong>4개 공통 지원실</strong>
+            <span>데이터 분석실 · 자동화 기술실 · 재무관리실 · 품질·보안관리실</span>
+          </div>
+        </div>
+
+      </div>
     </div>
   </section>
 
-  <!-- ============ 5 BUSINESS UNITS ============ -->
+  <!-- ============ 11 BUSINESS UNITS (V3.0) ============ -->
   <section class="section section-light" id="business" aria-labelledby="business-title">
     <div class="container">
       <div class="section-head">
-        <span class="mono-label">[ 01 · BUSINESS UNITS ]</span>
-        <h2 id="business-title">5대 사업부</h2>
-        <p>AI 콘텐츠 제작부터 제휴 큐레이션, 지역 소상공인을 위한 웹 솔루션까지 — 한 곳에서 이어지는 다섯 갈래 사업입니다.</p>
+        <span class="mono-label">[ 01 · BUSINESS UNITS · V3.0 ]</span>
+        <h2 id="business-title">11개 사업부 · 3단계 가동</h2>
+        <p>50 LAB GROUP V3.0은 11개 사업부를 <strong>1단계 즉시 가동 · 2단계 검증 후 · 3단계 요양 종료 후</strong> 세 단계로 나눠 운영합니다. 각 사업부는 4대 AI 협업 부서의 조사·기획·검증을 받아 움직이고, 통합 홍보팀 6팀과 4개 공통 지원실이 전 사업부를 뒷받침합니다.</p>
+        <ul class="trust-chips" aria-label="사업 구조">
+          <li>11개 사업부</li>
+          <li>통합 홍보팀 6팀</li>
+          <li>4개 공통 지원실</li>
+        </ul>
       </div>
 
-      <div class="biz-grid">
-
-        <!-- 1 -->
-        <article class="biz-card">
-          <div class="biz-top">
-            <span class="biz-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>
-              </svg>
-            </span>
-            <span class="biz-num">[ 01 · AFFILIATE ]</span>
-          </div>
-          <h3>제휴마케팅<span class="biz-sub">AI 트래블랩 · 50라이프 랩</span></h3>
-          <p>여행·생활·건강 실속 정보 및 검증된 큐레이션.</p>
-          <ul class="biz-list">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              여행지·숙소·일정 실속 정보 (AI 트래블랩)
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              생활·건강 꿀템 검증 큐레이션 (50라이프 랩)
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              신뢰할 수 있는 파트너 제휴 링크 운영
-            </li>
-          </ul>
-          <div class="chips">
-            <span class="chip">여행</span>
-            <span class="chip green">생활</span>
-            <span class="chip">건강</span>
-          </div>
-        </article>
-
-        <!-- 2 -->
-        <article class="biz-card">
-          <div class="biz-top">
-            <span class="biz-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h6"/>
-              </svg>
-            </span>
-            <span class="biz-num">[ 02 · MEDIA ]</span>
-          </div>
-          <h3>디지털 미디어 &amp; 애드센스<span class="biz-sub">길라탄 · 힐링매니아 티스토리</span></h3>
-          <p>경제·세제·여행 정보 아카이브.</p>
-          <ul class="biz-list">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              경제·세제·생활 정보 정리 (길라탄)
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              국내·해외 여행 정보 아카이브 (힐링매니아)
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              검색 유입을 위한 꾸준한 아카이브 운영
-            </li>
-          </ul>
-          <div class="chips">
-            <span class="chip">경제</span>
-            <span class="chip">세제</span>
-            <span class="chip green">여행</span>
-          </div>
-        </article>
-
-        <!-- 3 -->
-        <article class="biz-card">
-          <div class="biz-top">
-            <span class="biz-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h11a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V4z"/><path d="M17 8h3v10a2 2 0 0 1-2 2h-1"/><path d="M8 8h6M8 12h6M8 16h4"/>
-              </svg>
-            </span>
-            <span class="biz-num">[ 03 · PUBLISHING ]</span>
-          </div>
-          <h3>디지털 출판 &amp; 템플릿<span class="biz-sub">크몽 전자책 등</span></h3>
-          <p>AI 실전 매뉴얼 및 실무 PDF/템플릿.</p>
-          <ul class="biz-list">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              AI·자동화 실전 가이드 전자책
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              바로 쓰는 실무 PDF·문서 템플릿
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              온라인 마켓을 통한 디지털 상품 판매
-            </li>
-          </ul>
-          <div class="chips">
-            <span class="chip green">전자책</span>
-            <span class="chip">PDF</span>
-            <span class="chip">템플릿</span>
-          </div>
-        </article>
-
-        <!-- 4 -->
-        <article class="biz-card">
-          <div class="biz-top">
-            <span class="biz-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6.5 12l2.5-2.5 2 2 3-4 3 4.5"/>
-              </svg>
-            </span>
-            <span class="biz-num">[ 04 · LOCAL WEB ]</span>
-          </div>
-          <h3>소상공인 웹 제작 · 지역 홍보 패키지<span class="biz-sub">순천 · 광양 · 여수 중심</span></h3>
-          <p>모바일 1페이지 홈페이지, 지도/예약 연결, 카드뉴스 홍보까지 한 번에 챙기는 지역 소상공인 맞춤 패키지.</p>
-          <ul class="biz-list">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              휴대폰에서 잘 보이는 모바일 1페이지 홈페이지
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              네이버 지도·예약·전화·이메일 연결
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              매장 소식을 전하는 카드뉴스 홍보
-            </li>
-          </ul>
-          <div class="chips">
-            <span class="chip">모바일 홈페이지</span>
-            <span class="chip green">지역 홍보</span>
-            <span class="chip">카드뉴스</span>
-          </div>
-        </article>
-
-        <!-- 5 -->
-        <article class="biz-card wide">
-          <div class="biz-top">
-            <span class="biz-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17.8 19.2L16 11l3.5-3.5a2.12 2.12 0 0 0-3-3L13 8 4.8 6.2a1 1 0 0 0-.9 1.7l5.7 4.1-2.1 4.7-2.3.4 1.6 1.6 1.6 1.6.4-2.3 4.7-2.1 4.1 5.7a1 1 0 0 0 1.7-.9z"/>
-              </svg>
-            </span>
-            <span class="biz-num">[ 05 · CONCIERGE ]</span>
-          </div>
-          <h3>맞춤 여행 일정표 컨시어지<span class="biz-sub">모임 · 가족 여행 맞춤 설계</span></h3>
-          <p>모임·가족 여행의 동선·숙소·예산표를 한 장의 일정표로 맞춤 설계해 드립니다. 여행자의 일정과 동행 구성(가족·모임·커플·혼행)에 맞춰 이동 부담과 숙소 위치, 식사 동선까지 꼼꼼하게 정리합니다.</p>
-          <ul class="biz-list">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              일자별 동선과 이동 시간을 고려한 여행 일정표
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              인원·예산에 맞춘 숙소 후보 비교
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-              총경비를 한눈에 보는 예산표 정리
-            </li>
-          </ul>
-          <div class="chips">
-            <span class="chip">동선 설계</span>
-            <span class="chip green">숙소 비교</span>
-            <span class="chip">예산표</span>
-            <span class="chip">전 연령 맞춤</span>
-          </div>
-        </article>
-
+      <div class="stage-tabs" role="tablist" aria-label="50 LAB GROUP 3단계 가동">
+        <button type="button" class="stage-tab" role="tab" id="tab-stage1" aria-controls="panel-stage1" aria-selected="true" tabindex="0"><span class="t-num">STAGE 1</span>1단계 · 즉시 가동 <span class="t-count">6개 사업부</span></button>
+        <button type="button" class="stage-tab" role="tab" id="tab-stage2" aria-controls="panel-stage2" aria-selected="false" tabindex="-1"><span class="t-num">STAGE 2</span>2단계 · 검증 후 <span class="t-count">2개 사업부</span></button>
+        <button type="button" class="stage-tab" role="tab" id="tab-stage3" aria-controls="panel-stage3" aria-selected="false" tabindex="-1"><span class="t-num">STAGE 3</span>3단계 · 요양 종료 후 <span class="t-count">3개 사업부</span></button>
       </div>
+
+      <!-- STAGE 1 -->
+      <div class="stage-panel" id="panel-stage1" role="tabpanel" aria-labelledby="tab-stage1">
+        <p class="stage-panel-note"><span class="stage-tag live">가동 중</span><span><strong>2026-12-28 ~ 2027-01-31</strong> · 요양 중 무료 기반 다지기 · 유료 지출 없음(기존 ChatGPT Plus만)</span></p>
+        <div class="unit-grid">
+
+          <article class="unit-card">
+            <div class="unit-top"><span class="unit-num">[ 01 ]</span><span class="unit-state">가동 중</span></div>
+            <h3>디지털 콘텐츠 총괄</h3>
+            <div class="unit-ai"><span>주 담당 · 피터</span><span class="green">교정 · 클로드</span><span>카피 · 똘이</span></div>
+            <p>네이버 블로그 2곳 · 티스토리 2곳 · 인스타 · 스레드 · 쇼츠·롱폼 · 스티비 뉴스레터. 50대 이후 건강·생활비와 전 연령 여행(TravelLab) 콘텐츠를 발행합니다.</p>
+            <p class="unit-meta"><strong>성과 지표</strong> · 발행 수, 조회, 구독자</p>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-top"><span class="unit-num">[ 02 ]</span><span class="unit-state">가동 중</span></div>
+            <h3>제휴마케팅 전략</h3>
+            <div class="unit-ai"><span>주 담당 · 오이</span><span>요금 비교 · 퍼플렉시티</span><span class="green">상품 정리 · 제미나이</span></div>
+            <p>쿠팡파트너스 · 네이버 쇼핑커넥트 · 마이리얼트립 · 클룩 · 링크프라이스 · 트립닷컴 등 제휴 링크 발급·검수, 수수료 비교, 대가성 문구 점검.</p>
+            <p class="unit-meta"><strong>성과 지표</strong> · 승인 주문, 확정 수수료</p>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-top"><span class="unit-num">[ 03 ]</span><span class="unit-state">가동 중</span></div>
+            <h3>영상 개발</h3>
+            <div class="unit-ai"><span>주 담당 · 똘이</span><span class="green">롱폼 대본 · 피터</span><span>Buffer 예약 · 오이</span></div>
+            <p>유튜브 쇼츠·롱폼, 인스타 릴스 기획·대본·자막·썸네일. Buffer로 스레드 20:00 · 쇼츠·릴스 20:30 예약 발행.</p>
+            <p class="unit-meta"><strong>성과 지표</strong> · 완성 영상, 조회수</p>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-top"><span class="unit-num">[ 04 ]</span><span class="unit-state">가동 중</span></div>
+            <h3>전자책 개발</h3>
+            <div class="unit-ai"><span>주 담당 · 피터</span><span class="green">교정·윤문 · 클로드</span><span>표지 · 캔바</span></div>
+            <p>크몽 전자책 1호 판매 중(10,000원 · #977098), 2호 심사 중(25,000원 · #989327), 3호 『월 0원 소상공인 홈페이지』 기획.</p>
+            <p class="unit-meta"><strong>성과 지표</strong> · 출간 수, 판매량·수익</p>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-top"><span class="unit-num">[ 06 ]</span><span class="unit-state">가동 중</span></div>
+            <h3>AI 앱 개발</h3>
+            <div class="unit-ai"><span>주 담당 · 오이</span><span class="green">코드 리뷰 · 클로드</span><span>다국어 SEO · 제미나이</span></div>
+            <p>무료 웹앱 3종(TravelLab · 50 건강코치 · 50 생활비 절약), 대표 홈페이지, 소상공인 홈페이지(광양 로지스)의 유지·배포·검색 등록.</p>
+            <p class="unit-meta"><strong>성과 지표</strong> · 배포 수, 색인·활성 사용자</p>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-top"><span class="unit-num">[ 07 ]</span><span class="unit-state">가동 중</span></div>
+            <h3>여행 서비스 개발</h3>
+            <div class="unit-ai"><span>주 담당 · 오이</span><span>현지 정보 · 퍼플렉시티</span><span class="green">현지화 · 제미나이</span></div>
+            <p>여행지·항공·숙소 조사, 일정·동선 설계, TravelLab 가이드·예약 연동. 2027-03-08 출발 베트남 7인 5박 6일(하노이·하롱베이·닌빈) 일정을 준비합니다.</p>
+            <p class="unit-meta"><strong>성과 지표</strong> · 일정 산출물, 제휴 인계</p>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- STAGE 2 -->
+      <div class="stage-panel" id="panel-stage2" role="tabpanel" aria-labelledby="tab-stage2" hidden>
+        <p class="stage-panel-note"><span class="stage-tag next">준비 중</span><span><strong>2027-02-01 ~ 2027-02-22</strong> · 1단계 지표 확인 후 제안서·샘플 초안 · 유료 계약·집행은 요양 종료 후 공단 확인 뒤</span></p>
+        <div class="unit-grid">
+
+          <article class="unit-card">
+            <div class="unit-top"><span class="unit-num">[ 09 ]</span><span class="unit-state blue">준비 중</span></div>
+            <h3>AI 교육·컨설팅</h3>
+            <div class="unit-ai"><span>주 담당 · 피터</span><span class="green">교안 검토 · 클로드</span><span>노트북LM</span></div>
+            <p>40~60대 대상 AI 활용 교육, 자동화·홈페이지 컨설팅. 1단계 지표 확인 후 제안서·샘플 초안을 만들고, 유료 계약·집행은 요양 종료 후 공단 확인 뒤에 진행합니다.</p>
+            <p class="unit-meta"><strong>성과 지표</strong> · 상담·교육 건수, 수익</p>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-top"><span class="unit-num">[ 10 ]</span><span class="unit-state blue">준비 중</span></div>
+            <h3>디지털 마케팅 대행</h3>
+            <div class="unit-ai"><span>주 담당 · 피터</span><span class="green">홈페이지 제작 · 오이</span><span>홍보 영상 · 똘이</span></div>
+            <p>소상공인 SNS·블로그 운영, 홍보 영상·홈페이지 제작. 1단계 지표 확인 후 제안서·샘플 초안을 만듭니다.</p>
+            <p class="unit-meta"><strong>성과 지표</strong> · 계약, 유지율, 수익</p>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- STAGE 3 -->
+      <div class="stage-panel" id="panel-stage3" role="tabpanel" aria-labelledby="tab-stage3" hidden>
+        <p class="stage-panel-note"><span class="stage-tag hold">검토 예정</span><span><strong>2027-02-23 이후</strong> · 2027-02-22 산재 요양 종료 후 검토 · 유료 대행 수주, 전자상거래, TravelLab 해외 유입 검증</span></p>
+        <div class="unit-grid">
+
+          <article class="unit-card">
+            <div class="unit-top"><span class="unit-num">[ 05 ]</span><span class="unit-state gray">검토 예정</span></div>
+            <h3>전자상거래 추진</h3>
+            <div class="unit-ai"><span>주 담당 · 오이</span><span>퍼플렉시티</span><span class="green">제미나이 · 피터</span></div>
+            <p>소싱·상세페이지·위탁판매 검토, 고객 응대. 1·2단계에서는 제휴 클릭 품목 기록만 남기고, 요양 종료 후 소량 검증부터 검토합니다.</p>
+            <p class="unit-meta"><strong>성과 지표</strong> · 공헌이익, 반품률</p>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-top"><span class="unit-num">[ 08 ]</span><span class="unit-state gray">검토 예정</span></div>
+            <h3>신사업 전략 개발</h3>
+            <div class="unit-ai"><span>주 담당 · 퍼플렉시티</span><span class="green">비판 검토 · 클로드</span><span>오이</span></div>
+            <p>시장조사·경쟁 비교·타당성 검토 후 대표에게 추진 여부를 문의합니다. 신규 사업 데이터 조사·추진 문의는 월·수·금 10:00 정례와 수시로 이어집니다.</p>
+            <p class="unit-meta"><strong>성과 지표</strong> · 검토 보고서, 채택</p>
+          </article>
+
+          <article class="unit-card">
+            <div class="unit-top"><span class="unit-num">[ 11 ]</span><span class="unit-state gray">검토 예정</span></div>
+            <h3>해외시장 진출</h3>
+            <div class="unit-ai"><span>주 담당 · 제미나이</span><span>해외 조사 · 퍼플렉시티</span><span class="green">다국어 배포 · 오이</span></div>
+            <p>해외 시장 조사, 다국어 현지화(TravelLab en·ja·zh·zh-tw), 글로벌 판매 검증.</p>
+            <p class="unit-meta"><strong>성과 지표</strong> · 해외 유입, 판매</p>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="team-accordion">
+        <details class="team-item">
+          <summary>
+            <span class="faq-q">6 TEAMS</span>
+            <span class="faq-question">통합 홍보팀 6팀 — 전 사업부 홍보 지원</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="team-grid">
+            <div class="team-cell"><strong>브랜드 전략팀</strong><span>50 LAB GROUP · TravelLab · 50라이프 랩 메시지·디자인 관리, 표기 통일</span></div>
+            <div class="team-cell"><strong>SNS 홍보팀</strong><span>인스타(@50life.lab · @dailyon2182) · 스레드(@jonggil2182) · 유튜브 채널 콘텐츠와 발행 일정</span></div>
+            <div class="team-cell"><strong>상품 홍보팀</strong><span>크몽 전자책 · 제휴 상품 · 웹앱 3종 · 여행 가이드 홍보 콘텐츠 기획</span></div>
+            <div class="team-cell"><strong>고객 유입팀</strong><span>인포크링크 · 스티비 구독 페이지 · 검색(네이버·구글·다음·빙) 유입 개선</span></div>
+            <div class="team-cell"><strong>광고 기획팀</strong><span>무료 홍보 우선, 유료 광고는 예산·목표 승인 후 집행</span></div>
+            <div class="team-cell"><strong>홍보 성과 분석팀</strong><span>유효 클릭 · 구매 전환 · 구독자 · 캠페인 성과 비교</span></div>
+          </div>
+        </details>
+
+        <details class="team-item">
+          <summary>
+            <span class="faq-q">4 OFFICES</span>
+            <span class="faq-question">4개 공통 지원실 — 전 사업부 공통 기능 조직</span>
+            <span class="faq-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+          </summary>
+          <div class="team-grid cols-2">
+            <div class="team-cell"><strong>데이터 분석실</strong><span>유입·조회·전환·시장 데이터 수집, 수치 근거 검증, 주간 성과표</span></div>
+            <div class="team-cell"><strong>자동화 기술실</strong><span>GitHub Pages 배포, 검색 등록, Buffer 예약, 시트·드라이브 정리, 오류 대응</span></div>
+            <div class="team-cell"><strong>재무관리실</strong><span>실제 수익·비용·사업별 손익, 중복 집계 제거, 정산 추적</span></div>
+            <div class="team-cell"><strong>품질·보안관리실</strong><span>출처·저작권·광고 고지(공정위 문구)·권한·인증정보 검수</span></div>
+          </div>
+        </details>
+      </div>
+
     </div>
   </section>
 
@@ -2368,7 +3160,7 @@
             </span>
           </summary>
           <div class="faq-a">
-            <p>이메일로 편하게 문의하시면 전담 AI 운영 시스템이 요청과 자료를 1차로 정리·분석한 뒤, 대표가 최종 검토를 거쳐 시안과 견적을 빠르고 정확하게 회신드립니다. 영업 전화나 부담스러운 권유는 없습니다.</p>
+            <p>이메일로 편하게 문의하시면 총괄 비서 오이(피클)와 4대 AI 협업 부서가 요청과 자료를 1차로 정리·분석한 뒤, 대표가 최종 검토를 거쳐 시안과 견적을 빠르고 정확하게 회신드립니다. 영업 전화나 부담스러운 권유는 없습니다.</p>
           </div>
         </details>
 
@@ -2407,7 +3199,7 @@
           <ul class="contact-facts">
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              <span>대표 김종길 · AI 비즈니스랩</span>
+              <span>대표 김종길 · AI 비즈니스랩 (50 LAB GROUP)</span>
             </li>
             <li>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -2450,12 +3242,40 @@
           <path d="M12 3l2.4 5.1L20 9.3l-4 3.9.9 5.6L12 16.2 7.1 18.8 8 13.2 4 9.3l5.6-1.2L12 3z"/>
         </svg>
       </span>
-      <span>AI 비즈니스랩</span>
+      <span>AI 비즈니스랩 · 50 LAB GROUP</span>
     </div>
-    <p class="footer-copy">© 2026 AI 비즈니스랩 · 대표 김종길</p>
+    <p class="footer-copy">© 2026 AI 비즈니스랩 · 50 LAB GROUP · 대표 김종길</p>
     <a class="footer-top" href="#top">맨 위로 ↑</a>
   </div>
 </footer>
 
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.stage-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.stage-panel'));
+  if(!tabs.length || tabs.length !== panels.length){return;}
+  function activate(index){
+    tabs.forEach(function(tab, i){
+      var on = i === index;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      if(on){ panels[i].removeAttribute('hidden'); } else { panels[i].setAttribute('hidden', ''); }
+    });
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ activate(i); });
+    tab.addEventListener('keydown', function(event){
+      var next = -1;
+      if(event.key === 'ArrowRight'){ next = (i + 1) % tabs.length; }
+      else if(event.key === 'ArrowLeft'){ next = (i - 1 + tabs.length) % tabs.length; }
+      else if(event.key === 'Home'){ next = 0; }
+      else if(event.key === 'End'){ next = tabs.length - 1; }
+      if(next > -1){ event.preventDefault(); activate(next); tabs[next].focus(); }
+    });
+  });
+  activate(0);
+})();
+</script>
 </body>
 </html>

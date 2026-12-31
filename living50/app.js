@@ -315,10 +315,38 @@ function diagShareText() {
   return lines.join('\n');
 }
 
+/* GA4 이벤트(개인정보 없음): 진단 결과 확인·제휴 버튼 클릭만 집계한다 */
+function track(name, params) {
+  try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) { /* 무시 */ }
+}
+document.addEventListener('click', e => {
+  const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+  if (!a) return;
+  const href = a.getAttribute('href') || '';
+  const sec = a.closest('section');
+  const placement = sec && sec.id ? sec.id : 'other';
+  if (href.indexOf('https://link.coupang.com') === 0) {
+    track('affiliate_click', { affiliate: 'coupang', placement: placement });
+  } else if (href.indexOf('http') === 0) {
+    track('outbound_click', { placement: placement, link_domain: (href.split('/')[2] || '') });
+  }
+});
+function diagBand(annual) {
+  return annual >= 2000000 ? '200만+' : annual >= 1000000 ? '100~200만' : annual >= 500000 ? '50~100만' : '50만 미만';
+}
+
 function updateDiag() {
   const res = $('#diagResult');
   if (!res) return;
   const c = diagCalc(), g = S.diag || {};
+  if (c.totalAnnual > 0) {
+    try {
+      if (!sessionStorage.getItem('living50-diag-viewed')) {
+        sessionStorage.setItem('living50-diag-viewed', '1');
+        track('diag_result_view', { annual_band: diagBand(c.totalAnnual) });
+      }
+    } catch (e) { /* 무시 */ }
+  }
   let html = '';
   if (c.totalAnnual > 0) {
     html += '<div>연간 약 <b class="big">' + man(c.totalAnnual) + '</b> 절약 가능 <span class="small nowrap">(추정)</span></div>'
@@ -380,6 +408,7 @@ function bindDiag() {
   if (copyBtn) {
     copyBtn.onclick = async () => {
       const ok = await copyPlainText(diagShareText());
+      track('diag_share_copy', {});
       toast(ok ? '결과 요약이 복사됐어요. 카카오톡에 붙여넣어 보세요' : '복사하지 못했어요. 화면의 결과를 길게 눌러 복사해 주세요.');
     };
   }

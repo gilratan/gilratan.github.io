@@ -103,13 +103,297 @@ function shopHtml() {
   </section>`;
 }
 
+/* ===== ⏱️ 10초 절약 진단 (가족 통신·인터넷·렌탈·구독) ===== */
+const DIAG = {
+  mvnoPerLine: 26000,  // 알뜰폰 데이터 무제한형 월 약 2.6만 원 기준(추정)
+  inetRate: 0.25,      // 인터넷·TV 약정 만료 후 재약정·요금제 하향 절감률(보수적 추정)
+  rentRate: 0.35,      // 렌탈 약정 만료 후 재계약·해지 절감률(보수적 추정)
+  subRate: 0.30,       // 안 보는 구독 정리·순환 구독 절감률(보수적 추정)
+  insRatio: 0.10,      // 보험료 권장 기준: 월 소득의 10% 안쪽
+  insRate: 0.30,       // 기준 초과분 중 줄일 수 있다고 보는 비율
+  windowDays: 90       // 약정 만료 D-90부터 절약 가능액에 반영
+};
+
+// 제휴(수수료) 링크: 쿠팡파트너스 실제 발급 링크(2026-12-27·12-31 API 발급, AF7127158)
+// 공식·일반 링크: 수수료 없음. 2026-12-31 링크프라이스 확인 결과 인터넷·렌탈·알뜰폰 CPA 캠페인은 0건이라
+// 가입 상담 제휴 링크 대신 공식 비교 사이트로 연결한다.
+const DIAG_AFF = {
+  portals: [
+    { tag: '공식', cls: 'official', title: '알뜰폰허브에서 요금제 비교하기', url: 'https://www.mvnohub.kr', desc: '한국정보통신진흥협회가 운영하는 공식 알뜰폰 요금제 비교 창구입니다.' },
+    { tag: '공식', cls: 'official', title: '스마트초이스에서 인터넷·TV 요금 비교하기', url: 'https://www.smartchoice.or.kr/smc/', desc: '한국통신사업자연합회(KTOA)가 운영하는 통신요금정보포털입니다.' },
+    { tag: '공식', cls: 'official', title: '소비자24에서 렌탈 계약·위약금 확인하기', url: 'https://www.consumer.go.kr', desc: '공정거래위원회·한국소비자원의 소비자 정보 포털입니다. 렌탈 해지·위약금 기준을 확인하세요.' }
+  ],
+  deals: [
+    { name: 'SK세븐모바일 알뜰폰 무약정 데이터 무제한 유심', use: '통신비 절감 · 알뜰폰으로 옮길 때 쓰는 유심', url: 'https://link.coupang.com/a/jVnA0nN0ay' },
+    { name: 'ipTIME 유무선공유기', use: '인터넷비 절감 · 약정 만료 뒤 공유기 셀프 교체', url: 'https://link.coupang.com/a/jVnA0vbVVA' },
+    { name: 'STAGER 개별 스위치 6구 멀티탭', use: '전기요금 절감 · 콘센트마다 스위치를 꺼 대기전력 줄이기', url: 'https://link.coupang.com/a/jOaqPSF23U' },
+    { name: '코멧 홈 3단 수압조절 절수 샤워기 헤드', use: '수도요금 절감 · 물 사용량을 줄여 수도·온수 요금 아끼기', url: 'https://link.coupang.com/a/jOaqP5ge4G' }
+  ]
+};
+
+function diagHtml() {
+  const g = S.diag || {};
+  const lines = [1, 2, 3, 4, 5, 6].map(n => '<button type="button" class="choice' + (Number(g.lines) === n ? ' selected' : '')
+    + '" data-v="' + n + '">' + n + (n === 6 ? '+' : '') + '회선</button>').join('');
+  const money = (key, label, hint) => '<label class="field">' + label
+    + '<span class="money"><input type="number" inputmode="decimal" min="0" step="1" id="diag-' + key
+    + '" data-diag="' + key + '" value="' + (g[key] || '') + '" placeholder="0"><span class="unit">만 원</span></span>'
+    + (hint ? '<span class="small muted">' + hint + '</span>' : '') + '</label>';
+  const portals = DIAG_AFF.portals.map(p => `<a class="link-btn aff-portal" href="${p.url}" target="_blank" rel="noopener noreferrer">
+      <span class="tag ${p.cls}">${p.tag}</span><br><b>${p.title}</b>
+      <div class="small muted">${p.desc}</div></a>`).join('');
+  const deals = DIAG_AFF.deals.map(d => `<a class="shop-item" href="${d.url}" target="_blank" rel="noopener noreferrer">
+      <span class="shop-top"><span class="shop-tag">쿠팡파트너스</span><span class="shop-go" aria-hidden="true">›</span></span>
+      <span class="shop-name">${d.name}</span>
+      <span class="shop-use">${d.use}</span></a>`).join('');
+  return `<section class="card diag" id="diag">
+    <span class="diag-flag">NEW · 10초 진단</span>
+    <h2>⏱️ 가족 통신·인터넷·렌탈·구독 10초 절약 진단</h2>
+    <p class="muted">가족 휴대폰·인터넷·렌탈·구독에 매달 쓰는 금액만 넣어 보세요. <b>1년에 아낄 수 있는 돈</b>, <b>먼저 바꿀 순서 TOP 3</b>, <b>약정 만료 D-day</b>를 바로 알려 드립니다.</p>
+    <div class="diag-note small">🔒 입력한 숫자는 이 기기 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 가입·로그인 없이 씁니다.</div>
+
+    <h3>1️⃣ 가족 휴대폰</h3>
+    <div class="field">가족 휴대폰은 모두 몇 회선인가요?
+      <div class="choice-grid" id="diagLinesGrid">${lines}</div>
+    </div>
+    ${money('phoneCost', '가족 휴대폰 월 요금 합계는?', '예: 4회선 합쳐 28만 원이면 28')}
+
+    <h3>2️⃣ 인터넷·TV</h3>
+    ${money('inetCost', '인터넷·TV 월 요금은?', '인터넷과 TV를 합쳐서 적어 주세요. 예: 8만 원이면 8')}
+    <label class="field">인터넷·TV 약정 만료일
+      <input type="date" class="date-input" id="diag-inetEnd" data-diag="inetEnd" value="${g.inetEnd || ''}">
+      <span class="small muted">통신사 앱이나 고객센터에서 확인한 약정 만료일을 넣으면 D-day를 계산해 드립니다.</span>
+    </label>
+
+    <h3>3️⃣ 정수기·공기청정기 등 렌탈</h3>
+    ${money('rentCost', '렌탈 월 요금 합계는?', '정수기·공기청정기·비데 등 렌탈료를 모두 더해 주세요.')}
+    <label class="field">렌탈 약정 만료일
+      <input type="date" class="date-input" id="diag-rentEnd" data-diag="rentEnd" value="${g.rentEnd || ''}">
+    </label>
+
+    <h3>4️⃣ OTT·기타 구독</h3>
+    ${money('subCost', 'OTT·정기구독 월 요금 합계는?', '넷플릭스·유튜브 프리미엄·멤버십·신문 구독 등 지금 내는 구독료를 모두 더해 주세요.')}
+
+    <h3>5️⃣ (선택) 보험료 비율 체크</h3>
+    ${money('insCost', '가족 전체 월 보험료는?', '모르면 비워 두셔도 됩니다.')}
+    ${money('income', '가족 월 소득은?', '소득 대비 보험료 비율을 계산하는 데만 씁니다.')}
+
+    <div class="result diag-result" id="diagResult"></div>
+    <div class="dday-row" id="diagDday"></div>
+    <div id="diagTop"></div>
+    <button type="button" class="share-result copy-diag" id="diagCopy">📋 결과 요약 복사 (카톡·지인 공유용)</button>
+
+    <h3>🔗 지금 쓸 수 있는 비교·제휴 링크</h3>
+    <p class="aff-disc small">※ 쿠팡파트너스 링크는 제휴(대가성) 링크로, 링크를 통해 구매하시면 일정액의 수수료를 제공받습니다. 공식 사이트 링크는 수수료와 무관합니다.</p>
+    ${portals}
+    <div class="shop-list aff-deals">${deals}</div>
+    <p class="small muted">인터넷·렌탈·알뜰폰 <b>가입 상담 제휴(CPA) 캠페인은 현재 승인돼 있지 않아</b> 공식 비교 사이트로 연결합니다. 아래 절약 용품은 실제 쿠팡파트너스 제휴 링크입니다.<br>※ 모든 절약 금액은 <b>추정 금액이며 실제 요금·지원금은 상담·가입 시 확정</b>됩니다.</p>
+    <a class="link-btn" href="#shop"><span class="tag">절약 아이템</span><br><b>💡 자급제폰·LED 전구 등 더 많은 절약 아이템 보기</b></a>
+  </section>`;
+}
+
+/* 날짜 문자열(YYYY-MM-DD) → 오늘 기준 D-day. 입력 전이면 null */
+function ddayInfo(dateStr) {
+  if (!dateStr) return null;
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+  if (!m) return null;
+  const target = new Date(+m[1], +m[2] - 1, +m[3]);
+  if (isNaN(target.getTime())) return null;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return { diff: Math.round((target - today) / 86400000) };
+}
+function ddayShort(info) {
+  if (!info) return '';
+  if (info.diff < 0) return '만료 ' + (-info.diff) + '일 지남';
+  if (info.diff === 0) return '오늘 만료';
+  return 'D-' + info.diff;
+}
+function ddayBadge(info, label) {
+  if (!info) return '<span class="dday none">' + label + ' · 만료일 미입력</span>';
+  const d = info.diff;
+  if (d < 0) return '<span class="dday over">' + label + ' · 만료 ' + (-d) + '일 지남</span>';
+  if (d === 0) return '<span class="dday over">' + label + ' · 오늘 만료</span>';
+  if (d <= 30) return '<span class="dday soon">' + label + ' · D-' + d + ' 곧 만료</span>';
+  if (d <= DIAG.windowDays) return '<span class="dday near">' + label + ' · D-' + d + '</span>';
+  return '<span class="dday far">' + label + ' · D-' + d + '</span>';
+}
+
+function diagCalc() {
+  const g = S.diag || {};
+  const items = [], notes = [];
+
+  // 1) 휴대폰 → 알뜰폰
+  const phoneCur = manToWon(g.phoneCost);
+  if (phoneCur > 0) {
+    if (Number(g.lines) > 0) {
+      const after = Number(g.lines) * DIAG.mvnoPerLine;
+      const save = Math.max(0, phoneCur - after);
+      if (save > 0) {
+        items.push({ key: 'phone', title: '휴대폰 알뜰폰 전환', annual: save * 12, action: '지금 월 ' + won(phoneCur) + ' → 알뜰폰 ' + g.lines + '회선 약 ' + won(after) + ' 기준. 통신사 약정·위약금을 먼저 확인한 뒤 알뜰폰 요금제를 비교해 보세요.' });
+      } else {
+        notes.push('휴대폰 요금은 이미 알뜰폰 추정 요금과 비슷하거나 더 쌉니다.');
+      }
+    } else {
+      notes.push('휴대폰 회선 수를 고르면 알뜰폰으로 바꿀 때의 절약액을 계산해 드립니다.');
+    }
+  }
+
+  // 2) 인터넷·TV → 약정 만료 D-90 이내(또는 만료됨)일 때만 절약액 반영
+  const inetCur = manToWon(g.inetCost);
+  const inetD = ddayInfo(g.inetEnd);
+  if (inetCur > 0) {
+    if (inetD && inetD.diff <= DIAG.windowDays) {
+      const save = inetCur * DIAG.inetRate;
+      items.push({ key: 'inet', title: '인터넷·TV 약정 만료 후 재약정·요금제 하향', annual: save * 12, dday: inetD,
+        action: (inetD.diff < 0 ? '약정이 이미 끝났습니다.' : '약정 만료 ' + inetD.diff + '일 전입니다.') + ' 만료일 전후로 해지·재약정·요금제 하향 견적을 비교하면 월 약 ' + won(save) + ' 절감이 기대됩니다.' });
+    } else if (!inetD) {
+      notes.push('인터넷·TV 약정 만료일을 넣으면 D-day와 절약 가능액을 계산해 드립니다.');
+    } else {
+      notes.push('인터넷·TV 약정은 D-' + inetD.diff + '로 아직 기간이 남아 있어 절약액을 0으로 두었습니다. 만료 3개월 전부터 비교를 시작하세요.');
+    }
+  }
+
+  // 3) 렌탈 → 약정 만료 D-90 이내(또는 만료됨)일 때만 절약액 반영
+  const rentCur = manToWon(g.rentCost);
+  const rentD = ddayInfo(g.rentEnd);
+  if (rentCur > 0) {
+    if (rentD && rentD.diff <= DIAG.windowDays) {
+      const save = rentCur * DIAG.rentRate;
+      items.push({ key: 'rent', title: '렌탈 약정 만료 후 재계약·해지', annual: save * 12, dday: rentD,
+        action: (rentD.diff < 0 ? '약정이 이미 끝났습니다.' : '약정 만료 ' + rentD.diff + '일 전입니다.') + ' 위약금이 없다면 만료 뒤 해지·재계약·자가관리로 바꿔 월 약 ' + won(save) + ' 절감이 기대됩니다.' });
+    } else if (!rentD) {
+      notes.push('렌탈 약정 만료일을 넣으면 D-day와 절약 가능액을 계산해 드립니다.');
+    } else {
+      notes.push('렌탈 약정은 D-' + rentD.diff + '로 아직 기간이 남아 있어 절약액을 0으로 두었습니다.');
+    }
+  }
+
+  // 4) 구독
+  const subCur = manToWon(g.subCost);
+  if (subCur > 0) {
+    const save = subCur * DIAG.subRate;
+    items.push({ key: 'sub', title: 'OTT·구독료 정리', annual: save * 12,
+      action: '안 보는 구독을 해지하고 보고 싶은 작품이 모였을 때 한 달만 다시 구독하는 순환 구독으로 바꾸면 월 약 ' + won(save) + ' 절감이 기대됩니다.' });
+  }
+
+  // 5) (선택) 보험료 비율
+  const insCur = manToWon(g.insCost), incCur = manToWon(g.income);
+  let insRatio = null;
+  if (insCur > 0 && incCur > 0) {
+    insRatio = insCur / incCur;
+    if (insRatio > DIAG.insRatio) {
+      const save = (insCur - incCur * DIAG.insRatio) * DIAG.insRate;
+      items.push({ key: 'ins', title: '보험료 비율 점검', annual: save * 12,
+        action: '보험료가 월 소득의 ' + (insRatio * 100).toFixed(1) + '%로 권장 기준(10% 안쪽)을 넘습니다. 겹친 특약만 줄여도 월 약 ' + won(save) + ' 절감이 기대됩니다. 실손처럼 다시 가입하기 어려운 보장은 해지 전에 꼭 확인하세요.' });
+    }
+  }
+
+  // 약정 만료가 가까우면 가산점을 줘 우선순위를 앞당긴다(30일 안 +10만, 90일 안 +5만)
+  const scored = items.map(it => Object.assign({}, it, {
+    score: it.annual + (it.dday && it.dday.diff <= 30 ? 100000 : (it.dday && it.dday.diff <= DIAG.windowDays ? 50000 : 0))
+  })).sort((a, b) => b.score - a.score);
+  const totalAnnual = items.reduce((a, it) => a + it.annual, 0);
+  return { items, top: scored.slice(0, 3), totalAnnual, notes, inetD, rentD, insRatio };
+}
+
+function diagShareText() {
+  const c = diagCalc();
+  const lines = ['💰 10초 절약 진단 결과 (추정)'];
+  if (c.totalAnnual > 0) {
+    lines.push('· 1년에 약 ' + man(c.totalAnnual) + ' (월 약 ' + won(c.totalAnnual / 12) + ') 아낄 수 있어 보여요');
+    c.top.forEach((it, i) => lines.push('· ' + (i + 1) + '순위 ' + it.title + ' — 연 약 ' + man(it.annual) + (it.dday ? ' (' + ddayShort(it.dday) + ')' : '')));
+  } else {
+    lines.push('· 통신비·인터넷·렌탈·구독료를 넣으면 10초 만에 절약액이 나와요');
+  }
+  const badges = [];
+  if (c.inetD) badges.push('인터넷·TV 약정 ' + ddayShort(c.inetD));
+  if (c.rentD) badges.push('렌탈 약정 ' + ddayShort(c.rentD));
+  if (badges.length) lines.push('· ' + badges.join(' · '));
+  lines.push('10초 만에 우리 집 고정비 진단해 보기 → ' + APP_SHARE_URL);
+  lines.push('※ 추정 금액이며 실제 요금·지원금은 상담·가입 시 확정됩니다.');
+  return lines.join('\n');
+}
+
+function updateDiag() {
+  const res = $('#diagResult');
+  if (!res) return;
+  const c = diagCalc(), g = S.diag || {};
+  let html = '';
+  if (c.totalAnnual > 0) {
+    html += '<div>연간 약 <b class="big">' + man(c.totalAnnual) + '</b> 절약 가능 <span class="small nowrap">(추정)</span></div>'
+      + '<div class="small">월 약 <b>' + won(c.totalAnnual / 12) + '</b> · 아래 항목을 모두 바꿨을 때 기준입니다.</div>';
+  } else if (Number(g.phoneCost) > 0 || Number(g.inetCost) > 0 || Number(g.rentCost) > 0 || Number(g.subCost) > 0 || Number(g.insCost) > 0) {
+    html += '<div>' + (c.notes.length ? '한 가지만 더 채우면 절약액이 나옵니다. 아래 안내를 확인해 보세요.' : '지금 입력값으로는 큰 절약 여지가 보이지 않습니다. 약정 만료일을 넣거나 다른 항목도 채워 보세요.') + '</div>';
+  } else {
+    html += '<div>휴대폰 요금·인터넷 요금·구독료 중 하나만 넣어도 10초 만에 결과가 나옵니다.</div>';
+  }
+  if (c.insRatio !== null) {
+    html += '<div class="small">보험료는 월 소득의 <b>' + (c.insRatio * 100).toFixed(1) + '%</b>'
+      + (c.insRatio <= DIAG.insRatio ? ' — 권장 기준(10% 안쪽) 안에 있습니다.' : ' — 권장 기준(10% 안쪽)을 넘습니다.') + '</div>';
+  }
+  if (c.notes.length) {
+    html += '<ul class="diag-notes small muted">' + c.notes.map(n => '<li>' + n + '</li>').join('') + '</ul>';
+  }
+  html += '<div class="small est-note">※ 추정 금액이며 실제 요금·지원금은 상담·가입 시 확정됩니다.</div>';
+  res.innerHTML = html;
+
+  $('#diagDday').innerHTML = ddayBadge(c.inetD, '📡 인터넷·TV 약정') + ddayBadge(c.rentD, '💧 렌탈 약정');
+
+  const top = $('#diagTop');
+  if (c.top.length) {
+    top.innerHTML = '<h3>우선 바꿀 순서 TOP ' + c.top.length + '</h3>'
+      + '<div class="small muted">절약액이 큰 순서대로 보여 드리며, 약정 만료가 30일 안이면 순서를 앞당깁니다.</div>' + c.top.map((it, i) => {
+      let badge = '';
+      if (it.dday) {
+        const cls = it.dday.diff <= 0 ? 'over' : (it.dday.diff <= 30 ? 'soon' : 'near');
+        badge = '<span class="dday ' + cls + '">' + ddayShort(it.dday) + '</span>';
+      }
+      return '<div class="top-item"><div class="top-head"><span class="rank">' + (i + 1) + '</span><b>' + it.title + '</b>' + badge + '</div>'
+        + '<div class="top-save">연 약 <b>' + man(it.annual) + '</b> <span class="small muted">(월 약 ' + won(it.annual / 12) + ')</span></div>'
+        + '<div class="small muted">' + it.action + '</div></div>';
+    }).join('');
+  } else {
+    top.innerHTML = '';
+  }
+}
+
+function bindDiag() {
+  const grid = document.getElementById('diagLinesGrid');
+  if (grid) {
+    grid.querySelectorAll('.choice').forEach(btn => {
+      btn.onclick = () => {
+        S.diag.lines = parseInt(btn.dataset.v, 10);
+        grid.querySelectorAll('.choice').forEach(b => b.classList.toggle('selected', b === btn));
+        save(); updateDiag();
+      };
+    });
+  }
+  document.querySelectorAll('[data-diag]').forEach(el => {
+    el.oninput = el.onchange = () => {
+      const k = el.dataset.diag;
+      S.diag[k] = el.type === 'number' ? num(el.value) : el.value;
+      save(); updateDiag();
+    };
+  });
+  const copyBtn = document.getElementById('diagCopy');
+  if (copyBtn) {
+    copyBtn.onclick = async () => {
+      const ok = await copyPlainText(diagShareText());
+      toast(ok ? '결과 요약이 복사됐어요. 카카오톡에 붙여넣어 보세요' : '복사하지 못했어요. 화면의 결과를 길게 눌러 복사해 주세요.');
+    };
+  }
+}
+
 const DEFAULTS = {
   people: 2, telecom: 0, unlimited: 'yes', internetTv: 'yes',
   insurance: 0, income: 0,
   housing: 0, car: 0, other: 0,
   pensionSaving: 0, irp: 0,
   subs: {}, subsUnused: false,
-  insChecks: {}, penChecks: {}, govChecks: {}
+  insChecks: {}, penChecks: {}, govChecks: {},
+  // 10초 절약 진단(통신·인터넷·렌탈·구독) 전용 입력값 — 기존 고정비 진단과 따로 계산한다
+  diag: { lines: 0, phoneCost: 0, inetCost: 0, inetEnd: '', rentCost: 0, rentEnd: '', subCost: 0, insCost: 0, income: 0 }
 };
 // DEFAULTS의 중첩 객체(subs·insChecks·penChecks·govChecks)를 매번 새로 복사해 공유를 막는다
 const cloneDefaults = () => JSON.parse(JSON.stringify(DEFAULTS));
@@ -118,7 +402,12 @@ let S = load();
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return Object.assign(cloneDefaults(), JSON.parse(raw));
+    if (raw) {
+      const p = JSON.parse(raw);
+      const s = Object.assign(cloneDefaults(), p);
+      s.diag = Object.assign(cloneDefaults().diag, p.diag || {});
+      return s;
+    }
   } catch (e) { /* 무시 */ }
   return cloneDefaults();
 }
@@ -184,9 +473,12 @@ function render() {
       <div class="stat highlight"><div class="num" id="homeSaving">0원</div><div class="label">월 절약 가능 추정액</div></div>
     </div>
     <div class="result" id="homePeer"></div>
+    <a class="diag-jump" href="#diag">⏱️ 가족 통신·인터넷·렌탈·구독 10초 절약 진단 바로 가기 →</a>
     <button type="button" class="share-result" id="shareResult">📤 결과 공유하기</button>
     <p class="small muted">고정비는 한 번 줄이면 매달 계속 줄어듭니다. 커피값을 아끼는 것보다 통신 요금제를 한 단계 낮추는 편이 효과가 큽니다.</p>
   </section>
+
+  ${diagHtml()}
 
   <section class="card" id="sec-telecom">
     <h2>📱 가족 통신비 진단</h2>
@@ -203,8 +495,8 @@ function render() {
     <div class="result" id="telecomResult"></div>
     <p class="small muted">알뜰폰 무제한형은 1인당 월 약 2.5만~2.7만 원, 일반형은 약 1.5만 원 수준으로 추정했습니다. 실제 요금과 약정·위약금은 가입 전에 꼭 확인하세요.</p>
     <a class="link-btn" href="https://www.moyoplan.com" target="_blank" rel="noopener noreferrer">
-      <span class="tag">제휴 연결 예정</span><br><b>모요에서 알뜰폰 요금제 비교하기</b>
-      <div class="small muted">일반 링크입니다. 제휴 링크 연결 후 가입하시면 수수료가 지급될 수 있습니다.</div></a>
+      <span class="tag">일반 비교 사이트</span><br><b>모요에서 알뜰폰 요금제 비교하기</b>
+      <div class="small muted">제휴(수수료) 링크가 아닌 일반 비교 사이트입니다. 가입해도 수수료가 발생하지 않습니다.</div></a>
     <a class="link-btn" href="https://www.mvnohub.kr" target="_blank" rel="noopener noreferrer">
       <span class="tag official">공식</span><br><b>알뜰폰허브에서 요금제 비교하기</b>
       <div class="small muted">한국정보통신진흥협회가 운영하는 공식 비교 창구입니다.</div></a>
@@ -286,7 +578,7 @@ function update() {
   $('#homeSaving').textContent = saving > 0 ? '월 ' + won(saving) : '진단해 보세요';
 
   const telecom = manToWon(S.telecom);
-  let peer = '50대 가구는 월평균 약 ' + man(PEER.spend) + '을 쓰고, 정보통신비는 월 약 '
+  let peer = '중년 가구는 월평균 약 ' + man(PEER.spend) + '을 쓰고, 정보통신비는 월 약 '
     + man(PEER.telecom) + '으로 전 연령대 중 가장 높습니다.';
   if (telecom > 0) {
     peer += telecom > PEER.telecom
@@ -347,6 +639,8 @@ function update() {
 
   $('#etcResult').innerHTML = '월 고정비 합계는 <b class="big">' + won(monthly) + '</b>, 1년이면 '
     + won(monthly * 12) + '입니다.';
+
+  updateDiag();
 }
 
 function bindChoice(id, key, parse) {
@@ -388,6 +682,7 @@ function bind() {
   };
   document.getElementById('shareResult').onclick = () =>
     shareAppOrCopy({ title: APP_SHARE_TITLE, text: resultShareText(), url: APP_SHARE_URL });
+  bindDiag();
   document.getElementById('resetBtn').onclick = () => {
     if (confirm('입력하신 숫자와 체크를 모두 지울까요?')) {
       S = cloneDefaults();

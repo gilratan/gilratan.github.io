@@ -12,13 +12,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>50 생활비 절약 — 우리 집 고정비·통신비·보험·지원금 무료 진단</title>
-<meta name="description" content="50 생활비 절약은 가족 통신비, 보험료, 연금·세금, 정부지원금, 구독료까지 우리 집에서 새는 고정비와 월 절약액을 한눈에 진단하는 무료 웹앱입니다.">
+<meta name="description" content="50 생활비 절약은 가족 휴대폰·인터넷·렌탈·구독료를 넣으면 10초 만에 연간 절약액·우선순위·약정 만료 D-day를 알려 주는 무료 진단 앱입니다. 통신비, 보험료, 연금·세금, 정부지원금까지 한눈에 점검하세요.">
 <link rel="canonical" href="https://gilratan.github.io/living50/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="AI 비즈니스랩">
 <meta property="og:title" content="50 생활비 절약 — 우리 집 고정비·통신비·보험·지원금 무료 진단">
-<meta property="og:description" content="50 생활비 절약은 가족 통신비, 보험료, 연금·세금, 정부지원금, 구독료까지 우리 집에서 새는 고정비와 월 절약액을 한눈에 진단하는 무료 웹앱입니다.">
+<meta property="og:description" content="가족 휴대폰·인터넷·렌탈·구독료만 넣으면 10초 만에 연간 절약액·우선순위·약정 만료 D-day를 알려 주는 무료 진단 앱입니다.">
 <meta property="og:url" content="https://gilratan.github.io/living50/">
 <meta property="og:image" content="https://gilratan.github.io/living50/icons/icon-512.png">
 <meta name="theme-color" content="#123c2b">
@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
-<link rel="stylesheet" href="style.css?v=20261227-sub">
+<link rel="stylesheet" href="style.css?v=20261231-diag1">
 </head>
 <body>
 <header class="top">
@@ -41,6 +41,7 @@
   </div>
   <nav class="nav" aria-label="바로가기">
     <a href="#home">🏠 홈</a>
+    <a href="#diag">⏱️ 10초 진단</a>
     <a href="#sec-telecom">📱 통신비</a>
     <a href="#sec-insurance">🛡️ 보험</a>
     <a href="#pension">🧾 연금·세금</a>
@@ -51,7 +52,7 @@
 <noscript>
   <section aria-label="50 생활비 절약 소개" style="max-width:760px;margin:16px auto;padding:16px 20px;background:#ffffff;border:1px solid #d7e0d8;border-radius:12px;line-height:1.7;color:#1f2d24;">
     <h1>50 생활비 절약 — 우리 집 고정비·통신비·보험·지원금 무료 진단</h1>
-    <p>50 생활비 절약은 가족 통신비, 보험료, 연금·세금, 정부지원금, 구독료까지 우리 집에서 새는 고정비와 월 절약액을 한눈에 진단하는 무료 웹앱입니다. 통신비 절약, 보험료 점검, 연금·세금, 정부지원금, 구독료 정리까지 연동 없이 간단히 입력해 월 절약액을 확인해 보세요. 이 앱은 JavaScript를 켜면 모든 기능을 사용할 수 있습니다.</p>
+    <p>50 생활비 절약은 가족 휴대폰·인터넷·렌탈·구독료를 넣으면 10초 만에 연간 절약액과 우선순위, 약정 만료 D-day를 알려 주는 무료 진단 앱입니다. 통신비, 보험료, 연금·세금, 정부지원금, 구독료까지 우리 집에서 새는 고정비를 연동 없이 간단히 입력해 확인해 보세요. 이 앱은 JavaScript를 켜면 모든 기능을 사용할 수 있습니다.</p>
   </section>
 </noscript>
 <main id="app"></main>
@@ -65,10 +66,10 @@
 </section>
 <footer>
   <p><b>꼭 읽어 주세요.</b> 이 앱은 일반적인 생활 정보 안내이며 금융·세무 자문이 아닙니다. 절약액은 입력값과 공개 기준에 따른 추정치로, 실제 금액은 요금제·계약·소득 조건에 따라 달라집니다.</p>
-  <p>일부 신청 링크는 제휴 링크로 연결될 수 있으며, 링크를 통해 가입·신청하시면 일정 수수료가 지급될 수 있습니다. 제휴 연결 예정으로 표시된 링크는 일반 링크입니다.</p>
-  <p>입력하신 숫자는 이 기기 브라우저에만 저장되고 서버로 보내지 않습니다. 기준일: 2026-12-26 · 또래 비교 수치는 2025년 가계동향조사 인용 자료 기준입니다.</p>
+  <p>쿠팡파트너스·제휴 링크로 표시된 버튼은 제휴(대가성) 링크로, 링크를 통해 구매·가입하시면 일정 수수료가 지급될 수 있습니다. 공식·일반 비교 사이트로 표시된 링크는 수수료와 무관합니다. 절약 가능액은 입력값과 공개 기준에 따른 추정 금액이며 실제 요금·지원금은 상담·가입 시 확정됩니다.</p>
+  <p>입력하신 숫자는 이 기기 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다. 기준일: 2026-12-31 · 또래 비교 수치는 2025년 가계동향조사 인용 자료 기준입니다.</p>
 </footer>
-<script src="app.js?v=20261227-sub"></script>
+<script src="app.js?v=20261231-diag1"></script>
 <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
